@@ -1,144 +1,583 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OT · Retirada de sobrestock · 25/11/2026</title>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verificación de ubicaciones</title>
 <style>
-*{box-sizing:border-box}body{margin:0;padding:16px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#F4F6F8;color:#1C2128;max-width:760px;margin-inline:auto}
-h1{font-size:20px;margin:0 0 2px}.sub{font-size:12px;color:#5B6472;margin-bottom:12px;line-height:1.5}
-.banner{background:#1C2128;color:#fff;border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:13px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}.banner b{color:#F5A623}
-#progress-bar{height:6px;background:#E3E6EA;border-radius:3px;margin-bottom:6px;overflow:hidden}#progress-fill{height:100%;width:0;background:#1D9E75;transition:width .3s}#progress-lbl{font-size:11px;color:#5B6472;margin-bottom:12px}
-.card{background:#fff;border:1px solid #E3E6EA;border-left:5px solid #F5A623;border-radius:8px;padding:12px 16px;margin-bottom:12px;transition:opacity .2s}
-.card-hdr{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}.num{width:28px;height:28px;border-radius:6px;background:#1C2128;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
-.ubi{font-family:"Courier New",monospace;font-size:24px;font-weight:800;letter-spacing:1px}.dest{font-size:11px;font-weight:700;background:#3B6E8F;color:#fff;padding:3px 9px;border-radius:4px}.lbl{margin-left:auto;font-size:11px;font-weight:700;color:#999}
-.ref{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.cod{font-family:"Courier New",monospace;font-weight:800;font-size:15px}.desc{font-size:12px;color:#5B6472}
-.esperado{font-size:13px;margin:6px 0 8px}.ctx{font-size:11px;color:#5B6472}.warn{color:#B4540A}
-.scan{margin:8px 0}.scan>span{font-size:9px;font-weight:700;color:#999;text-transform:uppercase;letter-spacing:.5px}.scan-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px}
-.scan-in{flex:1 1 180px;min-width:0;padding:9px 10px;border:2px solid #ddd;border-radius:6px;font:800 14px "Courier New",monospace;background:#fafafa}.scan-lbl{font-size:10px;color:#bbb}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0}.f{display:flex;flex-direction:column;gap:3px;font-size:10px;font-weight:700;color:#5B6472;text-transform:uppercase}
-.f input,.f select{padding:8px;border:1px solid #E3E6EA;border-radius:6px;font-size:14px;font-family:inherit;width:100%;background:#fff}
-textarea{width:100%;min-height:44px;padding:7px 10px;border:1px solid #E3E6EA;border-radius:6px;font-size:12px;font-family:inherit;resize:vertical;background:#fafafa}
-.card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:8px}.prep-btn{padding:10px 16px;border:none;border-radius:7px;background:#1D9E75;color:#fff;font-weight:700;font-size:13px;cursor:pointer}.prep-btn:disabled{background:#cfd4da;cursor:not-allowed}.hora{font-size:10px;color:#1D9E75;font-weight:600}
-.firma{background:#fff;border:1px solid #E3E6EA;border-radius:8px;padding:14px 16px;margin-bottom:90px}.firma label{font-size:11px;font-weight:700;color:#5B6472;display:block;margin-bottom:4px}.firma input,.firma textarea{width:100%;padding:8px 10px;border:1px solid #E3E6EA;border-radius:6px;font-size:14px;font-family:inherit;margin-bottom:10px}
-.fab{position:fixed;bottom:14px;right:14px;display:flex;gap:8px}.fab button{padding:11px 18px;border:none;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);background:#1C2128;color:#fff}.fab .dev{background:#1D9E75}
-@media print{body{background:#fff}.fab{display:none}}
-</style></head><body>
-<h1>📦 Orden de trabajo · Retirada de sobrestock</h1>
-<div class="sub">Generada el 25/11/2026. Recorre las ubicaciones en el orden indicado, escanea la etiqueta, retira el palet y llévalo al <b>MUELLE DE CARGA</b>. Anota las uds reales y cualquier incidencia.</div>
-<div class="banner"><span>Destino: <b>MUELLE DE CARGA</b></span><span><b>11</b> palets</span><span><b>251</b> uds previstas + 2 palet(s) sin cantidad anotada</span></div>
-<div id="progress-bar"><div id="progress-fill"></div></div><div id="progress-lbl"></div>
-<div class="card" id="c1" data-n="1" data-ref="P3761372B" data-ubi="A04213" data-prep="0">
-<div class="card-hdr"><div class="num">1</div><div class="ubi">A04 21 3</div><span class="dest">→ MUELLE DE CARGA</span><span class="lbl" id="lbl1">Pendiente</span></div>
-<div class="ref"><span class="cod">P3761372B</span><span class="desc">Turin Plafón 3761/120 Blanco Texturado, LED 68W 8465lm, CRI90 CL.I, 2700K-3000K-4000K Slid</span></div>
-<div class="esperado">Retirar: <b>32 uds</b><span class="ctx"> · Picking de la ref: A06090 · Existencias: 174</span></div>
-<div class="scan"><span>Escanea la etiqueta de A04 21 3</span><div class="scan-row"><input class="scan-in" id="s1" data-card="1" data-expected="A04213" data-label="A04 21 3" placeholder="📷 Escanear…" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();otScan(this);}" onchange="otScan(this)"><span class="scan-lbl" id="sl1">Pendiente de escanear</span></div></div>
-<div class="grid"><label class="f"><span>Uds retiradas</span><input type="number" min="0" data-f="uds" value="32" placeholder=""></label>
-<label class="f"><span>Resultado</span><select data-f="resultado"><option>Retirado OK</option><option>No había palet</option><option>Menos uds de las previstas</option><option>Palet dañado</option></select></label></div>
-<textarea data-f="obs" placeholder="Observaciones / incidencias de este palet…"></textarea>
-<div class="card-foot"><button class="prep-btn" id="b1" disabled onclick="otHecho(1)">✓ Retirado y llevado al muelle</button><span class="hora" id="h1"></span></div></div><div class="card" id="c2" data-n="2" data-ref="P3761372B" data-ubi="A05093" data-prep="0">
-<div class="card-hdr"><div class="num">2</div><div class="ubi">A05 09 3</div><span class="dest">→ MUELLE DE CARGA</span><span class="lbl" id="lbl2">Pendiente</span></div>
-<div class="ref"><span class="cod">P3761372B</span><span class="desc">Turin Plafón 3761/120 Blanco Texturado, LED 68W 8465lm, CRI90 CL.I, 2700K-3000K-4000K Slid</span></div>
-<div class="esperado">Retirar: <b>25 uds</b><span class="ctx"> · Picking de la ref: A06090 · Existencias: 174</span></div>
-<div class="scan"><span>Escanea la etiqueta de A05 09 3</span><div class="scan-row"><input class="scan-in" id="s2" data-card="2" data-expected="A05093" data-label="A05 09 3" placeholder="📷 Escanear…" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();otScan(this);}" onchange="otScan(this)"><span class="scan-lbl" id="sl2">Pendiente de escanear</span></div></div>
-<div class="grid"><label class="f"><span>Uds retiradas</span><input type="number" min="0" data-f="uds" value="25" placeholder=""></label>
-<label class="f"><span>Resultado</span><select data-f="resultado"><option>Retirado OK</option><option>No había palet</option><option>Menos uds de las previstas</option><option>Palet dañado</option></select></label></div>
-<textarea data-f="obs" placeholder="Observaciones / incidencias de este palet…"></textarea>
-<div class="card-foot"><button class="prep-btn" id="b2" disabled onclick="otHecho(2)">✓ Retirado y llevado al muelle</button><span class="hora" id="h2"></span></div></div><div class="card" id="c3" data-n="3" data-ref="P3761372B" data-ubi="A05102" data-prep="0">
-<div class="card-hdr"><div class="num">3</div><div class="ubi">A05 10 2</div><span class="dest">→ MUELLE DE CARGA</span><span class="lbl" id="lbl3">Pendiente</span></div>
-<div class="ref"><span class="cod">P3761372B</span><span class="desc">Turin Plafón 3761/120 Blanco Texturado, LED 68W 8465lm, CRI90 CL.I, 2700K-3000K-4000K Slid</span></div>
-<div class="esperado">Retirar: <b>25 uds</b><span class="ctx"> · Picking de la ref: A06090 · Existencias: 174</span></div>
-<div class="scan"><span>Escanea la etiqueta de A05 10 2</span><div class="scan-row"><input class="scan-in" id="s3" data-card="3" data-expected="A05102" data-label="A05 10 2" placeholder="📷 Escanear…" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();otScan(this);}" onchange="otScan(this)"><span class="scan-lbl" id="sl3">Pendiente de escanear</span></div></div>
-<div class="grid"><label class="f"><span>Uds retiradas</span><input type="number" min="0" data-f="uds" value="25" placeholder=""></label>
-<label class="f"><span>Resultado</span><select data-f="resultado"><option>Retirado OK</option><option>No había palet</option><option>Menos uds de las previstas</option><option>Palet dañado</option></select></label></div>
-<textarea data-f="obs" placeholder="Observaciones / incidencias de este palet…"></textarea>
-<div class="card-foot"><button class="prep-btn" id="b3" disabled onclick="otHecho(3)">✓ Retirado y llevado al muelle</button><span class="hora" id="h3"></span></div></div><div class="card" id="c4" data-n="4" data-ref="P3761372B" data-ubi="A05232" data-prep="0">
-<div class="card-hdr"><div class="num">4</div><div class="ubi">A05 23 2</div><span class="dest">→ MUELLE DE CARGA</span><span class="lbl" id="lbl4">Pendiente</span></div>
-<div class="ref"><span class="cod">P3761372B</span><span class="desc">Turin Plafón 3761/120 Blanco Texturado, LED 68W 8465lm, CRI90 CL.I, 2700K-3000K-4000K Slid</span></div>
-<div class="esperado">Retirar: <b>25 uds</b><span class="ctx"> · Picking de la ref: A06090 · Existencias: 174</span></div>
-<div class="scan"><span>Escanea la etiqueta de A05 23 2</span><div class="scan-row"><input class="scan-in" id="s4" data-card="4" data-expected="A05232" data-label="A05 23 2" placeholder="📷 Escanear…" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();otScan(this);}" onchange="otScan(this)"><span class="scan-lbl" id="sl4">Pendiente de escanear</span></div></div>
-<div class="grid"><label class="f"><span>Uds retiradas</span><input type="number" min="0" data-f="uds" value="25" placeholder=""></label>
-<label class="f"><span>Resultado</span><select data-f="resultado"><option>Retirado OK</option><option>No había palet</option><option>Menos uds de las previstas</option><option>Palet dañado</option></select></label></div>
-<textarea data-f="obs" placeholder="Observaciones / incidencias de este palet…"></textarea>
-<div class="card-foot"><button class="prep-btn" id="b4" disabled onclick="otHecho(4)">✓ Retirado y llevado al muelle</button><span class="hora" id="h4"></span></div></div><div class="card" id="c5" data-n="5" data-ref="P3761372N" data-ubi="A07151" data-prep="0">
-<div class="card-hdr"><div class="num">5</div><div class="ubi">A07 15 1</div><span class="dest">→ MUELLE DE CARGA</span><span class="lbl" id="lbl5">Pendiente</span></div>
-<div class="ref"><span class="cod">P3761372N</span><span class="desc">Turin Plafón 3761/120 Negro Texturado, LED 68W 8465lm, CRI90 CL.I, 2700K-3000K-4000K Slide</span></div>
-<div class="esperado">Retirar: <b>30 uds</b><span class="ctx"> · Picking de la ref: A13140 · Existencias: 78</span></div>
-<div class="scan"><span>Escanea la etiqueta de A07 15 1</span><div class="scan-row"><input class="scan-in" id="s5" data-card="5" data-expected="A07151" data-label="A07 15 1" placeholder="📷 Escanear…" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();otScan(this);}" onchange="otScan(this)"><span class="scan-lbl" id="sl5">Pendiente de escanear</span></div></div>
-<div class="grid"><label class="f"><span>Uds retiradas</span><input type="number" min="0" data-f="uds" value="30" placeholder=""></label>
-<label class="f"><span>Resultado</span><select data-f="resultado"><option>Retirado OK</option><option>No había palet</option><option>Menos uds de las previstas</option><option>Palet dañado</option></select></label></div>
-<textarea data-f="obs" placeholder="Observaciones / incidencias de este palet…"></textarea>
-<div class="card-foot"><button class="prep-btn" id="b5" disabled onclick="otHecho(5)">✓ Retirado y llevado al muelle</button><span class="hora" id="h5"></span></div></div><div class="card" id="c6" data-n="6" data-ref="P3761372B" data-ubi="A09342" data-prep="0">
-<div class="card-hdr"><div class="num">6</div><div class="ubi">A09 34 2</div><span class="dest">→ MUELLE DE CARGA</span><span class="lbl" id="lbl6">Pendiente</span></div>
-<div class="ref"><span class="cod">P3761372B</span><span class="desc">Turin Plafón 3761/120 Blanco Texturado, LED 68W 8465lm, CRI90 CL.I, 2700K-3000K-4000K Slid</span></div>
-<div class="esperado">Retirar: <b>30 uds</b><span class="ctx"> · Picking de la ref: A06090 · Existencias: 174</span></div>
-<div class="scan"><span>Escanea la etiqueta de A09 34 2</span><div class="scan-row"><input class="scan-in" id="s6" data-card="6" data-expected="A09342" data-label="A09 34 2" placeholder="📷 Escanear…" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();otScan(this);}" onchange="otScan(this)"><span class="scan-lbl" id="sl6">Pendiente de escanear</span></div></div>
-<div class="grid"><label class="f"><span>Uds retiradas</span><input type="number" min="0" data-f="uds" value="30" placeholder=""></label>
-<label class="f"><span>Resultado</span><select data-f="resultado"><option>Retirado OK</option><option>No había palet</option><option>Menos uds de las previstas</option><option>Palet dañado</option></select></label></div>
-<textarea data-f="obs" placeholder="Observaciones / incidencias de este palet…"></textarea>
-<div class="card-foot"><button class="prep-btn" id="b6" disabled onclick="otHecho(6)">✓ Retirado y llevado al muelle</button><span class="hora" id="h6"></span></div></div><div class="card" id="c7" data-n="7" data-ref="P3759372N" data-ubi="A15082" data-prep="0">
-<div class="card-hdr"><div class="num">7</div><div class="ubi">A15 08 2</div><span class="dest">→ MUELLE DE CARGA</span><span class="lbl" id="lbl7">Pendiente</span></div>
-<div class="ref"><span class="cod">P3759372N</span><span class="desc">Munich Plafón 3759/120 Negro Texturado, LED 68W 8465lm, CRI90 CL.I, 2700K-3000K-4000K Slid</span></div>
-<div class="esperado">Retirar: <b>30 uds</b><span class="ctx"> · Picking de la ref: A16180 · Existencias: 50</span></div>
-<div class="scan"><span>Escanea la etiqueta de A15 08 2</span><div class="scan-row"><input class="scan-in" id="s7" data-card="7" data-expected="A15082" data-label="A15 08 2" placeholder="📷 Escanear…" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();otScan(this);}" onchange="otScan(this)"><span class="scan-lbl" id="sl7">Pendiente de escanear</span></div></div>
-<div class="grid"><label class="f"><span>Uds retiradas</span><input type="number" min="0" data-f="uds" value="30" placeholder=""></label>
-<label class="f"><span>Resultado</span><select data-f="resultado"><option>Retirado OK</option><option>No había palet</option><option>Menos uds de las previstas</option><option>Palet dañado</option></select></label></div>
-<textarea data-f="obs" placeholder="Observaciones / incidencias de este palet…"></textarea>
-<div class="card-foot"><button class="prep-btn" id="b7" disabled onclick="otHecho(7)">✓ Retirado y llevado al muelle</button><span class="hora" id="h7"></span></div></div><div class="card" id="c8" data-n="8" data-ref="P3759172N" data-ubi="B05241" data-prep="0">
-<div class="card-hdr"><div class="num">8</div><div class="ubi">B05 24 1</div><span class="dest">→ MUELLE DE CARGA</span><span class="lbl" id="lbl8">Pendiente</span></div>
-<div class="ref"><span class="cod">P3759172N</span><span class="desc">Munich Plafón 3759/60 Negro Texturado, LED 68W 8465lm, CRI90 CL.I, 2700K-3000K-4000K Slide</span></div>
-<div class="esperado">Retirar: <b>24 uds</b><span class="ctx"> · Picking de la ref: B02120 · Existencias: 28</span></div>
-<div class="scan"><span>Escanea la etiqueta de B05 24 1</span><div class="scan-row"><input class="scan-in" id="s8" data-card="8" data-expected="B05241" data-label="B05 24 1" placeholder="📷 Escanear…" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();otScan(this);}" onchange="otScan(this)"><span class="scan-lbl" id="sl8">Pendiente de escanear</span></div></div>
-<div class="grid"><label class="f"><span>Uds retiradas</span><input type="number" min="0" data-f="uds" value="24" placeholder=""></label>
-<label class="f"><span>Resultado</span><select data-f="resultado"><option>Retirado OK</option><option>No había palet</option><option>Menos uds de las previstas</option><option>Palet dañado</option></select></label></div>
-<textarea data-f="obs" placeholder="Observaciones / incidencias de este palet…"></textarea>
-<div class="card-foot"><button class="prep-btn" id="b8" disabled onclick="otHecho(8)">✓ Retirado y llevado al muelle</button><span class="hora" id="h8"></span></div></div><div class="card" id="c9" data-n="9" data-ref="P3761372N" data-ubi="B08061" data-prep="0">
-<div class="card-hdr"><div class="num">9</div><div class="ubi">B08 06 1</div><span class="dest">→ MUELLE DE CARGA</span><span class="lbl" id="lbl9">Pendiente</span></div>
-<div class="ref"><span class="cod">P3761372N</span><span class="desc">Turin Plafón 3761/120 Negro Texturado, LED 68W 8465lm, CRI90 CL.I, 2700K-3000K-4000K Slide</span></div>
-<div class="esperado">Retirar: <b>30 uds</b><span class="ctx"> · Picking de la ref: A13140 · Existencias: 78</span></div>
-<div class="scan"><span>Escanea la etiqueta de B08 06 1</span><div class="scan-row"><input class="scan-in" id="s9" data-card="9" data-expected="B08061" data-label="B08 06 1" placeholder="📷 Escanear…" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();otScan(this);}" onchange="otScan(this)"><span class="scan-lbl" id="sl9">Pendiente de escanear</span></div></div>
-<div class="grid"><label class="f"><span>Uds retiradas</span><input type="number" min="0" data-f="uds" value="30" placeholder=""></label>
-<label class="f"><span>Resultado</span><select data-f="resultado"><option>Retirado OK</option><option>No había palet</option><option>Menos uds de las previstas</option><option>Palet dañado</option></select></label></div>
-<textarea data-f="obs" placeholder="Observaciones / incidencias de este palet…"></textarea>
-<div class="card-foot"><button class="prep-btn" id="b9" disabled onclick="otHecho(9)">✓ Retirado y llevado al muelle</button><span class="hora" id="h9"></span></div></div><div class="card" id="c10" data-n="10" data-ref="P3760672N" data-ubi="B08291" data-prep="0">
-<div class="card-hdr"><div class="num">10</div><div class="ubi">B08 29 1</div><span class="dest">→ MUELLE DE CARGA</span><span class="lbl" id="lbl10">Pendiente</span></div>
-<div class="ref"><span class="cod">P3760672N</span><span class="desc">London Plafón 3760/120 Negro Texturado, LED 204W 32655lm, CRI90 CL.I, 2700K-3000K-4000K Sl</span></div>
-<div class="esperado"><b class="warn">Cantidad sin anotar: cuenta el palet y anota las uds</b><span class="ctx"> · Picking de la ref: B01150 · Existencias: 15</span></div>
-<div class="scan"><span>Escanea la etiqueta de B08 29 1</span><div class="scan-row"><input class="scan-in" id="s10" data-card="10" data-expected="B08291" data-label="B08 29 1" placeholder="📷 Escanear…" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();otScan(this);}" onchange="otScan(this)"><span class="scan-lbl" id="sl10">Pendiente de escanear</span></div></div>
-<div class="grid"><label class="f"><span>Uds retiradas</span><input type="number" min="0" data-f="uds" value="" placeholder="anotar"></label>
-<label class="f"><span>Resultado</span><select data-f="resultado"><option>Retirado OK</option><option>No había palet</option><option>Menos uds de las previstas</option><option>Palet dañado</option></select></label></div>
-<textarea data-f="obs" placeholder="Observaciones / incidencias de este palet…"></textarea>
-<div class="card-foot"><button class="prep-btn" id="b10" disabled onclick="otHecho(10)">✓ Retirado y llevado al muelle</button><span class="hora" id="h10"></span></div></div><div class="card" id="c11" data-n="11" data-ref="P3760672N" data-ubi="B08301" data-prep="0">
-<div class="card-hdr"><div class="num">11</div><div class="ubi">B08 30 1</div><span class="dest">→ MUELLE DE CARGA</span><span class="lbl" id="lbl11">Pendiente</span></div>
-<div class="ref"><span class="cod">P3760672N</span><span class="desc">London Plafón 3760/120 Negro Texturado, LED 204W 32655lm, CRI90 CL.I, 2700K-3000K-4000K Sl</span></div>
-<div class="esperado"><b class="warn">Cantidad sin anotar: cuenta el palet y anota las uds</b><span class="ctx"> · Picking de la ref: B01150 · Existencias: 15</span></div>
-<div class="scan"><span>Escanea la etiqueta de B08 30 1</span><div class="scan-row"><input class="scan-in" id="s11" data-card="11" data-expected="B08301" data-label="B08 30 1" placeholder="📷 Escanear…" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();otScan(this);}" onchange="otScan(this)"><span class="scan-lbl" id="sl11">Pendiente de escanear</span></div></div>
-<div class="grid"><label class="f"><span>Uds retiradas</span><input type="number" min="0" data-f="uds" value="" placeholder="anotar"></label>
-<label class="f"><span>Resultado</span><select data-f="resultado"><option>Retirado OK</option><option>No había palet</option><option>Menos uds de las previstas</option><option>Palet dañado</option></select></label></div>
-<textarea data-f="obs" placeholder="Observaciones / incidencias de este palet…"></textarea>
-<div class="card-foot"><button class="prep-btn" id="b11" disabled onclick="otHecho(11)">✓ Retirado y llevado al muelle</button><span class="hora" id="h11"></span></div></div>
-<div class="firma"><label>Operario</label><input id="operario-nombre" placeholder="Nombre del operario"><label>Observaciones generales</label><textarea id="obs-general" placeholder="Observaciones generales de la orden…"></textarea></div>
-<div class="fab"><button onclick="otDescargar()">💾 Guardar progreso</button><button class="dev" onclick="otDevolver()">📤 Devolver OT</button></div>
-<script type="application/json" id="ot-datos">{"tipo": "acb-ot-sobrestock", "version": 1, "destino": "MUELLE DE CARGA", "generada": "25/11/2026", "items": [{"n": 1, "ubicacion": "A04213", "ref": "P3761372B", "uds": 32}, {"n": 2, "ubicacion": "A05093", "ref": "P3761372B", "uds": 25}, {"n": 3, "ubicacion": "A05102", "ref": "P3761372B", "uds": 25}, {"n": 4, "ubicacion": "A05232", "ref": "P3761372B", "uds": 25}, {"n": 5, "ubicacion": "A07151", "ref": "P3761372N", "uds": 30}, {"n": 6, "ubicacion": "A09342", "ref": "P3761372B", "uds": 30}, {"n": 7, "ubicacion": "A15082", "ref": "P3759372N", "uds": 30}, {"n": 8, "ubicacion": "B05241", "ref": "P3759172N", "uds": 24}, {"n": 9, "ubicacion": "B08061", "ref": "P3761372N", "uds": 30}, {"n": 10, "ubicacion": "B08291", "ref": "P3760672N", "uds": null}, {"n": 11, "ubicacion": "B08301", "ref": "P3760672N", "uds": null}]}</script>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --fg:#1d2330; --fg2:#5b6475; --line:#d9dde5;
+  --acc:#1f5fbf; --accfg:#fff;
+  --pend:#e9ecf1; --pendfg:#4a5262;
+  --ok:#bfe8c9; --okfg:#14532d;
+  --mod:#ffe0a3; --modfg:#7a4a00;
+  --alta:#b9d6ff; --altafg:#12408a;
+  --baja:#f6b9b9; --bajafg:#8a1c1c;
+  --ghost:#fff; --warn:#b42318;
+  --uP:#2563eb; --uS:#7c3aed; --uN:#6b7280; --uO:#0e7490; --uT:#c2570c;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#12161d; --card:#1b212b; --fg:#e8ebf1; --fg2:#9aa4b5; --line:#2f3745;
+    --acc:#6aa2ff; --accfg:#0b1220;
+    --pend:#2a3140; --pendfg:#b5bdcc;
+    --ok:#1f5a35; --okfg:#c9f2d6;
+    --mod:#6b4a10; --modfg:#ffe2a6;
+    --alta:#1f4a85; --altafg:#cfe3ff;
+    --baja:#6b2323; --bajafg:#ffd0d0;
+    --ghost:#12161d; --warn:#ff8a80;
+    --uP:#7aa8ff; --uS:#b79cff; --uN:#9ca3af; --uO:#5fd0e6; --uT:#f59e5b;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));padding-block:10px 90px}
+h1{font-size:18px;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.top{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:8px}
+.top .sub{color:var(--fg2);font-size:12px}
+.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+.btn{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 11px;min-height:36px}
+.btn:hover{border-color:var(--acc)}
+.btn.pri{background:var(--acc);color:var(--accfg);border-color:var(--acc);font-weight:600}
+.btn.on{outline:2px solid var(--acc)}
+.btn.danger{color:var(--warn)}
+.inp{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 9px;min-height:36px;min-width:0}
+.prog{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.pill{border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+.pill.pend{background:var(--pend);color:var(--pendfg)}
+.pill.ok{background:var(--ok);color:var(--okfg)}
+.pill.mod{background:var(--mod);color:var(--modfg)}
+.pill.alta{background:var(--alta);color:var(--altafg)}
+.pill.baja{background:var(--baja);color:var(--bajafg)}
+.meter{height:8px;border-radius:6px;background:var(--pend);overflow:hidden;margin:4px 0 2px}
+.meter>i{display:block;height:100%;background:var(--acc);width:0}
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+@media (min-width:980px){.layout{grid-template-columns:minmax(0,1fr) 340px;align-items:start}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--fg2);margin:4px 0 8px}
+.legend span{display:inline-flex;align-items:center;gap:4px}
+.sw{width:14px;height:14px;border-radius:3px;display:inline-block;border:1px solid var(--line)}
+/* mapa */
+.mapwrap{overflow:auto;max-height:68vh;border:1px solid var(--line);border-radius:8px;padding:6px;background:var(--bg)}
+.grid{display:grid;gap:2px;width:max-content}
+.cell{width:var(--sz);height:var(--sz);border-radius:4px;border:1px solid transparent;display:flex;align-items:center;justify-content:center;
+  position:relative;font-size:calc(var(--sz)*.38);font-weight:700;padding:0;line-height:1;user-select:none;-webkit-tap-highlight-color:transparent}
+.cell small{position:absolute;right:1px;bottom:0;font-size:calc(var(--sz)*.26);font-weight:800;line-height:1}
+.cell.bq::after{content:"";position:absolute;left:0;top:0;border-style:solid;border-width:calc(var(--sz)*.32) calc(var(--sz)*.32) 0 0;border-color:#d92d20 transparent transparent transparent;border-top-left-radius:3px}
+.cell.sel{outline:3px solid var(--acc);outline-offset:1px;z-index:2}
+.cell.ghost{background:var(--ghost);border:1px dashed var(--warn);color:var(--warn)}
+.blk{display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:var(--fg2)}
+/* lista */
+.listwrap{max-height:68vh;overflow:auto}
+.lblk{margin:0 0 12px}
+.lblk h3{margin:0 0 4px;font-size:13px;color:var(--fg2);position:sticky;top:0;background:var(--card);padding:2px 0;z-index:3}
+.lcol{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:3px 0}
+.lcol .cn{width:44px;font-size:12px;color:var(--fg2)}
+.chip{min-width:46px;height:38px;border-radius:8px;border:1px solid transparent;padding:0 8px;font-weight:700;position:relative;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
+.chip small{font-size:9px;font-weight:800}
+.chip.bq::after{content:"";position:absolute;left:0;top:0;border-style:solid;border-width:10px 10px 0 0;border-color:#d92d20 transparent transparent transparent;border-top-left-radius:7px}
+.chip.sel{outline:3px solid var(--acc);outline-offset:1px}
+/* estados */
+.st-pend{background:var(--pend);color:var(--pendfg)}
+.st-ok{background:var(--ok);color:var(--okfg)}
+.st-mod{background:var(--mod);color:var(--modfg)}
+.st-alta{background:var(--alta);color:var(--altafg)}
+.st-baja{background:var(--baja);color:var(--bajafg);text-decoration:line-through}
+.by-uso .st-pend,.by-uso .st-ok,.by-uso .st-mod,.by-uso .st-alta,.by-uso .st-baja{background:var(--pend);color:var(--pendfg);text-decoration:none}
+.by-uso .u-P{background:var(--uP);color:#fff}
+.by-uso .u-S{background:var(--uS);color:#fff}
+.by-uso .u-N{background:var(--uN);color:#fff}
+.by-uso .u-O{background:var(--uO);color:#fff}
+.by-uso .u-T{background:var(--uT);color:#fff}
+.by-uso .st-baja{background:var(--baja);color:var(--bajafg);text-decoration:line-through}
+/* panel */
+.panel h2{font-size:17px;margin:0}
+.panel .meta{color:var(--fg2);font-size:12px;margin-bottom:8px}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.row .btn{flex:1 1 auto}
+.seg .btn{flex:1 1 40%}
+.btn.sx.on{background:var(--ok);color:var(--okfg);border-color:var(--okfg)}
+.btn.sn.on{background:var(--baja);color:var(--bajafg);border-color:var(--bajafg)}
+.btn.sb.on{background:#d92d20;color:#fff;border-color:#d92d20}
+label.f{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--fg2);flex:1 1 90px}
+label.f input,label.f textarea{color:var(--fg)}
+.note{font-size:12px;color:var(--fg2)}
+.warn{color:var(--warn);font-size:12px}
+@media (max-width:979px){
+  .panel{position:fixed;left:0;right:0;bottom:0;z-index:20;border-radius:14px 14px 0 0;max-height:62vh;overflow:auto;
+    padding-bottom:max(12px,env(safe-area-inset-bottom,0px));box-shadow:0 -6px 24px rgba(0,0,0,.25)}
+  .panel.empty{display:none}
+}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:40;padding:16px}
+.modal.open{display:flex}
+.modal .box{background:var(--card);border-radius:12px;padding:14px;max-width:420px;width:100%;border:1px solid var(--line)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:max(16px,env(safe-area-inset-bottom,0px));background:#111827;color:#fff;
+  padding:8px 14px;border-radius:8px;font-size:13px;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>Verificación de ubicaciones · Almacén B</h1>
+  <span class="sub" id="subinfo"></span>
+</div>
+
+<div class="bar">
+  <label class="note">Operario <input class="inp" id="operario" placeholder="Nombre" style="width:130px"></label>
+  <input class="inp" id="buscar" placeholder="Buscar código (B01012)" style="width:170px" autocomplete="off" autocapitalize="characters">
+  <select class="inp" id="fbloque" title="Pasillo / bloque"></select>
+  <select class="inp" id="festado" title="Filtrar por estado">
+    <option value="">Todos los estados</option>
+    <option value="PENDIENTE">Pendientes</option>
+    <option value="OK">OK</option>
+    <option value="MODIFICAR">Modificar</option>
+    <option value="ALTA">Alta</option>
+    <option value="BAJA">Baja</option>
+  </select>
+</div>
+<div class="bar">
+  <button class="btn on" id="vMapa">Mapa</button>
+  <button class="btn" id="vLista">Lista</button>
+  <button class="btn" id="cEstado">Color: verificación</button>
+  <button class="btn" id="bNueva">＋ Nueva ubicación</button>
+  <button class="btn pri" id="bExport">Exportar CSV</button>
+  <button class="btn" id="bImport" title="Carga un CSV exportado antes para continuar el trabajo (sustituye lo que hay en pantalla)">Retomar trabajo desde CSV</button>
+  <button class="btn danger" id="bReset">Borrar todo</button>
+  <input type="file" id="fileImp" accept=".csv,text/csv" hidden>
+</div>
+
+<div class="card">
+  <div class="meter"><i id="meter"></i></div>
+  <div class="prog" id="prog"></div>
+</div>
+
+<div class="layout" style="margin-top:10px">
+  <div class="card">
+    <div class="legend" id="legend"></div>
+    <div class="bar" id="zoomBar"><span class="note">Tamaño</span><input type="range" id="zoom" min="20" max="48" value="30"></div>
+    <div id="vistaMapa" class="mapwrap"></div>
+    <div id="vistaLista" class="listwrap" style="display:none"></div>
+  </div>
+  <div class="card panel empty" id="panel"></div>
+</div>
+
+<div class="modal" id="mNueva"><div class="box">
+  <h2 style="margin:0 0 8px;font-size:17px">Nueva ubicación</h2>
+  <div class="row">
+    <label class="f">Código (B + bloque 2 + columna 2 + nivel 1)<input class="inp" id="nCod" placeholder="B01012" maxlength="6" autocapitalize="characters"></label>
+  </div>
+  <div class="row">
+    <label class="f">Alto cm<input class="inp" id="nAlto" inputmode="numeric"></label>
+    <label class="f">Ancho cm<input class="inp" id="nAncho" inputmode="numeric"></label>
+    <label class="f">Fondo cm<input class="inp" id="nFondo" inputmode="numeric"></label>
+  </div>
+  <div class="row">
+    <label class="f">Uso
+      <select class="inp" id="nUso"><option value="">Sin marcar</option><option>PICKING</option><option>SOBRESTOCK</option><option>TEMPORAL</option><option>SIN USO</option><option>OTRO</option></select>
+    </label>
+    <label class="f">Comentario<input class="inp" id="nCom"></label>
+  </div>
+  <div class="warn" id="nErr"></div>
+  <div class="row"><button class="btn" id="nCancel">Cancelar</button><button class="btn pri" id="nOk">Añadir</button></div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
 <script>
-(function(){
-var total=document.querySelectorAll('.card').length;
-function norm(s){return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');}
-function hora(){return new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});}
-function progreso(){var h=document.querySelectorAll('.card[data-prep="1"]').length;var p=total?Math.round(h/total*100):0;document.getElementById('progress-fill').style.width=p+'%';document.getElementById('progress-lbl').textContent=h+' de '+total+' palets retirados'+(p===100?' — ¡Todo listo! 🎉':'');}
-function siguiente(){var n=document.querySelector('.card[data-prep="0"] .scan-in:not([readonly])');if(n)n.focus();}
-window.otScan=function(input){var v=norm(input.value),esp=input.getAttribute('data-expected'),n=input.getAttribute('data-card'),lbl=document.getElementById('sl'+n),btn=document.getElementById('b'+n);if(!v)return;
-if(v===esp){input.value=input.getAttribute('data-label');input.readOnly=true;input.setAttribute('data-ok','1');input.style.borderColor='#1D9E75';input.style.background='#E1F5EE';lbl.textContent='✓ Ubicación confirmada';lbl.style.color='#1D9E75';btn.disabled=false;var u=document.querySelector('#c'+n+' [data-f="uds"]');if(u)u.focus();}
-else{input.setAttribute('data-ok','0');input.style.borderColor='#E5484D';input.style.background='#FDEAEA';lbl.textContent='✕ No coincide (se esperaba '+input.getAttribute('data-label')+')';lbl.style.color='#E5484D';setTimeout(function(){input.value='';input.style.borderColor='#ddd';input.style.background='#fafafa';input.focus();},1100);}};
-window.otHecho=function(n){var c=document.getElementById('c'+n),l=document.getElementById('lbl'+n),b=document.getElementById('b'+n),h=document.getElementById('h'+n);
-if(c.getAttribute('data-prep')==='1'){c.setAttribute('data-prep','0');c.style.opacity='1';c.style.borderLeftColor='#F5A623';l.textContent='Pendiente';l.style.color='#999';b.textContent='✓ Retirado y llevado al muelle';h.textContent='';}
-else{c.setAttribute('data-prep','1');c.style.opacity='.72';c.style.borderLeftColor='#1D9E75';l.textContent='✓ Hecho';l.style.color='#1D9E75';b.textContent='↩ Desmarcar';h.textContent='Hecho '+hora();siguiente();}progreso();};
-function serializar(){document.querySelectorAll('textarea').forEach(function(t){t.textContent=t.value;});document.querySelectorAll('input').forEach(function(i){i.setAttribute('value',i.value);if(i.readOnly)i.setAttribute('readonly','');});document.querySelectorAll('select').forEach(function(s){Array.prototype.forEach.call(s.options,function(o){if(o.selected)o.setAttribute('selected','');else o.removeAttribute('selected');});});document.querySelectorAll('.prep-btn').forEach(function(b){if(b.disabled)b.setAttribute('disabled','');else b.removeAttribute('disabled');});}
-function descargar(nombre){serializar();var html='<!DOCTYPE html>\n'+document.documentElement.outerHTML;var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));a.download=nombre;document.body.appendChild(a);a.click();a.remove();}
-function fechaHoy(){return new Date().toLocaleDateString('es-ES',{day:'2-digit',month:'2-digit',year:'numeric'}).replace(/\//g,'-');}
-window.otDescargar=function(){descargar('OT_Sobrestock_'+fechaHoy()+'.html');};
-window.otDevolver=function(){var op=(document.getElementById('operario-nombre').value||'').trim();if(!op){alert('Indica el nombre del operario antes de devolver la OT.');document.getElementById('operario-nombre').focus();return;}
-var pend=document.querySelectorAll('.card[data-prep="0"]').length;if(pend&&!confirm('Quedan '+pend+' palets sin marcar como retirados. ¿Devolver la OT igualmente?'))return;
-var datos=JSON.parse(document.getElementById('ot-datos').textContent);
-var items=[].map.call(document.querySelectorAll('.card'),function(c){var g=function(f){var e=c.querySelector('[data-f="'+f+'"]');return e?e.value:'';};return{n:+c.getAttribute('data-n'),ubicacion:c.getAttribute('data-ubi'),ref:c.getAttribute('data-ref'),hecho:c.getAttribute('data-prep')==='1',escaneado:c.querySelector('.scan-in').getAttribute('data-ok')==='1',hora:document.getElementById('h'+c.getAttribute('data-n')).textContent,uds:g('uds'),resultado:g('resultado'),obs:g('obs')};});
-var res={tipo:'acb-ot-sobrestock',version:1,destino:datos.destino,operario:op,firmado:new Date().toLocaleString('es-ES'),obsGeneral:document.getElementById('obs-general').value,items:items};
-var el=document.getElementById('ot-resultado');if(!el){el=document.createElement('script');el.type='application/json';el.id='ot-resultado';document.body.appendChild(el);}el.textContent=JSON.stringify(res);
-descargar('OT_SOBRESTOCK_COMPLETADA_'+fechaHoy()+'.html');};
-progreso();
-})();
-</script></body></html>
+var UB = [["B01010","","","Estantería"],["B01011","","","Estantería"],["B01012","","","Estantería"],["B01013","","","Estantería"],["B01020","","120",""],["B01021","","120",""],["B01022","","120",""],["B01030","","120",""],["B01031","","120",""],["B01032","","120",""],["B01040","","120",""],["B01041","","120",""],["B01042","","120",""],["B01043","","120",""],["B01050","","120",""],["B01051","","120",""],["B01052","","120",""],["B01053","","120",""],["B01060","","120",""],["B01061","","120",""],["B01062","","120",""],["B01063","","120",""],["B01070","","120",""],["B01071","","120",""],["B01072","","120",""],["B01073","","120",""],["B01080","","120",""],["B01081","","120",""],["B01082","","120",""],["B01083","","120",""],["B01090","","120",""],["B01091","","120",""],["B01092","","120",""],["B01093","","120",""],["B01100","","120",""],["B01101","","120",""],["B01102","","120",""],["B01103","","120",""],["B01104","","120",""],["B01110","","120",""],["B01111","","120",""],["B01112","","120",""],["B01113","","120",""],["B01114","","120",""],["B01120","","120",""],["B01121","","120",""],["B01122","","120",""],["B01130","","120",""],["B01131","","120",""],["B01132","","120",""],["B01140","","120",""],["B01141","","120",""],["B01142","","120",""],["B01150","","120",""],["B01151","","120",""],["B01152","","120",""],["B01160","","120",""],["B01161","","120",""],["B01170","","120",""],["B01171","","120",""],["B01180","","120",""],["B01181","","120",""],["B01182","","120",""],["B01190","","120",""],["B01191","","120",""],["B01192","","120",""],["B01200","","120",""],["B01201","","120",""],["B01210","","120",""],["B01211","","120",""],["B01220","","120",""],["B01221","","120",""],["B01222","","120",""],["B01230","","120",""],["B01231","","120",""],["B01232","","120",""],["B01240","","120",""],["B01241","","120",""],["B01242","","120",""],["B01250","","120",""],["B01251","","120",""],["B01252","","120",""],["B01260","","120",""],["B01261","","120",""],["B01262","","120",""],["B01270","","120",""],["B01271","","120",""],["B01272","","120",""],["B01280","","120",""],["B01281","","120",""],["B01282","","120",""],["B01290","","120",""],["B01291","","120",""],["B01292","","120",""],["B01300","","120",""],["B01301","","120",""],["B01302","","120",""],["B01310","","120",""],["B01311","","120",""],["B01312","","120",""],["B01320","","120",""],["B01321","","120",""],["B01322","","120",""],["B01330","","120",""],["B01331","","120",""],["B01332","","120",""],["B01340","","120",""],["B01341","","120",""],["B01342","","120",""],["B01350","","120",""],["B01351","","120",""],["B01352","","120",""],["B01360","","120",""],["B01361","","120",""],["B01362","","120",""],["B01370","","120",""],["B01371","","120",""],["B01372","","120",""],["B01380","","120",""],["B01381","","120",""],["B01382","","120",""],["B01390","","120",""],["B01391","","120",""],["B01392","","120",""],["B01400","","120",""],["B01401","","120",""],["B01402","","120",""],["B01410","","120",""],["B01411","","120",""],["B01412","","120",""],["B01420","","120",""],["B01421","","120",""],["B01422","","120",""],["B01430","","120",""],["B01431","","120",""],["B01432","","120",""],["B02010","","120",""],["B02011","","120",""],["B02012","","120",""],["B02013","","120",""],["B02020","","120",""],["B02021","","120",""],["B02022","","120",""],["B02023","","120",""],["B02030","","120",""],["B02031","","120",""],["B02032","","120",""],["B02040","","120",""],["B02041","","120",""],["B02042","","120",""],["B02050","","120",""],["B02051","","120",""],["B02052","","120",""],["B02060","","120",""],["B02061","","120",""],["B02062","","120",""],["B02070","","120",""],["B02071","","120",""],["B02072","","120",""],["B02073","","120",""],["B02080","","120",""],["B02081","","120",""],["B02082","","120",""],["B02083","","120",""],["B02090","","120",""],["B02091","","120",""],["B02092","","120",""],["B02093","","120",""],["B02100","","120",""],["B02101","","120",""],["B02102","","120",""],["B02103","","120",""],["B02110","","120",""],["B02111","","120",""],["B02112","","120",""],["B02120","","120",""],["B02121","","120",""],["B02122","","120",""],["B02130","","120",""],["B02131","","120",""],["B02132","","120",""],["B02133","","120",""],["B02140","","120",""],["B02141","","120",""],["B02142","","120",""],["B02143","","120",""],["B02150","","120",""],["B02151","","120",""],["B02152","","120",""],["B02160","","120",""],["B02161","","120",""],["B02162","","120",""],["B02170","","120",""],["B02171","","120",""],["B02180","","120",""],["B02181","","120",""],["B02190","","120",""],["B02191","","120",""],["B02192","","120",""],["B02200","","120",""],["B02201","","120",""],["B02202","","120",""],["B02210","","120",""],["B02211","","120",""],["B02212","","120",""],["B02220","","120",""],["B02221","","120",""],["B02222","","120",""],["B02230","","120",""],["B02231","","120",""],["B02240","","120",""],["B02241","","120",""],["B02250","","120",""],["B02251","","120",""],["B02252","","120",""],["B02260","","120",""],["B02261","","120",""],["B02262","","120",""],["B02270","","120",""],["B02271","","120",""],["B02272","","120",""],["B02280","","120",""],["B02281","","120",""],["B02282","","120",""],["B02290","","120",""],["B02291","","120",""],["B02300","","120",""],["B02301","","120",""],["B02310","","120",""],["B02311","","120",""],["B02320","","120",""],["B02321","","120",""],["B02330","","120",""],["B02331","","120",""],["B02332","","120",""],["B02340","","120",""],["B02341","","120",""],["B02342","","120",""],["B02350","","120",""],["B02351","","120",""],["B02360","","120",""],["B02361","","120",""],["B02370","","120",""],["B02371","","120",""],["B02372","","120",""],["B02380","","120",""],["B02381","","120",""],["B02382","","120",""],["B02390","","120",""],["B02391","","120",""],["B02392","","120",""],["B02400","","120",""],["B02401","","120",""],["B02410","","120",""],["B02411","","120",""],["B02420","","120",""],["B02421","","120",""],["B03010","","120",""],["B03011","","120",""],["B03012","","120",""],["B03013","","120",""],["B03020","","120",""],["B03021","","120",""],["B03022","","120",""],["B03023","","120",""],["B03030","","120",""],["B03031","","120",""],["B03032","","120",""],["B03040","","120",""],["B03041","","120",""],["B03042","","120",""],["B03050","","120",""],["B03051","","120",""],["B03052","","120",""],["B03060","","120",""],["B03061","","120",""],["B03062","","120",""],["B03070","","120",""],["B03071","","120",""],["B03072","","120",""],["B03073","","120",""],["B03080","","120",""],["B03081","","120",""],["B03082","","120",""],["B03083","","120",""],["B03090","","120",""],["B03091","","120",""],["B03092","","120",""],["B03093","","120",""],["B03100","","120",""],["B03101","","120",""],["B03102","","120",""],["B03103","","120",""],["B03110","","120",""],["B03111","","120",""],["B03112","","120",""],["B03120","","120",""],["B03121","","120",""],["B03122","","120",""],["B03130","","120",""],["B03131","","120",""],["B03132","","120",""],["B03133","","120",""],["B03140","","120",""],["B03141","","120",""],["B03142","","120",""],["B03143","","120",""],["B03150","","120",""],["B03151","","120",""],["B03160","","120",""],["B03161","","120",""],["B03170","","120",""],["B03171","","120",""],["B03172","","120",""],["B03180","","120",""],["B03181","","120",""],["B03182","","120",""],["B03190","","120",""],["B03191","","120",""],["B03192","","120",""],["B03200","","120",""],["B03201","","120",""],["B03202","","120",""],["B03210","","120",""],["B03211","","120",""],["B03220","","120",""],["B03221","","120",""],["B03230","","120",""],["B03231","","120",""],["B03232","","120",""],["B03240","","120",""],["B03241","","120",""],["B03242","","120",""],["B03250","","120",""],["B03251","","120",""],["B03252","","120",""],["B03260","","120",""],["B03261","","120",""],["B03262","","120",""],["B03270","","120",""],["B03271","","120",""],["B03280","","120",""],["B03281","","120",""],["B03290","","120",""],["B03291","","120",""],["B03292","","120",""],["B03300","","120",""],["B03301","","120",""],["B03302","","120",""],["B03310","","120",""],["B03311","","120",""],["B03312","","120",""],["B03320","","120",""],["B03321","","120",""],["B03322","","120",""],["B03330","","120",""],["B03331","","120",""],["B03340","","120",""],["B03341","","120",""],["B03350","","120",""],["B03351","","120",""],["B03352","","120",""],["B03360","","120",""],["B03361","","120",""],["B03362","","120",""],["B03370","","120",""],["B03371","","120",""],["B03380","","120",""],["B03381","","120",""],["B03390","","120",""],["B03391","","120",""],["B03400","","120",""],["B03401","","120",""],["B04010","","120",""],["B04011","","120",""],["B04012","","120",""],["B04013","","120",""],["B04020","","120",""],["B04021","","120",""],["B04022","","120",""],["B04023","","120",""],["B04030","","120",""],["B04031","","120",""],["B04032","","120",""],["B04033","","120",""],["B04040","","120",""],["B04041","","120",""],["B04042","","120",""],["B04043","","120",""],["B04050","","120",""],["B04051","","120",""],["B04052","","120",""],["B04060","","120",""],["B04061","","120",""],["B04062","","120",""],["B04070","","120",""],["B04071","","120",""],["B04072","","120",""],["B04073","","120",""],["B04080","","120",""],["B04081","","120",""],["B04082","","120",""],["B04083","","120",""],["B04090","","120",""],["B04091","","120",""],["B04092","","120",""],["B04093","","120",""],["B04100","","120",""],["B04101","","120",""],["B04102","","120",""],["B04103","","120",""],["B04110","","120",""],["B04111","","120",""],["B04112","","120",""],["B04120","","120",""],["B04121","","120",""],["B04122","","120",""],["B04130","","120",""],["B04131","","120",""],["B04132","","120",""],["B04133","","120",""],["B04140","","120",""],["B04141","","120",""],["B04142","","120",""],["B04143","","120",""],["B04150","","120",""],["B04151","","120",""],["B04152","","120",""],["B04160","","120",""],["B04161","","120",""],["B04162","","120",""],["B04170","","120",""],["B04171","","120",""],["B04180","","120",""],["B04181","","120",""],["B04190","","120",""],["B04191","","120",""],["B04192","","120",""],["B04200","","120",""],["B04201","","120",""],["B04202","","120",""],["B04210","","120",""],["B04211","","120",""],["B04212","","120",""],["B04220","","120",""],["B04221","","120",""],["B04222","","120",""],["B04230","","120",""],["B04231","","120",""],["B04240","","120",""],["B04241","","120",""],["B04250","","120",""],["B04251","","120",""],["B04252","","120",""],["B04260","","120",""],["B04261","","120",""],["B04262","","120",""],["B04270","","120",""],["B04271","","120",""],["B04272","","120",""],["B04280","","120",""],["B04281","","120",""],["B04282","","120",""],["B04290","","120",""],["B04291","","120",""],["B04300","","120",""],["B04301","","120",""],["B04310","","120",""],["B04311","","120",""],["B04320","","120",""],["B04321","","120",""],["B04330","","120",""],["B04331","","120",""],["B04340","","120",""],["B04341","","120",""],["B04350","","120",""],["B04351","","120",""],["B04360","","120",""],["B04361","","120",""],["B04370","","120",""],["B04371","","120",""],["B04380","","120",""],["B04381","","120",""],["B04390","","120",""],["B04391","","120",""],["B04400","","120",""],["B04401","","120",""],["B05010","","120",""],["B05011","","120",""],["B05012","","120",""],["B05013","","120",""],["B05020","","120",""],["B05021","","120",""],["B05022","","120",""],["B05023","","120",""],["B05030","","120",""],["B05031","","120",""],["B05032","","120",""],["B05033","","120",""],["B05040","","120",""],["B05041","","120",""],["B05042","","120",""],["B05043","","120",""],["B05050","","120",""],["B05051","","120",""],["B05052","","120",""],["B05060","","120",""],["B05061","","120",""],["B05062","","120",""],["B05070","","120",""],["B05071","","120",""],["B05072","","120",""],["B05073","","120",""],["B05080","","120",""],["B05081","","120",""],["B05082","","120",""],["B05083","","120",""],["B05090","","120",""],["B05091","","120",""],["B05092","","120",""],["B05093","","120",""],["B05100","","120",""],["B05101","","120",""],["B05102","","120",""],["B05103","","120",""],["B05110","","120",""],["B05111","","120",""],["B05112","","120",""],["B05120","","120",""],["B05121","","120",""],["B05122","","120",""],["B05130","","120",""],["B05131","","120",""],["B05132","","120",""],["B05140","","120",""],["B05141","","120",""],["B05142","","120",""],["B05150","","120",""],["B05151","","120",""],["B05160","","120",""],["B05161","","120",""],["B05170","","120",""],["B05171","","120",""],["B05180","","120",""],["B05181","","120",""],["B05190","","120",""],["B05191","","120",""],["B05200","","120",""],["B05201","","120",""],["B05210","","120",""],["B05211","","120",""],["B05220","","120",""],["B05221","","120",""],["B05230","","120",""],["B05231","","120",""],["B05240","","120",""],["B05241","","120",""],["B05250","","120",""],["B05251","","120",""],["B05260","","120",""],["B05261","","120",""],["B05270","","120",""],["B05271","","120",""],["B05280","","120",""],["B05281","","120",""],["B05290","","120",""],["B05291","","120",""],["B05300","","120",""],["B05301","","120",""],["B05310","","120",""],["B05311","","120",""],["B05320","","120",""],["B05321","","120",""],["B05330","","120",""],["B05331","","120",""],["B05340","","120",""],["B05341","","120",""],["B05350","","120",""],["B05351","","120",""],["B05360","","120",""],["B05361","","120",""],["B05370","","120",""],["B05371","","120",""],["B05380","","120",""],["B05381","","120",""],["B06010","","120",""],["B06011","","120",""],["B06012","","120",""],["B06020","","120",""],["B06021","","120",""],["B06022","","120",""],["B06030","","120",""],["B06031","","120",""],["B06032","","120",""],["B06040","","120",""],["B06041","","120",""],["B06042","","120",""],["B06050","","","Estantería"],["B06051","","","Estantería"],["B06052","","","Estantería"],["B06053","","","Estantería"],["B06054","","","Estantería"],["B06055","","","Estantería"],["B06060","","120",""],["B06061","","120",""],["B06062","","120",""],["B06070","","120",""],["B06071","","120",""],["B06072","","120",""],["B06080","","120",""],["B06081","","120",""],["B06082","","120",""],["B06090","","120",""],["B06091","","120",""],["B06092","","120",""],["B06100","","120",""],["B06101","","120",""],["B06102","","120",""],["B06110","","120",""],["B06111","","120",""],["B06112","","120",""],["B06120","","120",""],["B06121","","120",""],["B06122","","120",""],["B06130","","120",""],["B06131","","120",""],["B06132","","120",""],["B06140","","120",""],["B06141","","120",""],["B06142","","120",""],["B06150","","120",""],["B06151","","120",""],["B06152","","120",""],["B06160","","120",""],["B06161","","120",""],["B06162","","120",""],["B06170","","120",""],["B06171","","120",""],["B06172","","120",""],["B06180","","120",""],["B06181","","120",""],["B06182","","120",""],["B06190","","120",""],["B06191","","120",""],["B06192","","120",""],["B06200","","120",""],["B06201","","120",""],["B06202","","120",""],["B06210","","120",""],["B06211","","120",""],["B06212","","120",""],["B06220","","120",""],["B06221","","120",""],["B06222","","120",""],["B06230","","120",""],["B06231","","120",""],["B06232","","120",""],["B06240","","120",""],["B06241","","120",""],["B06242","","120",""],["B06250","","120",""],["B06251","","120",""],["B06252","","120",""],["B06260","","120",""],["B06261","","120",""],["B06262","","120",""],["B06270","","120",""],["B06271","","120",""],["B06272","","120",""],["B06280","","120",""],["B06281","","120",""],["B06282","","120",""],["B06290","","120",""],["B06291","","120",""],["B06292","","120",""],["B06300","","120",""],["B06301","","120",""],["B06302","","120",""],["B06310","","120",""],["B06311","","120",""],["B06312","","120",""],["B06320","","120",""],["B06321","","120",""],["B06322","","120",""],["B06330","","120",""],["B06331","","120",""],["B07010","","120",""],["B07011","","120",""],["B07012","","120",""],["B07020","","120",""],["B07021","","120",""],["B07022","","120",""],["B07030","","120",""],["B07031","","120",""],["B07032","","120",""],["B07040","","120",""],["B07041","","120",""],["B07042","","120",""],["B07050","","","Estantería"],["B07051","","","Estantería"],["B07052","","","Estantería"],["B07053","","","Estantería"],["B07054","","","Estantería"],["B07055","","","Estantería"],["B07060","","120",""],["B07061","","120",""],["B07062","","120",""],["B07070","","120",""],["B07071","","120",""],["B07072","","120",""],["B07080","","120",""],["B07081","","120",""],["B07082","","120",""],["B07090","","120",""],["B07091","","120",""],["B07092","","120",""],["B07100","","120",""],["B07101","","120",""],["B07102","","120",""],["B07110","","120",""],["B07111","","120",""],["B07112","","120",""],["B07120","","120",""],["B07121","","120",""],["B07122","","120",""],["B07130","","120",""],["B07131","","120",""],["B07132","","120",""],["B07140","","120",""],["B07141","","120",""],["B07142","","120",""],["B07150","","120",""],["B07151","","120",""],["B07152","","120",""],["B07160","","120",""],["B07161","","120",""],["B07162","","120",""],["B07170","","120",""],["B07171","","120",""],["B07172","","120",""],["B07180","","120",""],["B07181","","120",""],["B07182","","120",""],["B07190","","120",""],["B07191","","120",""],["B07192","","120",""],["B07200","","120",""],["B07201","","120",""],["B07202","","120",""],["B07210","","120",""],["B07211","","120",""],["B07212","","120",""],["B07220","","120",""],["B07221","","120",""],["B07222","","120",""],["B07230","","120",""],["B07231","","120",""],["B07232","","120",""],["B07240","","120",""],["B07241","","120",""],["B07242","","120",""],["B07250","","120",""],["B07251","","120",""],["B07252","","120",""],["B07260","","120",""],["B07261","","120",""],["B07262","","120",""],["B07270","","120",""],["B07271","","120",""],["B07272","","120",""],["B07280","","120",""],["B07281","","120",""],["B07282","","120",""],["B07290","","120",""],["B07291","","120",""],["B07292","","120",""],["B07300","","120",""],["B07301","","120",""],["B07302","","120",""],["B07310","","120",""],["B07311","","120",""],["B07312","","120",""],["B07320","","120",""],["B07321","","120",""],["B07322","","120",""],["B07330","","120",""],["B07331","","120",""],["B08010","","120",""],["B08011","","120",""],["B08012","","120",""],["B08020","","120",""],["B08021","","120",""],["B08022","","120",""],["B08030","","120",""],["B08031","","120",""],["B08032","","120",""],["B08040","","120",""],["B08041","","120",""],["B08042","","120",""],["B08050","","120",""],["B08051","","120",""],["B08060","","120",""],["B08061","","120",""],["B08070","","120",""],["B08071","","120",""],["B08072","","120",""],["B08080","","120",""],["B08081","","120",""],["B08082","","120",""],["B08090","","120",""],["B08091","","120",""],["B08092","","120",""],["B08100","","120",""],["B08101","","120",""],["B08102","","120",""],["B08110","","120",""],["B08111","","120",""],["B08120","","120",""],["B08121","","120",""],["B08130","","120",""],["B08131","","120",""],["B08140","","120",""],["B08141","","120",""],["B08150","","120",""],["B08151","","120",""],["B08160","","120",""],["B08161","","120",""],["B08170","","120",""],["B08171","","120",""],["B08180","","120",""],["B08181","","120",""],["B08190","","120",""],["B08191","","120",""],["B08192","","120",""],["B08200","","120",""],["B08201","","120",""],["B08202","","120",""],["B08210","","120",""],["B08211","","120",""],["B08212","","120",""],["B08220","","120",""],["B08221","","120",""],["B08222","","120",""],["B08230","","120",""],["B08231","","120",""],["B08240","","120",""],["B08241","","120",""],["B08250","","120",""],["B08251","","120",""],["B08252","","120",""],["B08260","","120",""],["B08261","","120",""],["B08262","","120",""],["B08270","","120",""],["B08271","","120",""],["B08272","","120",""],["B08280","","120",""],["B08281","","120",""],["B08282","","120",""],["B08290","","120",""],["B08291","","120",""],["B08300","","120",""],["B08301","","120",""],["B08310","","120",""],["B08311","","120",""],["B08312","","120",""],["B08320","","120",""],["B08321","","120",""],["B08322","","120",""],["B08330","","120",""],["B08331","","120",""],["B08332","","120",""],["B08340","","120",""],["B08341","","120",""],["B08342","","120",""],["B08350","","120",""],["B08351","","120",""],["B08352","","120",""],["B08360","","120",""],["B08361","","120",""],["B08362","","120",""],["B08370","","120",""],["B08371","","120",""],["B08372","","120",""],["B08380","","120",""],["B08381","","120",""],["B08382","","120",""],["B08390","","120",""],["B08391","","120",""],["B08392","","120",""],["B08400","","120",""],["B08401","","120",""],["B08402","","120",""],["B08410","","120",""],["B08411","","120",""],["B08420","","120",""],["B08421","","120",""],["B09010","","120",""],["B09011","","120",""],["B09012","","120",""],["B09020","","120",""],["B09021","","120",""],["B09022","","120",""],["B09030","","120",""],["B09031","","120",""],["B09032","","120",""],["B09040","","120",""],["B09041","","120",""],["B09042","","120",""],["B09050","","120",""],["B09051","","120",""],["B09060","","120",""],["B09061","","120",""],["B09070","","120",""],["B09071","","120",""],["B09072","","120",""],["B09080","","120",""],["B09081","","120",""],["B09082","","120",""],["B09090","","120",""],["B09091","","120",""],["B09092","","120",""],["B09100","","120",""],["B09101","","120",""],["B09102","","120",""],["B09110","","120",""],["B09111","","120",""],["B09120","","120",""],["B09121","","120",""],["B09130","","120",""],["B09131","","120",""],["B09140","","120",""],["B09141","","120",""],["B09150","","120",""],["B09151","","120",""],["B09160","","120",""],["B09161","","120",""],["B09170","","120",""],["B09171","","120",""],["B09180","","120",""],["B09181","","120",""],["B09190","","120",""],["B09191","","120",""],["B09192","","120",""],["B09200","","120",""],["B09201","","120",""],["B09202","","120",""],["B09210","","120",""],["B09211","","120",""],["B09212","","120",""],["B09220","","120",""],["B09221","","120",""],["B09222","","120",""],["B09230","","120",""],["B09231","","120",""],["B09240","","120",""],["B09241","","120",""],["B09250","","120",""],["B09251","","120",""],["B09252","","120",""],["B09260","","120",""],["B09261","","120",""],["B09262","","120",""],["B09270","","120",""],["B09271","","120",""],["B09272","","120",""],["B09280","","120",""],["B09281","","120",""],["B09282","","120",""],["B09290","","120",""],["B09291","","120",""],["B09300","","120",""],["B09301","","120",""],["B10010","","120",""],["B10011","","120",""],["B10020","","120",""],["B10021","","120",""],["B10030","","120",""],["B10031","","120",""],["B10032","","120",""],["B10040","","120",""],["B10041","","120",""],["B10042","","120",""],["B10050","","120",""],["B10051","","120",""],["B10052","","120",""],["B10060","","120",""],["B10061","","120",""],["B10062","","120",""],["B10070","","120",""],["B10071","","120",""],["B10080","","120",""],["B10081","","120",""],["B10090","","120",""],["B10091","","120",""],["B10100","","120",""],["B10101","","120",""],["B10110","","120",""],["B10111","","120",""],["B10120","","120",""],["B10121","","120",""],["B10130","","120",""],["B10131","","120",""],["B10132","","120",""],["B10140","","120",""],["B10141","","120",""],["B10142","","120",""],["B10150","","120",""],["B10151","","120",""],["B10152","","120",""],["B10160","","120",""],["B10161","","120",""],["B10162","","120",""],["B10170","","120",""],["B10171","","120",""],["B10172","","120",""],["B10180","","120",""],["B10181","","120",""],["B10182","","120",""],["B10190","","120",""],["B10191","","120",""],["B10192","","120",""],["B10200","","120",""],["B10201","","120",""],["B10202","","120",""],["B10210","","120",""],["B10211","","120",""],["B10212","","120",""],["B10220","","120",""],["B10221","","120",""],["B10222","","120",""],["B10230","","120",""],["B10231","","120",""],["B10232","","120",""],["B10240","","120",""],["B10241","","120",""],["B10242","","120",""],["B10250","","120",""],["B10251","","120",""],["B10252","","120",""],["B10260","","120",""],["B10261","","120",""],["B10262","","120",""],["B11010","","120",""],["B11011","","120",""],["B11012","","120",""],["B11020","","120",""],["B11022","","120",""],["B11021","","120",""],["B11030","","120",""],["B11031","","120",""],["B11032","","120",""],["B11040","","120",""],["B11041","","120",""],["B11042","","120",""],["B11050","","120",""],["B11051","","120",""],["B11052","","120",""],["B11060","","120",""],["B11061","","120",""],["B11062","","120",""],["B11070","","120",""],["B11071","","120",""],["B11072","","120",""],["B11080","","120",""],["B11081","","120",""],["B11082","","120",""],["B11090","","120",""],["B11091","","120",""],["B11100","","120",""],["B11101","","120",""],["B11110","","120",""],["B11111","","120",""],["B11120","","120",""],["B11121","","120",""],["B11130","","120",""],["B11131","","120",""],["B11132","","120",""],["B11140","","120",""],["B11141","","120",""],["B11142","","120",""],["B11150","","120",""],["B11151","","120",""],["B11152","","120",""],["B11160","","120",""],["B11161","","120",""],["B11162","","120",""],["B11170","","120",""],["B11171","","120",""],["B11172","","120",""],["B11180","","120",""],["B11181","","120",""],["B11182","","120",""],["B11190","","120",""],["B11191","","120",""],["B11192","","120",""],["B11200","","120",""],["B11201","","120",""],["B11202","","120",""],["B11210","","120",""],["B11211","","120",""],["B11212","","120",""],["B11220","","120",""],["B11221","","120",""],["B11222","","120",""],["B11230","","120",""],["B11231","","120",""],["B11232","","120",""],["B11240","","120",""],["B11241","","120",""],["B11242","","120",""],["B11250","","120",""],["B11251","","120",""],["B11252","","120",""],["B11260","","120",""],["B11261","","120",""],["B11262","","120",""],["B12010","","120",""],["B12011","","120",""],["B12020","","120",""],["B12021","","120",""],["B12030","","120",""],["B12031","","120",""],["B12040","","120",""],["B12041","","120",""],["B12050","","120",""],["B12051","","120",""],["B12060","","120",""],["B12061","","120",""],["B12070","","120",""],["B12071","","120",""],["B12080","","120",""],["B12081","","120",""],["B12090","","120",""],["B12091","","120",""],["B12092","","120",""],["B12100","","120",""],["B12101","","120",""],["B12102","","120",""],["B12110","","120",""],["B12111","","120",""],["B12112","","120",""],["B12120","","120",""],["B12121","","120",""],["B12122","","120",""],["B12130","","120",""],["B12131","","120",""],["B12132","","120",""],["B12140","","120",""],["B12141","","120",""],["B12142","","120",""],["B12150","","120",""],["B12151","","120",""],["B12152","","120",""],["B12160","","120",""],["B12161","","120",""],["B12162","","120",""],["B12170","","120",""],["B12171","","120",""],["B12172","","120",""],["B12180","","120",""],["B12181","","120",""],["B12182","","120",""],["B12190","","120",""],["B12191","","120",""],["B12192","","120",""],["B12200","","120",""],["B12201","","120",""],["B12202","","120",""],["B12210","","120",""],["B12211","","120",""],["B12212","","120",""],["B12220","","120",""],["B12221","","120",""],["B12222","","120",""],["B12230","","","Estantería"],["B12231","","","Estantería"],["B12232","","","Estantería"],["B12233","","","Estantería"],["B12234","","","Estantería"],["B12240","","","Estantería"],["B12241","","","Estantería"],["B12242","","","Estantería"],["B12243","","","Estantería"],["B13010","","120",""],["B13011","","120",""],["B13020","","120",""],["B13021","","120",""],["B13022","","120",""],["B13030","","120",""],["B13031","","120",""],["B13032","","120",""],["B13040","","120",""],["B13041","","120",""],["B13042","","120",""],["B13050","","120",""],["B13051","","120",""],["B13052","","120",""],["B13060","","120",""],["B13061","","120",""],["B13062","","120",""],["B13070","","120",""],["B13071","","120",""],["B13072","","120",""],["B13080","","120",""],["B13081","","120",""],["B13082","","120",""],["B06332","","120",""],["B07332","","120",""]];
+var POS = [["B12234",6,40],["B12233",7,40],["B12243",7,41],["B12092",8,24],["B12102",8,25],["B12112",8,26],["B12122",8,27],["B12132",8,28],["B12142",8,29],["B12152",8,30],["B12162",8,31],["B12172",8,33],["B12182",8,34],["B12192",8,35],["B12202",8,36],["B12212",8,37],["B12222",8,38],["B12232",8,40],["B12242",8,41],["B12011",9,13],["B12021",9,14],["B12031",9,15],["B12041",9,16],["B12051",9,17],["B12061",9,18],["B12071",9,19],["B12081",9,20],["B12091",9,24],["B12101",9,25],["B12111",9,26],["B12121",9,27],["B12131",9,28],["B12141",9,29],["B12151",9,30],["B12161",9,31],["B12171",9,33],["B12181",9,34],["B12191",9,35],["B12201",9,36],["B12211",9,37],["B12221",9,38],["B12231",9,40],["B12241",9,41],["B12010",10,13],["B12020",10,14],["B12030",10,15],["B12040",10,16],["B12050",10,17],["B12060",10,18],["B12070",10,19],["B12080",10,20],["B12090",10,24],["B12100",10,25],["B12110",10,26],["B12120",10,27],["B12130",10,28],["B12140",10,29],["B12150",10,30],["B12160",10,31],["B12170",10,33],["B12180",10,34],["B12190",10,35],["B12200",10,36],["B12210",10,37],["B12220",10,38],["B12230",10,40],["B12240",10,41],["B11032",15,11],["B11042",15,12],["B11052",15,13],["B11062",15,14],["B11132",15,24],["B11142",15,25],["B11152",15,26],["B11162",15,27],["B11172",15,28],["B11182",15,29],["B11192",15,30],["B11202",15,31],["B11212",15,32],["B11222",15,33],["B11232",15,34],["B11242",15,35],["B11252",15,36],["B11262",15,37],["B13010",15,40],["B13011",15,41],["B11011",16,9],["B11021",16,10],["B11031",16,11],["B11041",16,12],["B11051",16,13],["B11061",16,14],["B11071",16,15],["B11081",16,16],["B11091",16,17],["B11101",16,18],["B11111",16,19],["B11121",16,20],["B11131",16,24],["B11141",16,25],["B11151",16,26],["B11161",16,27],["B11171",16,28],["B11181",16,29],["B11191",16,30],["B11201",16,31],["B11211",16,32],["B11221",16,33],["B11231",16,34],["B11241",16,35],["B11251",16,36],["B11261",16,37],["B13020",16,40],["B13021",16,41],["B11010",17,9],["B11020",17,10],["B11030",17,11],["B11040",17,12],["B11050",17,13],["B11060",17,14],["B11070",17,15],["B11080",17,16],["B11090",17,17],["B11100",17,18],["B11110",17,19],["B11120",17,20],["B11130",17,24],["B11140",17,25],["B11150",17,26],["B11160",17,27],["B11170",17,28],["B11180",17,29],["B11190",17,30],["B11200",17,31],["B11210",17,32],["B11220",17,33],["B11230",17,34],["B11240",17,35],["B11250",17,36],["B11260",17,37],["B13030",17,40],["B13031",17,41],["B13032",17,42],["B13040",18,40],["B13041",18,41],["B13042",18,42],["B13050",19,40],["B13051",19,41],["B13052",19,42],["B10032",20,11],["B10042",20,12],["B10052",20,13],["B10062",20,14],["B10132",20,24],["B10142",20,25],["B10152",20,26],["B10162",20,27],["B10172",20,28],["B10182",20,29],["B10192",20,30],["B10202",20,31],["B10212",20,32],["B10222",20,33],["B10232",20,34],["B10242",20,35],["B10252",20,36],["B10262",20,37],["B13060",20,40],["B13061",20,41],["B13062",20,42],["B10011",21,9],["B10021",21,10],["B10031",21,11],["B10041",21,12],["B10051",21,13],["B10061",21,14],["B10071",21,15],["B10081",21,16],["B10091",21,17],["B10101",21,18],["B10111",21,19],["B10121",21,20],["B10131",21,24],["B10141",21,25],["B10151",21,26],["B10161",21,27],["B10171",21,28],["B10181",21,29],["B10191",21,30],["B10201",21,31],["B10211",21,32],["B10221",21,33],["B10231",21,34],["B10241",21,35],["B10251",21,36],["B10261",21,37],["B13070",21,40],["B13071",21,41],["B13072",21,42],["B10010",22,9],["B10020",22,10],["B10030",22,11],["B10040",22,12],["B10050",22,13],["B10060",22,14],["B10070",22,15],["B10080",22,16],["B10090",22,17],["B10100",22,18],["B10110",22,19],["B10120",22,20],["B10130",22,24],["B10140",22,25],["B10150",22,26],["B10160",22,27],["B10170",22,28],["B10180",22,29],["B10190",22,30],["B10200",22,31],["B10210",22,32],["B10220",22,33],["B10230",22,34],["B10240",22,35],["B10250",22,36],["B10260",22,37],["B13080",22,40],["B13081",22,41],["B13082",22,42],["B09012",27,5],["B09022",27,6],["B09032",27,7],["B09042",27,8],["B09072",27,11],["B09082",27,12],["B09092",27,13],["B09102",27,14],["B09192",27,26],["B09202",27,27],["B09212",27,28],["B09222",27,29],["B09252",27,32],["B09262",27,33],["B09272",27,34],["B09282",27,35],["B09011",28,5],["B09021",28,6],["B09031",28,7],["B09041",28,8],["B09051",28,9],["B09061",28,10],["B09071",28,11],["B09081",28,12],["B09091",28,13],["B09101",28,14],["B09111",28,15],["B09121",28,16],["B09131",28,17],["B09141",28,18],["B09151",28,19],["B09161",28,20],["B09171",28,24],["B09181",28,25],["B09191",28,26],["B09201",28,27],["B09211",28,28],["B09221",28,29],["B09231",28,30],["B09241",28,31],["B09251",28,32],["B09261",28,33],["B09271",28,34],["B09281",28,35],["B09291",28,36],["B09301",28,37],["B09010",29,5],["B09020",29,6],["B09030",29,7],["B09040",29,8],["B09050",29,9],["B09060",29,10],["B09070",29,11],["B09080",29,12],["B09090",29,13],["B09100",29,14],["B09110",29,15],["B09120",29,16],["B09130",29,17],["B09140",29,18],["B09150",29,19],["B09160",29,20],["B09170",29,24],["B09180",29,25],["B09190",29,26],["B09200",29,27],["B09210",29,28],["B09220",29,29],["B09230",29,30],["B09240",29,31],["B09250",29,32],["B09260",29,33],["B09270",29,34],["B09280",29,35],["B09290",29,36],["B09300",29,37],["B08012",32,5],["B08022",32,6],["B08032",32,7],["B08042",32,8],["B08072",32,11],["B08082",32,12],["B08092",32,13],["B08102",32,14],["B08192",32,26],["B08202",32,27],["B08212",32,28],["B08222",32,29],["B08252",32,32],["B08262",32,33],["B08272",32,34],["B08282",32,35],["B08312",32,41],["B08322",32,42],["B08332",32,43],["B08342",32,44],["B08352",32,45],["B08362",32,46],["B08372",32,47],["B08382",32,48],["B08392",32,49],["B08402",32,50],["B08011",33,5],["B08021",33,6],["B08031",33,7],["B08041",33,8],["B08051",33,9],["B08061",33,10],["B08071",33,11],["B08081",33,12],["B08091",33,13],["B08101",33,14],["B08111",33,15],["B08121",33,16],["B08131",33,17],["B08141",33,18],["B08151",33,19],["B08161",33,20],["B08171",33,24],["B08181",33,25],["B08191",33,26],["B08201",33,27],["B08211",33,28],["B08221",33,29],["B08231",33,30],["B08241",33,31],["B08251",33,32],["B08261",33,33],["B08271",33,34],["B08281",33,35],["B08291",33,36],["B08301",33,37],["B08311",33,41],["B08321",33,42],["B08331",33,43],["B08341",33,44],["B08351",33,45],["B08361",33,46],["B08371",33,47],["B08381",33,48],["B08391",33,49],["B08401",33,50],["B08411",33,51],["B08421",33,52],["B08010",34,5],["B08020",34,6],["B08030",34,7],["B08040",34,8],["B08050",34,9],["B08060",34,10],["B08070",34,11],["B08080",34,12],["B08090",34,13],["B08100",34,14],["B08110",34,15],["B08120",34,16],["B08130",34,17],["B08140",34,18],["B08150",34,19],["B08160",34,20],["B08170",34,24],["B08180",34,25],["B08190",34,26],["B08200",34,27],["B08210",34,28],["B08220",34,29],["B08230",34,30],["B08240",34,31],["B08250",34,32],["B08260",34,33],["B08270",34,34],["B08280",34,35],["B08290",34,36],["B08300",34,37],["B08310",34,41],["B08320",34,42],["B08330",34,43],["B08340",34,44],["B08350",34,45],["B08360",34,46],["B08370",34,47],["B08380",34,48],["B08390",34,49],["B08400",34,50],["B08410",34,51],["B08420",34,52],["B07012",39,5],["B07022",39,6],["B07032",39,7],["B07042",39,8],["B07055",39,9],["B07062",39,10],["B07072",39,11],["B07082",39,12],["B07092",39,13],["B07102",39,14],["B07112",39,15],["B07122",39,24],["B07132",39,25],["B07142",39,26],["B07152",39,27],["B07162",39,28],["B07172",39,29],["B07182",39,31],["B07192",39,32],["B07202",39,33],["B07212",39,34],["B07222",39,35],["B07232",39,36],["B07242",39,41],["B07252",39,42],["B07262",39,43],["B07272",39,44],["B07282",39,46],["B07292",39,47],["B07302",39,48],["B07312",39,49],["B07322",39,50],["B07332",39,51],["B07011",40,5],["B07021",40,6],["B07031",40,7],["B07041",40,8],["B07054",40,9],["B07061",40,10],["B07071",40,11],["B07081",40,12],["B07091",40,13],["B07101",40,14],["B07111",40,15],["B07121",40,24],["B07131",40,25],["B07141",40,26],["B07151",40,27],["B07161",40,28],["B07171",40,29],["B07181",40,31],["B07191",40,32],["B07201",40,33],["B07211",40,34],["B07221",40,35],["B07231",40,36],["B07241",40,41],["B07251",40,42],["B07261",40,43],["B07271",40,44],["B07281",40,46],["B07291",40,47],["B07301",40,48],["B07311",40,49],["B07321",40,50],["B07331",40,51],["B07010",41,5],["B07020",41,6],["B07030",41,7],["B07040",41,8],["B07053",41,9],["B07060",41,10],["B07070",41,11],["B07080",41,12],["B07090",41,13],["B07100",41,14],["B07110",41,15],["B07120",41,24],["B07130",41,25],["B07140",41,26],["B07150",41,27],["B07160",41,28],["B07170",41,29],["B07180",41,31],["B07190",41,32],["B07200",41,33],["B07210",41,34],["B07220",41,35],["B07230",41,36],["B07240",41,41],["B07250",41,42],["B07260",41,43],["B07270",41,44],["B07280",41,46],["B07290",41,47],["B07300",41,48],["B07310",41,49],["B07320",41,50],["B07330",41,51],["B07052",42,9],["B07051",43,9],["B07050",44,9],["B06012",47,5],["B06022",47,6],["B06032",47,7],["B06042",47,8],["B06055",47,9],["B06062",47,10],["B06072",47,11],["B06082",47,12],["B06092",47,13],["B06102",47,14],["B06112",47,15],["B06122",47,24],["B06132",47,25],["B06142",47,26],["B06152",47,27],["B06162",47,28],["B06172",47,29],["B06182",47,31],["B06192",47,32],["B06202",47,33],["B06212",47,34],["B06222",47,35],["B06232",47,36],["B06242",47,41],["B06252",47,42],["B06262",47,43],["B06272",47,44],["B06282",47,46],["B06292",47,47],["B06302",47,48],["B06312",47,49],["B06322",47,50],["B06332",47,51],["B06011",48,5],["B06021",48,6],["B06031",48,7],["B06041",48,8],["B06054",48,9],["B06061",48,10],["B06071",48,11],["B06081",48,12],["B06091",48,13],["B06101",48,14],["B06111",48,15],["B06121",48,24],["B06131",48,25],["B06141",48,26],["B06151",48,27],["B06161",48,28],["B06171",48,29],["B06181",48,31],["B06191",48,32],["B06201",48,33],["B06211",48,34],["B06221",48,35],["B06231",48,36],["B06241",48,41],["B06251",48,42],["B06261",48,43],["B06271",48,44],["B06281",48,46],["B06291",48,47],["B06301",48,48],["B06311",48,49],["B06321",48,50],["B06331",48,51],["B06010",49,5],["B06020",49,6],["B06030",49,7],["B06040",49,8],["B06053",49,9],["B06060",49,10],["B06070",49,11],["B06080",49,12],["B06090",49,13],["B06100",49,14],["B06110",49,15],["B06120",49,24],["B06130",49,25],["B06140",49,26],["B06150",49,27],["B06160",49,28],["B06170",49,29],["B06180",49,31],["B06190",49,32],["B06200",49,33],["B06210",49,34],["B06220",49,35],["B06230",49,36],["B06240",49,41],["B06250",49,42],["B06260",49,43],["B06270",49,44],["B06280",49,46],["B06290",49,47],["B06300",49,48],["B06310",49,49],["B06320",49,50],["B06330",49,51],["B06052",50,9],["B06051",51,9],["B06050",52,9],["B05013",61,5],["B05023",61,6],["B05033",61,7],["B05043",61,8],["B05073",61,11],["B05083",61,12],["B05093",61,13],["B05103",61,14],["B05133",61,17],["B05143",61,18],["B05012",62,5],["B05022",62,6],["B05032",62,7],["B05042",62,8],["B05052",62,9],["B05062",62,10],["B05072",62,11],["B05082",62,12],["B05092",62,13],["B05102",62,14],["B05112",62,15],["B05122",62,16],["B05132",62,17],["B05142",62,18],["B05011",63,5],["B05021",63,6],["B05031",63,7],["B05041",63,8],["B05051",63,9],["B05061",63,10],["B05071",63,11],["B05081",63,12],["B05091",63,13],["B05101",63,14],["B05111",63,15],["B05121",63,16],["B05131",63,17],["B05141",63,18],["B05151",63,24],["B05161",63,25],["B05171",63,26],["B05181",63,27],["B05191",63,28],["B05201",63,29],["B05211",63,30],["B05221",63,31],["B05231",63,32],["B05241",63,33],["B05251",63,34],["B05261",63,35],["B05271",63,36],["B05281",63,37],["B05291",63,41],["B05301",63,42],["B05311",63,43],["B05321",63,44],["B05331",63,45],["B05341",63,46],["B05351",63,47],["B05361",63,48],["B05371",63,49],["B05381",63,50],["B05010",64,5],["B05020",64,6],["B05030",64,7],["B05040",64,8],["B05050",64,9],["B05060",64,10],["B05070",64,11],["B05080",64,12],["B05090",64,13],["B05100",64,14],["B05110",64,15],["B05120",64,16],["B05130",64,17],["B05140",64,18],["B05150",64,24],["B05160",64,25],["B05170",64,26],["B05180",64,27],["B05190",64,28],["B05200",64,29],["B05210",64,30],["B05220",64,31],["B05230",64,32],["B05240",64,33],["B05250",64,34],["B05260",64,35],["B05270",64,36],["B05280",64,37],["B05290",64,41],["B05300",64,42],["B05310",64,43],["B05320",64,44],["B05330",64,45],["B05340",64,46],["B05350",64,47],["B05360",64,48],["B05370",64,49],["B05380",64,50],["B04013",67,5],["B04023",67,6],["B04033",67,7],["B04043",67,8],["B04073",67,11],["B04083",67,12],["B04093",67,13],["B04103",67,14],["B04133",67,17],["B04143",67,18],["B04012",68,5],["B04022",68,6],["B04032",68,7],["B04042",68,8],["B04052",68,9],["B04062",68,10],["B04072",68,11],["B04082",68,12],["B04092",68,13],["B04102",68,14],["B04112",68,15],["B04122",68,16],["B04132",68,17],["B04142",68,18],["B04152",68,19],["B04162",68,20],["B04192",68,26],["B04202",68,27],["B04212",68,28],["B04222",68,29],["B04252",68,32],["B04262",68,33],["B04272",68,34],["B04282",68,35],["B04011",69,5],["B04021",69,6],["B04031",69,7],["B04041",69,8],["B04051",69,9],["B04061",69,10],["B04071",69,11],["B04081",69,12],["B04091",69,13],["B04101",69,14],["B04111",69,15],["B04121",69,16],["B04131",69,17],["B04141",69,18],["B04151",69,19],["B04161",69,20],["B04171",69,24],["B04181",69,25],["B04191",69,26],["B04201",69,27],["B04211",69,28],["B04221",69,29],["B04231",69,30],["B04241",69,31],["B04251",69,32],["B04261",69,33],["B04271",69,34],["B04281",69,35],["B04291",69,36],["B04301",69,37],["B04311",69,41],["B04321",69,42],["B04331",69,43],["B04341",69,44],["B04351",69,45],["B04361",69,46],["B04371",69,47],["B04381",69,48],["B04391",69,49],["B04401",69,50],["B04010",70,5],["B04020",70,6],["B04030",70,7],["B04040",70,8],["B04050",70,9],["B04060",70,10],["B04070",70,11],["B04080",70,12],["B04090",70,13],["B04100",70,14],["B04110",70,15],["B04120",70,16],["B04130",70,17],["B04140",70,18],["B04150",70,19],["B04160",70,20],["B04170",70,24],["B04180",70,25],["B04190",70,26],["B04200",70,27],["B04210",70,28],["B04220",70,29],["B04230",70,30],["B04240",70,31],["B04250",70,32],["B04260",70,33],["B04270",70,34],["B04280",70,35],["B04290",70,36],["B04300",70,37],["B04310",70,41],["B04320",70,42],["B04330",70,43],["B04340",70,44],["B04350",70,45],["B04360",70,46],["B04370",70,47],["B04380",70,48],["B04390",70,49],["B04400",70,50],["B03013",75,5],["B03023",75,6],["B03073",75,11],["B03083",75,12],["B03093",75,13],["B03103",75,14],["B03133",75,17],["B03143",75,18],["B03012",76,5],["B03022",76,6],["B03032",76,7],["B03042",76,8],["B03052",76,9],["B03062",76,10],["B03072",76,11],["B03082",76,12],["B03092",76,13],["B03102",76,14],["B03112",76,15],["B03122",76,16],["B03132",76,17],["B03142",76,18],["B03172",76,26],["B03182",76,27],["B03192",76,28],["B03202",76,29],["B03232",76,32],["B03242",76,33],["B03252",76,34],["B03262",76,35],["B03292",76,41],["B03302",76,42],["B03312",76,43],["B03322",76,44],["B03352",76,47],["B03362",76,48],["B03011",77,5],["B03021",77,6],["B03031",77,7],["B03041",77,8],["B03051",77,9],["B03061",77,10],["B03071",77,11],["B03081",77,12],["B03091",77,13],["B03101",77,14],["B03111",77,15],["B03121",77,16],["B03131",77,17],["B03141",77,18],["B03151",77,24],["B03161",77,25],["B03171",77,26],["B03181",77,27],["B03191",77,28],["B03201",77,29],["B03211",77,30],["B03221",77,31],["B03231",77,32],["B03241",77,33],["B03251",77,34],["B03261",77,35],["B03271",77,36],["B03281",77,37],["B03291",77,41],["B03301",77,42],["B03311",77,43],["B03321",77,44],["B03331",77,45],["B03341",77,46],["B03351",77,47],["B03361",77,48],["B03371",77,49],["B03381",77,50],["B03391",77,51],["B03401",77,52],["B03010",78,5],["B03020",78,6],["B03030",78,7],["B03040",78,8],["B03050",78,9],["B03060",78,10],["B03070",78,11],["B03080",78,12],["B03090",78,13],["B03100",78,14],["B03110",78,15],["B03120",78,16],["B03130",78,17],["B03140",78,18],["B03150",78,24],["B03160",78,25],["B03170",78,26],["B03180",78,27],["B03190",78,28],["B03200",78,29],["B03210",78,30],["B03220",78,31],["B03230",78,32],["B03240",78,33],["B03250",78,34],["B03260",78,35],["B03270",78,36],["B03280",78,37],["B03290",78,41],["B03300",78,42],["B03310",78,43],["B03320",78,44],["B03330",78,45],["B03340",78,46],["B03350",78,47],["B03360",78,48],["B03370",78,49],["B03380",78,50],["B03390",78,51],["B03400",78,52],["B02013",81,5],["B02023",81,6],["B02073",81,11],["B02083",81,12],["B02093",81,13],["B02103",81,14],["B02133",81,17],["B02143",81,18],["B02012",82,5],["B02022",82,6],["B02032",82,7],["B02042",82,8],["B02052",82,9],["B02062",82,10],["B02072",82,11],["B02082",82,12],["B02092",82,13],["B02102",82,14],["B02112",82,15],["B02122",82,16],["B02132",82,17],["B02142",82,18],["B02152",82,19],["B02162",82,20],["B02192",82,26],["B02202",82,27],["B02212",82,28],["B02222",82,29],["B02252",82,32],["B02262",82,33],["B02272",82,34],["B02282",82,35],["B02332",82,43],["B02342",82,44],["B02372",82,47],["B02382",82,48],["B02011",83,5],["B02021",83,6],["B02031",83,7],["B02041",83,8],["B02051",83,9],["B02061",83,10],["B02071",83,11],["B02081",83,12],["B02091",83,13],["B02101",83,14],["B02111",83,15],["B02121",83,16],["B02131",83,17],["B02141",83,18],["B02151",83,19],["B02161",83,20],["B02171",83,24],["B02181",83,25],["B02191",83,26],["B02201",83,27],["B02211",83,28],["B02221",83,29],["B02231",83,30],["B02241",83,31],["B02251",83,32],["B02261",83,33],["B02271",83,34],["B02281",83,35],["B02291",83,36],["B02301",83,37],["B02311",83,41],["B02321",83,42],["B02331",83,43],["B02341",83,44],["B02351",83,45],["B02361",83,46],["B02371",83,47],["B02381",83,48],["B02391",83,49],["B02401",83,50],["B02411",83,51],["B02421",83,52],["B02010",84,5],["B02020",84,6],["B02030",84,7],["B02040",84,8],["B02050",84,9],["B02060",84,10],["B02070",84,11],["B02080",84,12],["B02090",84,13],["B02100",84,14],["B02110",84,15],["B02120",84,16],["B02130",84,17],["B02140",84,18],["B02150",84,19],["B02160",84,20],["B02170",84,24],["B02180",84,25],["B02190",84,26],["B02200",84,27],["B02210",84,28],["B02220",84,29],["B02230",84,30],["B02240",84,31],["B02250",84,32],["B02260",84,33],["B02270",84,34],["B02280",84,35],["B02290",84,36],["B02300",84,37],["B02310",84,41],["B02320",84,42],["B02330",84,43],["B02340",84,44],["B02350",84,45],["B02360",84,46],["B02370",84,47],["B02380",84,48],["B02390",84,49],["B02400",84,50],["B02410",84,51],["B02420",84,52],["B01104",89,16],["B01114",89,17],["B01013",90,5],["B01043",90,9],["B01053",90,10],["B01063",90,11],["B01073",90,12],["B01083",90,13],["B01093",90,14],["B01103",90,16],["B01113",90,17],["B01012",91,5],["B01022",91,6],["B01032",91,7],["B01042",91,9],["B01052",91,10],["B01062",91,11],["B01072",91,12],["B01082",91,13],["B01092",91,14],["B01102",91,16],["B01112",91,17],["B01122",91,18],["B01132",91,19],["B01142",91,20],["B01152",91,21],["B01182",91,25],["B01192",91,26],["B01222",91,30],["B01232",91,31],["B01242",91,32],["B01252",91,33],["B01262",91,34],["B01272",91,35],["B01282",91,37],["B01292",91,38],["B01302",91,39],["B01312",91,40],["B01322",91,41],["B01332",91,42],["B01342",91,44],["B01352",91,45],["B01362",91,46],["B01372",91,47],["B01382",91,48],["B01392",91,49],["B01402",91,51],["B01412",91,52],["B01422",91,53],["B01432",91,54],["B01011",92,5],["B01021",92,6],["B01031",92,7],["B01041",92,9],["B01051",92,10],["B01061",92,11],["B01071",92,12],["B01081",92,13],["B01091",92,14],["B01101",92,16],["B01111",92,17],["B01121",92,18],["B01131",92,19],["B01141",92,20],["B01151",92,21],["B01161",92,23],["B01171",92,24],["B01181",92,25],["B01191",92,26],["B01201",92,27],["B01211",92,28],["B01221",92,30],["B01231",92,31],["B01241",92,32],["B01251",92,33],["B01261",92,34],["B01271",92,35],["B01281",92,37],["B01291",92,38],["B01301",92,39],["B01311",92,40],["B01321",92,41],["B01331",92,42],["B01341",92,44],["B01351",92,45],["B01361",92,46],["B01371",92,47],["B01381",92,48],["B01391",92,49],["B01401",92,51],["B01411",92,52],["B01421",92,53],["B01431",92,54],["B01010",93,5],["B01020",93,6],["B01030",93,7],["B01040",93,9],["B01050",93,10],["B01060",93,11],["B01070",93,12],["B01080",93,13],["B01090",93,14],["B01100",93,16],["B01110",93,17],["B01120",93,18],["B01130",93,19],["B01140",93,20],["B01150",93,21],["B01160",93,23],["B01170",93,24],["B01180",93,25],["B01190",93,26],["B01200",93,27],["B01210",93,28],["B01220",93,30],["B01230",93,31],["B01240",93,32],["B01250",93,33],["B01260",93,34],["B01270",93,35],["B01280",93,37],["B01290",93,38],["B01300",93,39],["B01310",93,40],["B01320",93,41],["B01330",93,42],["B01340",93,44],["B01350",93,45],["B01360",93,46],["B01370",93,47],["B01380",93,48],["B01390",93,49],["B01400",93,51],["B01410",93,52],["B01420",93,53],["B01430",93,54]];
+
+/* ── Base del mapa (Almacén B, misma fuente que Consulta de ubicaciones) ── */
+var BASE = {}, ORDER = [];
+UB.forEach(function(u){
+  BASE[u[0]] = { alto:u[1], ancho:'', fondo:u[2], com:u[3], bl:u[0].substr(1,2), col:u[0].substr(3,2), niv:u[0].substr(5,1) };
+  ORDER.push(u[0]);
+});
+function split(c){ return { bl:c.substr(1,2), col:c.substr(3,2), niv:c.substr(5,1) }; }
+
+/* ── Estado ── */
+var S = { operario:'', ts:0, recs:{}, nuevas:{} };
+var view = 'mapa', colorBy = 'estado', sel = null, order = [];
+var ELS = {};   // cod -> [elementos]
+var STORAGE_PREFIX = 'verificar-ubicaciones:';
+var _pending = {};
+
+window.addEventListener('message', function(ev){
+  if(ev.origin !== window.location.origin) return;
+  var d = ev.data; if(!d || d.acbStorage !== 'get-response') return;
+  var cbs = _pending[d.key]; if(cbs){ delete _pending[d.key]; cbs.forEach(function(f){ f(d.value); }); }
+});
+function pSet(k,v){ try{ parent.postMessage({acbStorage:'set', key:STORAGE_PREFIX+k, value:v}, '*'); }catch(e){} try{ localStorage.setItem(STORAGE_PREFIX+k, v); }catch(e){} }
+function pGet(k){
+  return new Promise(function(res){
+    var fk = STORAGE_PREFIX+k, fromLocal = null;
+    try{ fromLocal = localStorage.getItem(fk); }catch(e){}
+    if(!_pending[fk]) _pending[fk] = [];
+    _pending[fk].push(function(v){ res(v || fromLocal); });
+    try{ parent.postMessage({acbStorage:'get', key:fk}, '*'); }catch(e){ delete _pending[fk]; res(fromLocal); }
+    setTimeout(function(){ if(_pending[fk]){ delete _pending[fk]; res(fromLocal); } }, 450);
+  });
+}
+var saveT = null;
+function guardar(){ S.ts = Date.now(); clearTimeout(saveT); saveT = setTimeout(function(){ pSet('estado', JSON.stringify(S)); }, 250); }
+
+/* ── Modelo ── */
+function esNueva(c){ return !!S.nuevas[c]; }
+function existe(c){ return !!BASE[c] || esNueva(c); }
+function get(c){
+  if(esNueva(c)){ var n = S.nuevas[c]; return { cod:c, nueva:true, alto:n.alto||'', ancho:n.ancho||'', fondo:n.fondo||'', com:n.com||'', uso:n.uso||'', bq:!!n.bq, res:n.res||'', hasta:n.hasta||'', ex:'SI', f:n.f||'', op:n.op||'', mod:false }; }
+  var b = BASE[c], r = S.recs[c] || {};
+  var alto = r.alto !== undefined ? r.alto : b.alto, ancho = r.ancho !== undefined ? r.ancho : b.ancho, fondo = r.fondo !== undefined ? r.fondo : b.fondo, com = r.com !== undefined ? r.com : b.com;
+  var mod = (alto !== b.alto) || (ancho !== b.ancho) || (fondo !== b.fondo) || (com !== b.com);
+  return { cod:c, nueva:false, alto:alto, ancho:ancho, fondo:fondo, com:com, uso:r.uso||'', bq:!!r.bq, res:r.res||'', hasta:r.hasta||'', ex:r.ex||'', f:r.f||'', op:r.op||'', mod:mod };
+}
+function accion(c){
+  var g = get(c);
+  if(g.nueva) return 'ALTA';
+  if(g.ex === 'NO') return 'BAJA';
+  if(g.ex === 'SI') return g.mod ? 'MODIFICAR' : 'OK';
+  return 'PENDIENTE';
+}
+function setRec(c, patch){
+  if(esNueva(c)){ Object.assign(S.nuevas[c], patch); return; }
+  var r = S.recs[c] || (S.recs[c] = {});
+  Object.assign(r, patch);
+  if(r.ex === undefined || r.ex === '') delete r.ex;
+}
+function sello(c){
+  var d = new Date(), p = function(n){ return (n<10?'0':'')+n; };
+  setRec(c, { f: d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes()), op: S.operario || '' });
+}
+function allCods(){ return ORDER.concat(Object.keys(S.nuevas).sort()); }
+function sortCods(a){ return a.slice().sort(); }
+
+/* ── Utilidades ── */
+function toast(m){ var t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(function(){ t.classList.remove('show'); }, 2200); }
+function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+var USOL = { 'PICKING':'P', 'SOBRESTOCK':'S', 'TEMPORAL':'T', 'SIN USO':'–', 'OTRO':'O' };
+var USOC = { 'PICKING':'u-P', 'SOBRESTOCK':'u-S', 'TEMPORAL':'u-T', 'SIN USO':'u-N', 'OTRO':'u-O' };
+var STC = { 'PENDIENTE':'st-pend', 'OK':'st-ok', 'MODIFICAR':'st-mod', 'ALTA':'st-alta', 'BAJA':'st-baja' };
+
+/* ── Pintado de una ubicación ── */
+function classesFor(c, base){
+  var g = get(c), a = accion(c);
+  return base + ' ' + STC[a] + ' ' + (g.uso ? USOC[g.uso] : '') + (g.bq ? ' bq' : '') + (c === sel ? ' sel' : '');
+}
+function inner(c){
+  var g = get(c);
+  return esc(g.nueva ? g.cod.substr(5,1) : BASE[c].niv) + (g.uso ? '<small>'+USOL[g.uso]+'</small>' : '');
+}
+function refresh(c){
+  (ELS[c] || []).forEach(function(el){
+    el.className = classesFor(c, el.dataset.k === 'chip' ? 'chip' : 'cell');
+    el.innerHTML = inner(c);
+  });
+}
+function refreshAll(){ Object.keys(ELS).forEach(refresh); }
+function title(c){ var s = split(c), g = get(c); return c + ' · pasillo '+s.bl+' · col '+s.col+' · nivel '+s.niv + (g.uso ? ' · '+g.uso : '') + (g.bq ? ' · BLOQ. descarga' : ''); }
+
+/* ── Filtros ── */
+function visibles(){
+  var b = document.getElementById('fbloque').value, e = document.getElementById('festado').value;
+  return allCods().filter(function(c){
+    if(b && split(c).bl !== b) return false;
+    if(e && accion(c) !== e) return false;
+    return true;
+  });
+}
+
+/* ── Mapa ── */
+function renderMapa(){
+  var w = document.getElementById('vistaMapa'); ELS = {};
+  var b = document.getElementById('fbloque').value, e = document.getElementById('festado').value;
+  var cells = POS.filter(function(p){ return !b || split(p[0]).bl === b; });
+  if(!cells.length){ w.innerHTML = '<div class="note" style="padding:10px">Sin posiciones en el mapa para este pasillo.'+(b?' Usa la vista Lista.':'')+'</div>'; return; }
+  var minR = 1e9, maxR = -1e9, minC = 1e9, maxC = -1e9, blocks = {};
+  cells.forEach(function(p){
+    var bl = split(p[0]).bl;
+    if(p[1] < minR) minR = p[1]; if(p[1] > maxR) maxR = p[1]; if(p[2] < minC) minC = p[2]; if(p[2] > maxC) maxC = p[2];
+    var o = blocks[bl] || (blocks[bl] = { r:1e9, c:1e9 });
+    if(p[1] < o.r) o.r = p[1]; if(p[2] < o.c) o.c = p[2];
+  });
+  minR -= 1;
+  var h = '<div class="grid" style="grid-template-columns:repeat('+(maxC-minC+1)+',var(--sz));grid-template-rows:repeat('+(maxR-minR+1)+',var(--sz))">';
+  Object.keys(blocks).forEach(function(bl){
+    h += '<div class="blk" style="grid-row:'+(blocks[bl].r-1-minR+1)+';grid-column:'+(blocks[bl].c-minC+1)+'">'+bl+'</div>';
+  });
+  var pend = [];
+  cells.forEach(function(p){
+    var c = p[0], st = 'grid-row:'+(p[1]-minR+1)+';grid-column:'+(p[2]-minC+1);
+    if(!existe(c)){
+      h += '<button class="cell ghost" data-ghost="'+c+'" style="'+st+'" title="'+c+' · en el mapa pero sin ficha. Toca para dar de alta">+</button>';
+      return;
+    }
+    if(e && accion(c) !== e){ h += '<div style="'+st+'"></div>'; return; }
+    h += '<button class="'+classesFor(c,'cell')+'" data-k="cell" data-c="'+c+'" style="'+st+'" title="'+esc(title(c))+'">'+inner(c)+'</button>';
+  });
+  h += '</div>';
+  w.innerHTML = h;
+  w.querySelectorAll('button[data-c]').forEach(function(el){ (ELS[el.dataset.c] = ELS[el.dataset.c] || []).push(el); el.onclick = function(){ abrir(el.dataset.c); }; });
+  w.querySelectorAll('button[data-ghost]').forEach(function(el){ el.onclick = function(){ abrirNueva(el.dataset.ghost); }; });
+}
+
+/* ── Lista ── */
+function renderLista(){
+  var w = document.getElementById('vistaLista'); ELS = {};
+  var cods = sortCods(visibles());
+  if(!cods.length){ w.innerHTML = '<div class="note" style="padding:10px">Nada que mostrar con estos filtros.</div>'; return; }
+  var porBl = {};
+  cods.forEach(function(c){ var s = split(c); ((porBl[s.bl] = porBl[s.bl] || {})[s.col] = porBl[s.bl][s.col] || []).push(c); });
+  var h = '';
+  Object.keys(porBl).sort().forEach(function(bl){
+    h += '<div class="lblk"><h3>Pasillo '+bl+'</h3>';
+    Object.keys(porBl[bl]).sort().forEach(function(col){
+      h += '<div class="lcol"><span class="cn">Col '+col+'</span>';
+      porBl[bl][col].forEach(function(c){
+        h += '<button class="'+classesFor(c,'chip')+'" data-k="chip" data-c="'+c+'" title="'+esc(title(c))+'">'+inner(c)+'</button>';
+      });
+      h += '</div>';
+    });
+    h += '</div>';
+  });
+  w.innerHTML = h;
+  w.querySelectorAll('button[data-c]').forEach(function(el){ (ELS[el.dataset.c] = ELS[el.dataset.c] || []).push(el); el.onclick = function(){ abrir(el.dataset.c); }; });
+}
+function render(){
+  document.getElementById('vistaMapa').style.display = view === 'mapa' ? '' : 'none';
+  document.getElementById('vistaLista').style.display = view === 'lista' ? '' : 'none';
+  document.getElementById('zoomBar').style.display = view === 'mapa' ? '' : 'none';
+  document.getElementById('vMapa').classList.toggle('on', view === 'mapa');
+  document.getElementById('vLista').classList.toggle('on', view === 'lista');
+  document.body.classList.toggle('by-uso', colorBy === 'uso');
+  if(view === 'mapa') renderMapa(); else renderLista();
+  stats(); legend();
+}
+
+/* ── Estadísticas y leyenda ── */
+function stats(){
+  var n = { PENDIENTE:0, OK:0, MODIFICAR:0, ALTA:0, BAJA:0 }, u = { 'PICKING':0, 'SOBRESTOCK':0, 'TEMPORAL':0, 'SIN USO':0, 'OTRO':0 }, bq = 0, tot = 0;
+  allCods().forEach(function(c){ var a = accion(c); n[a]++; tot++; var g = get(c); if(a !== 'BAJA'){ if(g.uso) u[g.uso]++; if(g.bq) bq++; } });
+  var hecho = tot - n.PENDIENTE;
+  document.getElementById('meter').style.width = (tot ? hecho/tot*100 : 0) + '%';
+  document.getElementById('prog').innerHTML =
+    '<span class="pill pend">Pendientes '+n.PENDIENTE+'</span><span class="pill ok">OK '+n.OK+'</span><span class="pill mod">Modificar '+n.MODIFICAR+'</span>'+
+    '<span class="pill alta">Alta '+n.ALTA+'</span><span class="pill baja">Baja '+n.BAJA+'</span>'+
+    '<span class="note" style="align-self:center">Verificadas '+hecho+' de '+tot+' · Picking '+u.PICKING+' · Sobrestock '+u.SOBRESTOCK+' · Temporal '+u.TEMPORAL+' · Sin uso '+u['SIN USO']+' · Otro '+u.OTRO+' · Bloq. descarga '+bq+'</span>';
+}
+function legend(){
+  var l = document.getElementById('legend');
+  if(colorBy === 'estado'){
+    l.innerHTML = '<span><i class="sw st-pend"></i>Pendiente</span><span><i class="sw st-ok"></i>OK</span><span><i class="sw st-mod"></i>Modificar</span><span><i class="sw st-alta"></i>Alta</span><span><i class="sw st-baja"></i>Baja</span><span>Letra: P picking · S sobrestock · T temporal · – sin uso · O otro</span><span><i class="sw" style="background:#d92d20"></i>esquina roja = bloqueada descarga</span><span>+ punteado = en mapa sin ficha</span>';
+  } else {
+    l.innerHTML = '<span><i class="sw" style="background:var(--uP)"></i>Picking</span><span><i class="sw" style="background:var(--uS)"></i>Sobrestock</span><span><i class="sw" style="background:var(--uT)"></i>Temporal</span><span><i class="sw" style="background:var(--uN)"></i>Sin uso</span><span><i class="sw" style="background:var(--uO)"></i>Otro</span><span><i class="sw st-pend"></i>Sin marcar</span><span><i class="sw" style="background:#d92d20"></i>esquina roja = bloqueada descarga</span>';
+  }
+}
+
+/* ── Panel de detalle ── */
+function colCods(c){ var s = split(c); return allCods().filter(function(x){ var t = split(x); return t.bl === s.bl && t.col === s.col; }); }
+function abrir(c){
+  var prev = sel; sel = c;
+  if(prev) refresh(prev); refresh(c);
+  panel();
+  var el = ELS[c] && ELS[c][0]; if(el && el.scrollIntoView) el.scrollIntoView({ block:'nearest', inline:'nearest' });
+}
+function cerrar(){ var p = sel; sel = null; if(p) refresh(p); panel(); }
+function panel(){
+  var p = document.getElementById('panel');
+  if(!sel){ p.className = 'card panel empty'; p.innerHTML = '<div class="note">Toca una ubicación del mapa o de la lista para verificarla.</div>'; return; }
+  p.className = 'card panel';
+  var c = sel, g = get(c), s = split(c), a = accion(c), todo = document.getElementById('colAll') && document.getElementById('colAll').checked;
+  var h = '<div style="display:flex;justify-content:space-between;gap:8px;align-items:start"><div><h2>'+c+'</h2><div class="meta">Pasillo '+s.bl+' · columna '+s.col+' · nivel '+s.niv+(g.nueva ? ' · ALTA nueva' : '')+'</div></div><span class="pill '+({PENDIENTE:'pend',OK:'ok',MODIFICAR:'mod',ALTA:'alta',BAJA:'baja'})[a]+'">'+a+'</span></div>';
+  if(!g.nueva){
+    h += '<div class="row seg"><button class="btn sx'+(g.ex==='SI'?' on':'')+'" data-a="ex-SI">✔ Existe</button><button class="btn sn'+(g.ex==='NO'?' on':'')+'" data-a="ex-NO">✖ No existe</button></div>';
+  }
+  h += '<div class="note">Uso de la ubicación</div><div class="row seg">'+
+    ['PICKING','SOBRESTOCK','TEMPORAL','SIN USO','OTRO'].map(function(u){ return '<button class="btn'+(g.uso===u?' on':'')+'" data-a="uso-'+u+'">'+u.charAt(0)+u.slice(1).toLowerCase()+'</button>'; }).join('')+'</div>';
+  if(g.uso === 'TEMPORAL') h += '<div class="row"><label class="f">Reservada para (pedido / montaje)<input class="inp" id="eRes" value="'+esc(g.res)+'"></label><label class="f">Hasta (opcional)<input class="inp" id="eHasta" type="date" value="'+esc(g.hasta)+'"></label></div>';
+  h += '<div class="row"><button class="btn sb'+(g.bq?' on':'')+'" data-a="bq">⛔ Bloqueada para descarga'+(g.bq?' (sí)':'')+'</button></div>';
+  h += '<div class="row"><label class="note" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="colAll"'+(todo?' checked':'')+'> Aplicar a toda la columna ('+colCods(c).length+' niveles)</label></div>';
+  h += '<div class="row"><label class="f">Alto cm<input class="inp" id="eAlto" inputmode="numeric" value="'+esc(g.alto)+'"></label><label class="f">Ancho cm<input class="inp" id="eAncho" inputmode="numeric" value="'+esc(g.ancho)+'"></label><label class="f">Fondo cm<input class="inp" id="eFondo" inputmode="numeric" value="'+esc(g.fondo)+'"></label></div>';
+  h += '<div class="row"><label class="f">Comentario<input class="inp" id="eCom" value="'+esc(g.com)+'"></label></div>';
+  if(g.f) h += '<div class="note">Verificada '+esc(g.f)+(g.op ? ' · '+esc(g.op) : '')+'</div>';
+  if(g.nueva) h += '<div class="row"><button class="btn danger" data-a="delnueva">Quitar esta alta</button></div>';
+  if(g.ex || g.uso || g.bq || g.mod) { if(!g.nueva) h += '<div class="row"><button class="btn" data-a="reset">Volver a pendiente</button></div>'; }
+  h += '<div class="row"><button class="btn" data-a="prev">‹ Anterior</button><button class="btn pri" data-a="next">Siguiente pendiente ›</button><button class="btn" data-a="close">Cerrar</button></div>';
+  p.innerHTML = h;
+  p.querySelectorAll('[data-a]').forEach(function(b){ b.onclick = function(){ accionPanel(b.dataset.a); }; });
+  ['eAlto','eAncho','eFondo','eCom','eRes','eHasta'].forEach(function(id){ var el = document.getElementById(id); if(el) el.onchange = guardarMedidas; });
+}
+function objetivo(){
+  var chk = document.getElementById('colAll'); return (chk && chk.checked) ? colCods(sel) : [sel];
+}
+function aplicar(fn){
+  var cs = objetivo();
+  cs.forEach(function(c){ fn(c); refresh(c); });
+  guardar(); stats(); panel();
+  if(cs.length > 1) toast('Aplicado a '+cs.length+' ubicaciones');
+}
+function accionPanel(a){
+  if(a === 'close') return cerrar();
+  if(a === 'next') return siguiente(1);
+  if(a === 'prev') return siguiente(-1);
+  if(a === 'delnueva'){ var c = sel; delete S.nuevas[c]; cerrar(); guardar(); render(); return; }
+  if(a === 'reset'){ var c2 = sel; delete S.recs[c2]; refresh(c2); guardar(); stats(); panel(); return; }
+  if(a.indexOf('ex-') === 0){
+    var v = a.substr(3);
+    aplicar(function(c){ if(esNueva(c)) return; var g = get(c); setRec(c, { ex: g.ex === v ? '' : v }); sello(c); if(get(c).ex === '') { var r = S.recs[c]; delete r.f; delete r.op; } });
+    return;
+  }
+  if(a.indexOf('uso-') === 0){
+    var u = a.substr(4), actual = get(sel).uso;
+    aplicar(function(c){ var g = get(c); setRec(c, { uso: actual === u ? '' : u }); if(!esNueva(c)){ if(!g.ex) setRec(c, { ex:'SI' }); sello(c); } });
+    return;
+  }
+  if(a === 'bq'){
+    var nb = !get(sel).bq;
+    aplicar(function(c){ setRec(c, { bq: nb }); if(!esNueva(c)){ if(!get(c).ex) setRec(c, { ex:'SI' }); sello(c); } });
+    return;
+  }
+}
+function guardarMedidas(){
+  var c = sel; if(!c) return;
+  var alto = document.getElementById('eAlto').value.trim(), ancho = document.getElementById('eAncho').value.trim(), fondo = document.getElementById('eFondo').value.trim(), com = document.getElementById('eCom').value.trim();
+  var pr = { alto:alto, ancho:ancho, fondo:fondo, com:com }, er = document.getElementById('eRes'), eh = document.getElementById('eHasta');
+  if(er) pr.res = er.value.trim(); if(eh) pr.hasta = eh.value;
+  setRec(c, pr);
+  if(!esNueva(c)){ if(!get(c).ex) setRec(c, { ex:'SI' }); sello(c); }
+  refresh(c); guardar(); stats(); panel();
+}
+function siguiente(dir){
+  var lista = sortCods(visibles()); if(!lista.length) return;
+  var i = lista.indexOf(sel), n = lista.length;
+  for(var k = 1; k <= n; k++){
+    var st = i < 0 ? (dir > 0 ? -1 : 0) : i, j = (((st + dir*k) % n) + n) % n;
+    var c = lista[j];
+    if(dir < 0 || accion(c) === 'PENDIENTE'){ abrir(c); return; }
+  }
+  toast('No quedan pendientes con estos filtros ✔');
+}
+
+/* ── Alta de ubicaciones ── */
+function abrirNueva(cod){
+  document.getElementById('nCod').value = cod || ''; document.getElementById('nAlto').value = ''; document.getElementById('nAncho').value = ''; document.getElementById('nFondo').value = '';
+  document.getElementById('nCom').value = ''; document.getElementById('nUso').value = ''; document.getElementById('nErr').textContent = '';
+  document.getElementById('mNueva').classList.add('open'); setTimeout(function(){ document.getElementById('nCod').focus(); }, 50);
+}
+function altaOk(){
+  var c = document.getElementById('nCod').value.trim().toUpperCase(), er = document.getElementById('nErr');
+  if(!/^B\d{5}$/.test(c)){ er.textContent = 'Formato: B + 2 cifras de bloque + 2 de columna + 1 de nivel (ej. B01012).'; return; }
+  if(BASE[c]){ er.textContent = 'Ya existe en el mapa. Búscala y márcala (si sobra, "No existe").'; return; }
+  if(S.nuevas[c]){ er.textContent = 'Ya la has dado de alta.'; return; }
+  var d = new Date(), p = function(n){ return (n<10?'0':'')+n; };
+  S.nuevas[c] = { alto:document.getElementById('nAlto').value.trim(), ancho:document.getElementById('nAncho').value.trim(), fondo:document.getElementById('nFondo').value.trim(), com:document.getElementById('nCom').value.trim(),
+    uso:document.getElementById('nUso').value, bq:false, f:d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes()), op:S.operario||'' };
+  document.getElementById('mNueva').classList.remove('open');
+  guardar();
+  var bl = split(c).bl, fb = document.getElementById('fbloque');
+  if(fb.value && fb.value !== bl) fb.value = '';
+  view = 'lista'; render(); abrir(c); toast('Alta añadida: '+c+' (va al CSV como ALTA)');
+}
+
+/* ── CSV ── */
+var CAB = ['almacen','codigo','bloque','columna','nivel','existe','accion','uso','bloqueada_descarga','alto_cm','ancho_cm','fondo_cm','reservada_para','reservada_hasta','comentario','verificado','fecha_verificacion','operario'];
+function q(v){ v = String(v == null ? '' : v); return /[;"\n\r]/.test(v) ? '"'+v.replace(/"/g,'""')+'"' : v; }
+function exportar(){
+  var rows = [CAB.join(';')];
+  allCods().forEach(function(c){
+    var g = get(c), a = accion(c), s = split(c);
+    rows.push([ 'B', c, s.bl, s.col, s.niv, a === 'PENDIENTE' ? '' : (a === 'BAJA' ? 'NO' : 'SI'), a, a === 'BAJA' ? '' : g.uso, a === 'BAJA' ? '' : (g.bq ? 'SI' : 'NO'),
+      g.alto, g.ancho, g.fondo, (a !== 'BAJA' && g.uso === 'TEMPORAL') ? g.res : '', (a !== 'BAJA' && g.uso === 'TEMPORAL') ? g.hasta : '', g.com, a === 'PENDIENTE' ? 'NO' : 'SI', g.f, g.op ].map(q).join(';'));
+  });
+  var blob = new Blob(['﻿' + rows.join('\r\n')], { type:'text/csv;charset=utf-8' });
+  var d = new Date(), p = function(n){ return (n<10?'0':'')+n; };
+  var name = 'verificacion_ubicaciones_B_' + d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'_'+p(d.getHours())+p(d.getMinutes())+'.csv';
+  var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  toast('CSV exportado: '+name);
+}
+function parseCsv(t){
+  var out = [], row = [], cur = '', inq = false;
+  t = t.replace(/^﻿/, '');
+  for(var i = 0; i < t.length; i++){
+    var ch = t[i];
+    if(inq){ if(ch === '"'){ if(t[i+1] === '"'){ cur += '"'; i++; } else inq = false; } else cur += ch; }
+    else if(ch === '"') inq = true;
+    else if(ch === ';'){ row.push(cur); cur = ''; }
+    else if(ch === '\n'){ row.push(cur); out.push(row); row = []; cur = ''; }
+    else if(ch !== '\r') cur += ch;
+  }
+  if(cur !== '' || row.length){ row.push(cur); out.push(row); }
+  return out;
+}
+function importar(texto){
+  var rows = parseCsv(texto); if(rows.length < 2) return toast('CSV vacío');
+  var h = rows[0].map(function(x){ return x.trim().toLowerCase(); }), ix = function(n){ return h.indexOf(n); };
+  if(ix('codigo') < 0 || ix('accion') < 0) return toast('No parece un CSV de esta herramienta');
+  var n = 0; S.recs = {}; S.nuevas = {};
+  rows.slice(1).forEach(function(r){
+    var c = (r[ix('codigo')] || '').trim().toUpperCase(); if(!/^B\d{5}$/.test(c)) return;
+    var a = (r[ix('accion')] || '').trim().toUpperCase(), uso = (r[ix('uso')] || '').trim().toUpperCase(), bq = (r[ix('bloqueada_descarga')] || '').trim().toUpperCase() === 'SI';
+    var alto = r[ix('alto_cm')] || '', ancho = r[ix('ancho_cm')] || '', res = r[ix('reservada_para')] || '', hasta = r[ix('reservada_hasta')] || '', fondo = r[ix('fondo_cm')] || '', com = r[ix('comentario')] || '', f = r[ix('fecha_verificacion')] || '', op = r[ix('operario')] || '';
+    if(a === 'ALTA'){ S.nuevas[c] = { alto:alto, ancho:ancho, fondo:fondo, com:com, uso:uso, bq:bq, res:res, hasta:hasta, f:f, op:op }; n++; return; }
+    if(!BASE[c] || a === 'PENDIENTE' || !a) return;
+    var rec = { ex: a === 'BAJA' ? 'NO' : 'SI', f:f, op:op };
+    if(a !== 'BAJA'){ rec.uso = uso; rec.bq = bq; rec.res = res; rec.hasta = hasta; }
+    var b = BASE[c]; if(alto !== b.alto) rec.alto = alto; if(ancho !== b.ancho) rec.ancho = ancho; if(fondo !== b.fondo) rec.fondo = fondo; if(com !== b.com) rec.com = com;
+    S.recs[c] = rec; n++;
+  });
+  guardar(); sel = null; render(); panel(); toast('Avance cargado: '+n+' ubicaciones');
+}
+
+/* ── Arranque ── */
+function init(){
+  var fb = document.getElementById('fbloque'), bls = {};
+  UB.forEach(function(u){ bls[u[0].substr(1,2)] = 1; });
+  fb.innerHTML = '<option value="">Todo el almacén</option>' + Object.keys(bls).sort().map(function(b){ return '<option value="'+b+'">Pasillo '+b+'</option>'; }).join('');
+  document.getElementById('subinfo').textContent = UB.length + ' ubicaciones en el mapa · ' + POS.length + ' posiciones dibujadas';
+  document.documentElement.style.setProperty('--sz', '30px');
+  document.getElementById('zoom').oninput = function(){ document.documentElement.style.setProperty('--sz', this.value + 'px'); };
+  document.getElementById('vMapa').onclick = function(){ view = 'mapa'; render(); };
+  document.getElementById('vLista').onclick = function(){ view = 'lista'; render(); };
+  document.getElementById('cEstado').onclick = function(){ colorBy = colorBy === 'estado' ? 'uso' : 'estado'; this.textContent = 'Color: ' + (colorBy === 'estado' ? 'verificación' : 'uso'); render(); };
+  fb.onchange = function(){ render(); };
+  document.getElementById('festado').onchange = function(){ render(); };
+  document.getElementById('bNueva').onclick = function(){ abrirNueva(''); };
+  document.getElementById('nCancel').onclick = function(){ document.getElementById('mNueva').classList.remove('open'); };
+  document.getElementById('nOk').onclick = altaOk;
+  document.getElementById('nCod').oninput = function(){ this.value = this.value.toUpperCase(); };
+  document.getElementById('bExport').onclick = exportar;
+  document.getElementById('bImport').onclick = function(){ document.getElementById('fileImp').click(); };
+  document.getElementById('fileImp').onchange = function(){
+    var f = this.files[0]; if(!f) return; var r = new FileReader();
+    r.onload = function(){ importar(String(r.result)); }; r.readAsText(f, 'utf-8'); this.value = '';
+  };
+  var rb = document.getElementById('bReset'), rt = null;
+  rb.onclick = function(){
+    if(!rt){ rb.textContent = 'Pulsa otra vez para borrar todo'; rt = setTimeout(function(){ rb.textContent = 'Borrar todo'; rt = null; }, 3500); return; }
+    clearTimeout(rt); rt = null; rb.textContent = 'Borrar todo';
+    S.recs = {}; S.nuevas = {}; sel = null; guardar(); render(); panel(); toast('Avance borrado');
+  };
+  var op = document.getElementById('operario'); op.onchange = function(){ S.operario = op.value.trim(); guardar(); };
+  document.getElementById('buscar').onkeydown = function(ev){
+    if(ev.key !== 'Enter') return;
+    var c = this.value.trim().toUpperCase(); if(!c) return;
+    if(existe(c)){ var s = split(c); document.getElementById('fbloque').value = ''; document.getElementById('festado').value = ''; render(); abrir(c); }
+    else if(/^B\d{5}$/.test(c)){ abrirNueva(c); }
+    else toast('Código no válido');
+  };
+  render(); panel();
+  pGet('estado').then(function(v){
+    if(!v) return;
+    try{
+      var d = JSON.parse(v);
+      if(d && d.recs && d.nuevas && (d.ts || 0) >= S.ts){ S = d; op.value = S.operario || ''; render(); panel(); }
+    }catch(e){}
+  });
+}
+init();
+</script>
+</body>
+</html>
