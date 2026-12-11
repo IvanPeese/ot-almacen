@@ -1,1581 +1,461 @@
 <!DOCTYPE html>
-<html lang="es"><head>
+<html lang="es">
+<head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OT Auditoría OT-MXFQAPEM</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Comprobación de stock de pedido</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <style>
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:#f0efea;padding:20px;color:#111}
-  .container{max-width:740px;margin:0 auto}
-  code{font-family:'Courier New',monospace;background:#ebebea;padding:1px 5px;border-radius:3px;font-size:13px;font-weight:700}
-  .header{background:#111;border-radius:10px;padding:18px 24px;margin-bottom:14px;color:#fff;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
-  .header h1{font-size:18px;font-weight:800;margin-bottom:4px}
-  .header-subtitle{font-size:10px;opacity:.5;letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px}
-  .header-meta{font-size:11px;opacity:.7;line-height:1.6}
-  .stats{display:flex;gap:18px;flex-wrap:wrap;text-align:center;flex-shrink:0}
-  .stat-item span:first-child{font-size:22px;font-weight:800;display:block}
-  .stat-item div{font-size:10px;color:rgba(255,255,255,.6)}
-  .progress-bar-wrap{background:#222;border-radius:20px;height:10px;margin:10px 0 4px;overflow:hidden}
-  .progress-bar{background:#1D9E75;height:10px;border-radius:20px;transition:width .3s}
-  .progress-text{font-size:11px;opacity:.7;margin-bottom:6px}
-  .task-card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:14px 16px;margin-bottom:14px;page-break-inside:avoid}
-  .task-header{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
-  .task-number{width:32px;height:32px;border-radius:6px;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0}
-  .task-title{flex:1;display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
-  .task-instruction{border-radius:4px;padding:8px 12px;font-size:12px;color:#333;margin-bottom:10px;background:#F4F5F7}
-  .task-details{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
-  .detail-box{background:#f9f9f9;padding:10px;border-radius:6px;border:1px solid #eee}
-  .detail-label{font-size:9px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
-  input[type="text"],textarea{width:100%;padding:6px 8px;border:1px solid #ddd;border-radius:4px;font-family:inherit;font-size:12px;background:#fff}
-  textarea{min-height:60px;resize:vertical}
-  .float-btns{position:fixed;bottom:20px;right:20px;display:flex;gap:10px;z-index:999}
-  .float-btn{padding:12px 20px;border:none;border-radius:8px;font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18);transition:transform .15s}
-  .float-btn:hover{transform:translateY(-2px)}
-  @media print{.float-btns{display:none}body{background:#fff;padding:8px}.header{break-inside:avoid}}
-  @page{size:A4;margin:12mm 10mm}
+:root{
+  --bg:#f3f4f7;--card:#fff;--fg:#161b26;--fg2:#566074;--line:#d5dae3;--acc:#1f5fbf;--accfg:#fff;
+  --ok:#16a34a;--okbg:#d5f2de;--no:#c62828;--nobg:#fbd9d9;--pend:#e8ebf1;--warn:#b45309;--warnbg:#fde9c8;--pick:#0e7490;
+}
+@media (prefers-color-scheme:dark){:root{--bg:#0f131a;--card:#1a2029;--fg:#eef1f6;--fg2:#a0aabb;--line:#323b4a;--acc:#6aa2ff;--accfg:#0b1220;
+  --ok:#22c55e;--okbg:#1c5a34;--no:#ff7b72;--nobg:#5e2222;--pend:#2a3140;--warn:#f59e0b;--warnbg:#5a4210;--pick:#5fd0e6}}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--fg);font:16px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px));padding-block:8px max(80px,env(safe-area-inset-bottom,0px))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+.wrap{max-width:640px;margin:0 auto;display:grid;gap:10px}
+h1{font-size:19px;margin:2px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.btn{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 12px;min-height:48px;font-weight:600;width:100%}
+.btn.pri{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
+.btn.sm{min-height:42px;font-weight:500}
+.btn.danger{color:var(--no)}
+.inp{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 10px;min-height:48px;width:100%;font-size:18px}
+.note{color:var(--fg2);font-size:13px}
+.meter{height:10px;border-radius:6px;background:var(--pend);overflow:hidden;display:flex;margin:6px 0 2px}
+.meter i{display:block;height:100%}.meter .m-ok{background:var(--ok)}.meter .m-ko{background:var(--no)}
+.stat{display:flex;justify-content:space-between;font-size:13px;color:var(--fg2);gap:8px;flex-wrap:wrap}
+.tb{display:grid;grid-template-columns:52px 1fr;gap:8px;align-items:center}
+.tb .btn{min-height:46px;padding:0;font-size:22px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600;min-height:40px}
+.chip.on{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
+.item{border-left:8px solid var(--line)}
+.item.ok{border-left-color:var(--ok);background:color-mix(in srgb,var(--okbg) 40%,var(--card))}
+.item.ko{border-left-color:var(--no);background:color-mix(in srgb,var(--nobg) 40%,var(--card))}
+.item.flash{outline:4px solid var(--acc)}
+.ubi{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:34px;font-weight:800;color:var(--pick);letter-spacing:.5px;line-height:1.1}
+.ubi.none{font-size:20px;color:var(--warn)}
+.ubi small{font-size:12px;font-weight:700;color:var(--fg2);letter-spacing:.06em;text-transform:uppercase;display:block;font-family:system-ui,sans-serif}
+.cod{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:19px;font-weight:800;margin-top:6px}
+.desc{color:var(--fg2);font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.pill{background:var(--pend);border-radius:8px;padding:4px 8px;font-size:14px;font-weight:600}
+.pill.big{font-size:17px}
+.pill.w{background:var(--warnbg);color:var(--fg)}
+.pill.sob{font-family:ui-monospace,Menlo,Consolas,monospace}
+.debe{margin-top:10px;background:var(--pend);border-radius:12px;padding:8px 12px;font-size:17px;font-weight:600}.debe small{display:block;font-size:12px;font-weight:700;color:var(--fg2);text-transform:uppercase;letter-spacing:.06em}.debe .cant{font-size:36px;font-weight:800;line-height:1.1}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.acts .btn{min-height:60px;font-size:18px}
+.btn.okb{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.kob{background:var(--no);border-color:var(--no);color:#fff}
+.estado{border-radius:10px;padding:8px 10px;margin-top:10px;font-weight:700}
+.estado.ok{background:var(--okbg)}.estado.ko{background:var(--nobg)}
+.panel{margin-top:10px;display:grid;gap:8px;padding:10px;border:2px dashed var(--no);border-radius:12px}
+.panel label{font-size:13px;color:var(--fg2);display:grid;gap:4px}
+.ov{position:fixed;inset:0;background:var(--bg);z-index:30;overflow:auto;padding:10px max(10px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-bottom,0px))}
+.menu .btn{text-align:left;padding-left:16px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:max(18px,env(safe-area-inset-bottom,0px));background:#111827;color:#fff;padding:10px 16px;border-radius:10px;font-size:15px;z-index:80;opacity:0;pointer-events:none;transition:opacity .2s;max-width:92vw;text-align:center}
+.toast.show{opacity:1}
+.fab{position:fixed;left:0;right:0;bottom:0;padding:8px max(10px,env(safe-area-inset-right,0px)) max(8px,env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));background:linear-gradient(transparent,var(--bg) 35%)}
+.fab .btn{max-width:640px;margin:0 auto;display:block}
+.vacio{text-align:center;padding:30px 10px;color:var(--fg2)}
+.fino{display:grid;gap:6px;font-size:14px}
 </style>
 </head>
 <body>
-<div class="container">
+<div class="wrap">
 
-  <div class="header">
-    <div style="flex:1;min-width:0">
-      <div class="header-subtitle">ACB Iluminación · Control de Stock</div>
-      <h1>Orden de Trabajo — Auditoría</h1>
-      <div class="header-meta">
-        📅 9/12/2026, 7:09:49<br>
-        👤 Auditor: <b>Pendiente</b><br>
-        🆔 OT-MXFQAPEM
-        
-      </div>
-      <div class="progress-bar-wrap"><div class="progress-bar" id="prog-bar" style="width:0%"></div></div>
-      <div class="progress-text" id="prog-text">0 / 35 completados (0%)</div>
-    </div>
-    <div class="stats">
-      <div class="stat-item"><span style="color:#E5484D">3</span><div>Errores</div></div>
-      <div class="stat-item"><span style="color:#F5A623">32</span><div>Bajo stock</div></div>
-      <div class="stat-item"><span style="color:#3B6E8F">35</span><div>Total</div></div>
-    </div>
+<div id="pInicio" hidden>
+  <h1>Comprobación de stock de pedido</h1>
+  <div class="card" style="display:grid;gap:10px">
+    <div class="note" id="iniRes"></div>
+    <label class="note">Operario<input class="inp" id="operario" placeholder="Tu nombre"></label>
+    <button class="btn pri" id="bEmpezar" style="min-height:62px;font-size:20px">Empezar ›</button>
   </div>
+</div>
 
-  <div style="font-size:11px;color:#888;margin-bottom:16px;padding:10px 14px;background:#fff;border-radius:6px;border:1px solid #eee">
-    Marca cada artículo al completar el conteo. Al terminar pulsa <b>Devolver OT</b> para descargar el estado completo.
+<div id="pMain" hidden>
+  <div class="tb"><button class="btn" id="bMenu" aria-label="Menú">☰</button>
+    <div><div style="font-weight:800" id="tPedido"></div><div class="note" id="tSub"></div></div></div>
+  <div class="card">
+    <div class="stat"><span id="stA"></span><span id="stB"></span></div>
+    <div class="meter"><i class="m-ok" id="mOk"></i><i class="m-ko" id="mKo"></i></div>
   </div>
-
-
-  <div id="card-0" class="task-card" style="border-left:5px solid #F5A623;background:#fef9f0">
-    <div class="task-header">
-      <div class="task-number" style="background:#F5A623">1</div>
-      <div class="task-title">
-        <code>1CAM0002BB</code>
-        <span style="font-size:12px;color:#555">→ A16191</span>
-        <span style="font-size:11px;font-weight:700;color:#F5A623;background:#fef9f0;border:1px solid #F5A623;border-radius:4px;padding:2px 7px">⚠️ BAJO STOCK</span>
-      </div>
-      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap">
-        <input type="checkbox" id="chk-0" onchange="actualizarProgreso()" style="width:20px;height:20px;cursor:pointer;accent-color:#1D9E75">
-        <span id="lbl-0" style="font-size:11px;color:#bbb">Pendiente</span>
-      </label>
-    </div>
-    <div style="font-size:12px;color:#444;margin-bottom:8px;font-style:italic">Tiga Pantalla Ø350mm Blanco Text/Blanco Text</div>
-    <div class="task-instruction" style="border-left:3px solid #F5A623">
-      Stock bajo. Contar unidades reales y reportar si hay diferencia con existencias registradas (<b>28</b>).
-    </div>
-    <div class="task-details">
-      <div class="detail-box">
-        <div class="detail-label">Datos sistema</div>
-        <div style="font-size:12px;line-height:1.8">
-          <div>Existencias: <b>28</b> uds</div>
-          <div>Sobrestock: <b>0</b></div>
-          <div>Ubicación: <b>A16191</b></div>
-        </div>
-      </div>
-      <div class="detail-box">
-        <div class="detail-label">Conteo real</div>
-        <div>
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Cantidad contada:</label>
-          <input type="text" id="qty-0" placeholder="(completar)" style="margin-bottom:8px">
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Ubicación confirmada:</label>
-          <input type="text" id="loc-0" placeholder="(completar o —)">
-        </div>
-      </div>
-    </div>
-    <div style="margin-top:10px">
-      <label style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;display:block">Observaciones</label>
-      <textarea id="obs-0" placeholder="Incidencias, discrepancias, notas..." style="font-size:12px"></textarea>
-    </div>
-  </div>
-  <div id="card-1" class="task-card" style="border-left:5px solid #F5A623;background:#fef9f0">
-    <div class="task-header">
-      <div class="task-number" style="background:#F5A623">2</div>
-      <div class="task-title">
-        <code>1CAM3908B</code>
-        <span style="font-size:12px;color:#555">→ A03230</span>
-        <span style="font-size:11px;font-weight:700;color:#F5A623;background:#fef9f0;border:1px solid #F5A623;border-radius:4px;padding:2px 7px">⚠️ BAJO STOCK</span>
-      </div>
-      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap">
-        <input type="checkbox" id="chk-1" onchange="actualizarProgreso()" style="width:20px;height:20px;cursor:pointer;accent-color:#1D9E75">
-        <span id="lbl-1" style="font-size:11px;color:#bbb">Pendiente</span>
-      </label>
-    </div>
-    <div style="font-size:12px;color:#444;margin-bottom:8px;font-style:italic">Campana Turkana 3908/16 Blanco Texturado RAL 9003</div>
-    <div class="task-instruction" style="border-left:3px solid #F5A623">
-      Stock bajo. Contar unidades reales y reportar si hay diferencia con existencias registradas (<b>30</b>).
-    </div>
-    <div class="task-details">
-      <div class="detail-box">
-        <div class="detail-label">Datos sistema</div>
-        <div style="font-size:12px;line-height:1.8">
-          <div>Existencias: <b>30</b> uds</div>
-          <div>Sobrestock: <b>0</b></div>
-          <div>Ubicación: <b>A03230</b></div>
-        </div>
-      </div>
-      <div class="detail-box">
-        <div class="detail-label">Conteo real</div>
-        <div>
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Cantidad contada:</label>
-          <input type="text" id="qty-1" placeholder="(completar)" style="margin-bottom:8px">
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Ubicación confirmada:</label>
-          <input type="text" id="loc-1" placeholder="(completar o —)">
-        </div>
-      </div>
-    </div>
-    <div style="margin-top:10px">
-      <label style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;display:block">Observaciones</label>
-      <textarea id="obs-1" placeholder="Incidencias, discrepancias, notas..." style="font-size:12px"></textarea>
-    </div>
-  </div>
-  <div id="card-2" class="task-card" style="border-left:5px solid #F5A623;background:#fef9f0">
-    <div class="task-header">
-      <div class="task-number" style="background:#F5A623">3</div>
-      <div class="task-title">
-        <code>5PANT0010B</code>
-        <span style="font-size:12px;color:#555">→ A06290</span>
-        <span style="font-size:11px;font-weight:700;color:#F5A623;background:#fef9f0;border:1px solid #F5A623;border-radius:4px;padding:2px 7px">⚠️ BAJO STOCK</span>
-      </div>
-      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap">
-        <input type="checkbox" id="chk-2" onchange="actualizarProgreso()" style="width:20px;height:20px;cursor:pointer;accent-color:#1D9E75">
-        <span id="lbl-2" style="font-size:11px;color:#bbb">Pendiente</span>
-      </label>
-    </div>
-    <div style="font-size:12px;color:#444;margin-bottom:8px;font-style:italic">Stilo Pantalla Ø420xØ350xH240 mm Blanco</div>
-    <div class="task-instruction" style="border-left:3px solid #F5A623">
-      Stock bajo. Contar unidades reales y reportar si hay diferencia con existencias registradas (<b>29</b>).
-    </div>
-    <div class="task-details">
-      <div class="detail-box">
-        <div class="detail-label">Datos sistema</div>
-        <div style="font-size:12px;line-height:1.8">
-          <div>Existencias: <b>29</b> uds</div>
-          <div>Sobrestock: <b>24</b></div>
-          <div>Ubicación: <b>A06290</b></div>
-        </div>
-      </div>
-      <div class="detail-box">
-        <div class="detail-label">Conteo real</div>
-        <div>
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Cantidad contada:</label>
-          <input type="text" id="qty-2" placeholder="(completar)" style="margin-bottom:8px">
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Ubicación confirmada:</label>
-          <input type="text" id="loc-2" placeholder="(completar o —)">
-        </div>
-      </div>
-    </div>
-    <div style="margin-top:10px">
-      <label style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;display:block">Observaciones</label>
-      <textarea id="obs-2" placeholder="Incidencias, discrepancias, notas..." style="font-size:12px"></textarea>
-    </div>
-  </div>
-  <div id="card-3" class="task-card" style="border-left:5px solid #F5A623;background:#fef9f0">
-    <div class="task-header">
-      <div class="task-number" style="background:#F5A623">4</div>
-      <div class="task-title">
-        <code>5PANT305545TJ</code>
-        <span style="font-size:12px;color:#555">→ A13120</span>
-        <span style="font-size:11px;font-weight:700;color:#F5A623;background:#fef9f0;border:1px solid #F5A623;border-radius:4px;padding:2px 7px">⚠️ BAJO STOCK</span>
-      </div>
-      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap">
-        <input type="checkbox" id="chk-3" onchange="actualizarProgreso()" style="width:20px;height:20px;cursor:pointer;accent-color:#1D9E75">
-        <span id="lbl-3" style="font-size:11px;color:#bbb">Pendiente</span>
-      </label>
-    </div>
-    <div style="font-size:12px;color:#444;margin-bottom:8px;font-style:italic">Mirta Pantalla Ø450xH300mm Teja</div>
-    <div class="task-instruction" style="border-left:3px solid #F5A623">
-      Stock bajo. Contar unidades reales y reportar si hay diferencia con existencias registradas (<b>29</b>).
-    </div>
-    <div class="task-details">
-      <div class="detail-box">
-        <div class="detail-label">Datos sistema</div>
-        <div style="font-size:12px;line-height:1.8">
-          <div>Existencias: <b>29</b> uds</div>
-          <div>Sobrestock: <b>20</b></div>
-          <div>Ubicación: <b>A13120</b></div>
-        </div>
-      </div>
-      <div class="detail-box">
-        <div class="detail-label">Conteo real</div>
-        <div>
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Cantidad contada:</label>
-          <input type="text" id="qty-3" placeholder="(completar)" style="margin-bottom:8px">
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Ubicación confirmada:</label>
-          <input type="text" id="loc-3" placeholder="(completar o —)">
-        </div>
-      </div>
-    </div>
-    <div style="margin-top:10px">
-      <label style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;display:block">Observaciones</label>
-      <textarea id="obs-3" placeholder="Incidencias, discrepancias, notas..." style="font-size:12px"></textarea>
-    </div>
-  </div>
-  <div id="card-4" class="task-card" style="border-left:5px solid #F5A623;background:#fef9f0">
-    <div class="task-header">
-      <div class="task-number" style="background:#F5A623">5</div>
-      <div class="task-title">
-        <code>5PANT400045OAK</code>
-        <span style="font-size:12px;color:#555">→ A15050</span>
-        <span style="font-size:11px;font-weight:700;color:#F5A623;background:#fef9f0;border:1px solid #F5A623;border-radius:4px;padding:2px 7px">⚠️ BAJO STOCK</span>
-      </div>
-      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap">
-        <input type="checkbox" id="chk-4" onchange="actualizarProgreso()" style="width:20px;height:20px;cursor:pointer;accent-color:#1D9E75">
-        <span id="lbl-4" style="font-size:11px;color:#bbb">Pendiente</span>
-      </label>
-    </div>
-    <div style="font-size:12px;color:#444;margin-bottom:8px;font-style:italic">Aura Pantalla Ø450x350mm Haya</div>
-    <div class="task-instruction" style="border-left:3px solid #F5A623">
-      Stock bajo. Contar unidades reales y reportar si hay diferencia con existencias registradas (<b>23</b>).
-    </div>
-    <div class="task-details">
-      <div class="detail-box">
-        <div class="detail-label">Datos sistema</div>
-        <div style="font-size:12px;line-height:1.8">
-          <div>Existencias: <b>23</b> uds</div>
-          <div>Sobrestock: <b>16</b></div>
-          <div>Ubicación: <b>A15050</b></div>
-        </div>
-      </div>
-      <div class="detail-box">
-        <div class="detail-label">Conteo real</div>
-        <div>
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Cantidad contada:</label>
-          <input type="text" id="qty-4" placeholder="(completar)" style="margin-bottom:8px">
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Ubicación confirmada:</label>
-          <input type="text" id="loc-4" placeholder="(completar o —)">
-        </div>
-      </div>
-    </div>
-    <div style="margin-top:10px">
-      <label style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;display:block">Observaciones</label>
-      <textarea id="obs-4" placeholder="Incidencias, discrepancias, notas..." style="font-size:12px"></textarea>
-    </div>
-  </div>
-  <div id="card-5" class="task-card" style="border-left:5px solid #F5A623;background:#fef9f0">
-    <div class="task-header">
-      <div class="task-number" style="background:#F5A623">6</div>
-      <div class="task-title">
-        <code>A2095170N</code>
-        <span style="font-size:12px;color:#555">→ A05021</span>
-        <span style="font-size:11px;font-weight:700;color:#F5A623;background:#fef9f0;border:1px solid #F5A623;border-radius:4px;padding:2px 7px">⚠️ BAJO STOCK</span>
-      </div>
-      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap">
-        <input type="checkbox" id="chk-5" onchange="actualizarProgreso()" style="width:20px;height:20px;cursor:pointer;accent-color:#1D9E75">
-        <span id="lbl-5" style="font-size:11px;color:#bbb">Pendiente</span>
-      </label>
-    </div>
-    <div style="font-size:12px;color:#444;margin-bottom:8px;font-style:italic">Nexo Aplique Ø60x130mm Negro Texturado, LED 2x4W 865lm, CRI90 CL.I IP65, 2700K-3000K Slide Switch</div>
-    <div class="task-instruction" style="border-left:3px solid #F5A623">
-      Stock bajo. Contar unidades reales y reportar si hay diferencia con existencias registradas (<b>30</b>).
-    </div>
-    <div class="task-details">
-      <div class="detail-box">
-        <div class="detail-label">Datos sistema</div>
-        <div style="font-size:12px;line-height:1.8">
-          <div>Existencias: <b>30</b> uds</div>
-          <div>Sobrestock: <b>0</b></div>
-          <div>Ubicación: <b>A05021</b></div>
-        </div>
-      </div>
-      <div class="detail-box">
-        <div class="detail-label">Conteo real</div>
-        <div>
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Cantidad contada:</label>
-          <input type="text" id="qty-5" placeholder="(completar)" style="margin-bottom:8px">
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Ubicación confirmada:</label>
-          <input type="text" id="loc-5" placeholder="(completar o —)">
-        </div>
-      </div>
-    </div>
-    <div style="margin-top:10px">
-      <label style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;display:block">Observaciones</label>
-      <textarea id="obs-5" placeholder="Incidencias, discrepancias, notas..." style="font-size:12px"></textarea>
-    </div>
-  </div>
-  <div id="card-6" class="task-card" style="border-left:5px solid #F5A623;background:#fef9f0">
-    <div class="task-header">
-      <div class="task-number" style="background:#F5A623">7</div>
-      <div class="task-title">
-        <code>A3189273N</code>
-        <span style="font-size:12px;color:#555">→ A02132</span>
-        <span style="font-size:11px;font-weight:700;color:#F5A623;background:#fef9f0;border:1px solid #F5A623;border-radius:4px;padding:2px 7px">⚠️ BAJO STOCK</span>
-      </div>
-      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap">
-        <input type="checkbox" id="chk-6" onchange="actualizarProgreso()" style="width:20px;height:20px;cursor:pointer;accent-color:#1D9E75">
-        <span id="lbl-6" style="font-size:11px;color:#bbb">Pendiente</span>
-      </label>
-    </div>
-    <div style="font-size:12px;color:#444;margin-bottom:8px;font-style:italic">Gala Aplique 16/3189-90 Negro Texturado, LED 43W 5190lm, CRI90 CL.I, 2700K-3000K-4000K Slide Switch</div>
-    <div class="task-instruction" style="border-left:3px solid #F5A623">
-      Stock bajo. Contar unidades reales y reportar si hay diferencia con existencias registradas (<b>26</b>).
-    </div>
-    <div class="task-details">
-      <div class="detail-box">
-        <div class="detail-label">Datos sistema</div>
-        <div style="font-size:12px;line-height:1.8">
-          <div>Existencias: <b>26</b> uds</div>
-          <div>Sobrestock: <b>0</b></div>
-          <div>Ubicación: <b>A02132</b></div>
-        </div>
-      </div>
-      <div class="detail-box">
-        <div class="detail-label">Conteo real</div>
-        <div>
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Cantidad contada:</label>
-          <input type="text" id="qty-6" placeholder="(completar)" style="margin-bottom:8px">
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Ubicación confirmada:</label>
-          <input type="text" id="loc-6" placeholder="(completar o —)">
-        </div>
-      </div>
-    </div>
-    <div style="margin-top:10px">
-      <label style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;display:block">Observaciones</label>
-      <textarea id="obs-6" placeholder="Incidencias, discrepancias, notas..." style="font-size:12px"></textarea>
-    </div>
-  </div>
-  <div id="card-7" class="task-card" style="border-left:5px solid #F5A623;background:#fef9f0">
-    <div class="task-header">
-      <div class="task-number" style="background:#F5A623">8</div>
-      <div class="task-title">
-        <code>A3972072N</code>
-        <span style="font-size:12px;color:#555">→ A04121</span>
-        <span style="font-size:11px;font-weight:700;color:#F5A623;background:#fef9f0;border:1px solid #F5A623;border-radius:4px;padding:2px 7px">⚠️ BAJO STOCK</span>
-      </div>
-      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap">
-        <input type="checkbox" id="chk-7" onchange="actualizarProgreso()" style="width:20px;height:20px;cursor:pointer;accent-color:#1D9E75">
-        <span id="lbl-7" style="font-size:11px;color:#bbb">Pendiente</span>
-      </label>
-    </div>
-    <div style="font-size:12px;color:#444;margin-bottom:8px;font-style:italic">Brick Aplique 16/3972-20 Negro Texturado, LED 20W 2380lm, CRI90 CL.I, 2700K-3000K-4000K Slide Switch, Difusor Microprismático</div>
-    <div class="task-instruction" style="border-left:3px solid #F5A623">
-      Stock bajo. Contar unidades reales y reportar si hay diferencia con existencias registradas (<b>26</b>).
-    </div>
-    <div class="task-details">
-      <div class="detail-box">
-        <div class="detail-label">Datos sistema</div>
-        <div style="font-size:12px;line-height:1.8">
-          <div>Existencias: <b>26</b> uds</div>
-          <div>Sobrestock: <b>0</b></div>
-          <div>Ubicación: <b>A04121</b></div>
-        </div>
-      </div>
-      <div class="detail-box">
-        <div class="detail-label">Conteo real</div>
-        <div>
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Cantidad contada:</label>
-          <input type="text" id="qty-7" placeholder="(completar)" style="margin-bottom:8px">
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Ubicación confirmada:</label>
-          <input type="text" id="loc-7" placeholder="(completar o —)">
-        </div>
-      </div>
-    </div>
-    <div style="margin-top:10px">
-      <label style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;display:block">Observaciones</label>
-      <textarea id="obs-7" placeholder="Incidencias, discrepancias, notas..." style="font-size:12px"></textarea>
-    </div>
-  </div>
-  <div id="card-8" class="task-card" style="border-left:5px solid #F5A623;background:#fef9f0">
-    <div class="task-header">
-      <div class="task-number" style="background:#F5A623">9</div>
-      <div class="task-title">
-        <code>A3972172BDP</code>
-        <span style="font-size:12px;color:#555">→ A03251</span>
-        <span style="font-size:11px;font-weight:700;color:#F5A623;background:#fef9f0;border:1px solid #F5A623;border-radius:4px;padding:2px 7px">⚠️ BAJO STOCK</span>
-      </div>
-      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap">
-        <input type="checkbox" id="chk-8" onchange="actualizarProgreso()" style="width:20px;height:20px;cursor:pointer;accent-color:#1D9E75">
-        <span id="lbl-8" style="font-size:11px;color:#bbb">Pendiente</span>
-      </label>
-    </div>
-    <div style="font-size:12px;color:#444;margin-bottom:8px;font-style:italic">Brick Aplique 16/3972-38 Blanco Texturado, LED 38W 4650lm, CRI90 CL.I, 2700K-3000K-4000K Slide Switch, Dim. DALI/Push, Difusor Microprismático, ON-DEMAND **</div>
-    <div class="task-instruction" style="border-left:3px solid #F5A623">
-      Stock bajo. Contar unidades reales y reportar si hay diferencia con existencias registradas (<b>23</b>).
-    </div>
-    <div class="task-details">
-      <div class="detail-box">
-        <div class="detail-label">Datos sistema</div>
-        <div style="font-size:12px;line-height:1.8">
-          <div>Existencias: <b>23</b> uds</div>
-          <div>Sobrestock: <b>0</b></div>
-          <div>Ubicación: <b>A03251</b></div>
-        </div>
-      </div>
-      <div class="detail-box">
-        <div class="detail-label">Conteo real</div>
-        <div>
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Cantidad contada:</label>
-          <input type="text" id="qty-8" placeholder="(completar)" style="margin-bottom:8px">
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Ubicación confirmada:</label>
-          <input type="text" id="loc-8" placeholder="(completar o —)">
-        </div>
-      </div>
-    </div>
-    <div style="margin-top:10px">
-      <label style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;display:block">Observaciones</label>
-      <textarea id="obs-8" placeholder="Incidencias, discrepancias, notas..." style="font-size:12px"></textarea>
-    </div>
-  </div>
-  <div id="card-9" class="task-card" style="border-left:5px solid #F5A623;background:#fef9f0">
-    <div class="task-header">
-      <div class="task-number" style="background:#F5A623">10</div>
-      <div class="task-title">
-        <code>A8169191N</code>
-        <span style="font-size:12px;color:#555">→ A13070</span>
-        <span style="font-size:11px;font-weight:700;color:#F5A623;background:#fef9f0;border:1px solid #F5A623;border-radius:4px;padding:2px 7px">⚠️ BAJO STOCK</span>
-      </div>
-      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap">
-        <input type="checkbox" id="chk-9" onchange="actualizarProgreso()" style="width:20px;height:20px;cursor:pointer;accent-color:#1D9E75">
-        <span id="lbl-9" style="font-size:11px;color:#bbb">Pendiente</span>
-      </label>
-    </div>
-    <div style="font-size:12px;color:#444;margin-bottom:8px;font-style:italic">Kin Aplique 16/8169 Negro Texturado/Opal, LED 8W 2700K 370lm, CRI90 CL.I</div>
-    <div class="task-instruction" style="border-left:3px solid #F5A623">
-      Stock bajo. Contar unidades reales y reportar si hay diferencia con existencias registradas (<b>1</b>).
-    </div>
-    <div class="task-details">
-      <div class="detail-box">
-        <div class="detail-label">Datos sistema</div>
-        <div style="font-size:12px;line-height:1.8">
-          <div>Existencias: <b>1</b> uds</div>
-          <div>Sobrestock: <b>0</b></div>
-          <div>Ubicación: <b>A13070</b></div>
-        </div>
-      </div>
-      <div class="detail-box">
-        <div class="detail-label">Conteo real</div>
-        <div>
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Cantidad contada:</label>
-          <input type="text" id="qty-9" placeholder="(completar)" style="margin-bottom:8px">
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Ubicación confirmada:</label>
-          <input type="text" id="loc-9" placeholder="(completar o —)">
-        </div>
-      </div>
-    </div>
-    <div style="margin-top:10px">
-      <label style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;display:block">Observaciones</label>
-      <textarea id="obs-9" placeholder="Incidencias, discrepancias, notas..." style="font-size:12px"></textarea>
-    </div>
-  </div>
-  <div id="card-10" class="task-card" style="border-left:5px solid #F5A623;background:#fef9f0">
-    <div class="task-header">
-      <div class="task-number" style="background:#F5A623">11</div>
-      <div class="task-title">
-        <code>ACB62393</code>
-        <span style="font-size:12px;color:#555">→ A03010</span>
-        <span style="font-size:11px;font-weight:700;color:#F5A623;background:#fef9f0;border:1px solid #F5A623;border-radius:4px;padding:2px 7px">⚠️ BAJO STOCK</span>
-      </div>
-      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap">
-        <input type="checkbox" id="chk-10" onchange="actualizarProgreso()" style="width:20px;height:20px;cursor:pointer;accent-color:#1D9E75">
-        <span id="lbl-10" style="font-size:11px;color:#bbb">Pendiente</span>
-      </label>
-    </div>
-    <div style="font-size:12px;color:#444;margin-bottom:8px;font-style:italic">Bombilla 62393 Opal, LED E27 14W 3000K 1500lm, CRI80</div>
-    <div class="task-instruction" style="border-left:3px solid #F5A623">
-      Stock bajo. Contar unidades reales y reportar si hay diferencia con existencias registradas (<b>27</b>).
-    </div>
-    <div class="task-details">
-      <div class="detail-box">
-        <div class="detail-label">Datos sistema</div>
-        <div style="font-size:12px;line-height:1.8">
-          <div>Existencias: <b>27</b> uds</div>
-          <div>Sobrestock: <b>0</b></div>
-          <div>Ubicación: <b>A03010</b></div>
-        </div>
-      </div>
-      <div class="detail-box">
-        <div class="detail-label">Conteo real</div>
-        <div>
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Cantidad contada:</label>
-          <input type="text" id="qty-10" placeholder="(completar)" style="margin-bottom:8px">
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Ubicación confirmada:</label>
-          <input type="text" id="loc-10" placeholder="(completar o —)">
-        </div>
-      </div>
-    </div>
-    <div style="margin-top:10px">
-      <label style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;display:block">Observaciones</label>
-      <textarea id="obs-10" placeholder="Incidencias, discrepancias, notas..." style="font-size:12px"></textarea>
-    </div>
-  </div>
-  <div id="card-11" class="task-card" style="border-left:5px solid #F5A623;background:#fef9f0">
-    <div class="task-header">
-      <div class="task-number" style="background:#F5A623">12</div>
-      <div class="task-title">
-        <code>ACB62540</code>
-        <span style="font-size:12px;color:#555">→ A12362</span>
-        <span style="font-size:11px;font-weight:700;color:#F5A623;background:#fef9f0;border:1px solid #F5A623;border-radius:4px;padding:2px 7px">⚠️ BAJO STOCK</span>
-      </div>
-      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap">
-        <input type="checkbox" id="chk-11" onchange="actualizarProgreso()" style="width:20px;height:20px;cursor:pointer;accent-color:#1D9E75">
-        <span id="lbl-11" style="font-size:11px;color:#bbb">Pendiente</span>
-      </label>
-    </div>
-    <div style="font-size:12px;color:#444;margin-bottom:8px;font-style:italic">Bombilla 62540 Transparente, LED GU10 7W 2700K 600lm, CRI90, Regulable intensidad</div>
-    <div class="task-instruction" style="border-left:3px solid #F5A623">
-      Stock bajo. Contar unidades reales y reportar si hay diferencia con existencias registradas (<b>30</b>).
-    </div>
-    <div class="task-details">
-      <div class="detail-box">
-        <div class="detail-label">Datos sistema</div>
-        <div style="font-size:12px;line-height:1.8">
-          <div>Existencias: <b>30</b> uds</div>
-          <div>Sobrestock: <b>0</b></div>
-          <div>Ubicación: <b>A12362</b></div>
-        </div>
-      </div>
-      <div class="detail-box">
-        <div class="detail-label">Conteo real</div>
-        <div>
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Cantidad contada:</label>
-          <input type="text" id="qty-11" placeholder="(completar)" style="margin-bottom:8px">
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Ubicación confirmada:</label>
-          <input type="text" id="loc-11" placeholder="(completar o —)">
-        </div>
-      </div>
-    </div>
-    <div style="margin-top:10px">
-      <label style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;display:block">Observaciones</label>
-      <textarea id="obs-11" placeholder="Incidencias, discrepancias, notas..." style="font-size:12px"></textarea>
-    </div>
-  </div>
-  <div id="card-12" class="task-card" style="border-left:5px solid #F5A623;background:#fef9f0">
-    <div class="task-header">
-      <div class="task-number" style="background:#F5A623">13</div>
-      <div class="task-title">
-        <code>C3848372BDP</code>
-        <span style="font-size:12px;color:#555">→ A13180</span>
-        <span style="font-size:11px;font-weight:700;color:#F5A623;background:#fef9f0;border:1px solid #F5A623;border-radius:4px;padding:2px 7px">⚠️ BAJO STOCK</span>
-      </div>
-      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap">
-        <input type="checkbox" id="chk-12" onchange="actualizarProgreso()" style="width:20px;height:20px;cursor:pointer;accent-color:#1D9E75">
-        <span id="lbl-12" style="font-size:11px;color:#bbb">Pendiente</span>
-      </label>
-    </div>
-    <div style="font-size:12px;color:#444;margin-bottom:8px;font-style:italic">Grace Colgante 3848/78 Blanco Texturado, LED 77W 6930lm, CRI90 CL.I, 2700K-3000K-4000K Slide Switch, Dim. DALI/Push, ON-DEMAND **</div>
-    <div class="task-instruction" style="border-left:3px solid #F5A623">
-      Stock bajo. Contar unidades reales y reportar si hay diferencia con existencias registradas (<b>29</b>).
-    </div>
-    <div class="task-details">
-      <div class="detail-box">
-        <div class="detail-label">Datos sistema</div>
-        <div style="font-size:12px;line-height:1.8">
-          <div>Existencias: <b>29</b> uds</div>
-          <div>Sobrestock: <b>0</b></div>
-          <div>Ubicación: <b>A13180</b></div>
-        </div>
-      </div>
-      <div class="detail-box">
-        <div class="detail-label">Conteo real</div>
-        <div>
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Cantidad contada:</label>
-          <input type="text" id="qty-12" placeholder="(completar)" style="margin-bottom:8px">
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Ubicación confirmada:</label>
-          <input type="text" id="loc-12" placeholder="(completar o —)">
-        </div>
-      </div>
-    </div>
-    <div style="margin-top:10px">
-      <label style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;display:block">Observaciones</label>
-      <textarea id="obs-12" placeholder="Incidencias, discrepancias, notas..." style="font-size:12px"></textarea>
-    </div>
-  </div>
-  <div id="card-13" class="task-card" style="border-left:5px solid #F5A623;background:#fef9f0">
-    <div class="task-header">
-      <div class="task-number" style="background:#F5A623">14</div>
-      <div class="task-title">
-        <code>E3771200BDP</code>
-        <span style="font-size:12px;color:#555">→ A01262</span>
-        <span style="font-size:11px;font-weight:700;color:#F5A623;background:#fef9f0;border:1px solid #F5A623;border-radius:4px;padding:2px 7px">⚠️ BAJO STOCK</span>
-      </div>
-      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap">
-        <input type="checkbox" id="chk-13" onchange="actualizarProgreso()" style="width:20px;height:20px;cursor:pointer;accent-color:#1D9E75">
-        <span id="lbl-13" style="font-size:11px;color:#bbb">Pendiente</span>
-      </label>
-    </div>
-    <div style="font-size:12px;color:#444;margin-bottom:8px;font-style:italic">Kidal Empotrable 3771/6 Blanco texturado, LED COB 5W 3000K 540lm, CRI90 CL.II IP44/IP20, LED integrado, Dim. DALI/Push, ON-DEMAND **</div>
-    <div class="task-instruction" style="border-left:3px solid #F5A623">
-      Stock bajo. Contar unidades reales y reportar si hay diferencia con existencias registradas (<b>8</b>).
-    </div>
-    <div class="task-details">
-      <div class="detail-box">
-        <div class="detail-label">Datos sistema</div>
-        <div style="font-size:12px;line-height:1.8">
-          <div>Existencias: <b>8</b> uds</div>
-          <div>Sobrestock: <b>0</b></div>
-          <div>Ubicación: <b>A01262</b></div>
-        </div>
-      </div>
-      <div class="detail-box">
-        <div class="detail-label">Conteo real</div>
-        <div>
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Cantidad contada:</label>
-          <input type="text" id="qty-13" placeholder="(completar)" style="margin-bottom:8px">
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Ubicación confirmada:</label>
-          <input type="text" id="loc-13" placeholder="(completar o —)">
-        </div>
-      </div>
-    </div>
-    <div style="margin-top:10px">
-      <label style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;display:block">Observaciones</label>
-      <textarea id="obs-13" placeholder="Incidencias, discrepancias, notas..." style="font-size:12px"></textarea>
-    </div>
-  </div>
-  <div id="card-14" class="task-card" style="border-left:5px solid #F5A623;background:#fef9f0">
-    <div class="task-header">
-      <div class="task-number" style="background:#F5A623">15</div>
-      <div class="task-title">
-        <code>E3949090N</code>
-        <span style="font-size:12px;color:#555">→ A03070</span>
-        <span style="font-size:11px;font-weight:700;color:#F5A623;background:#fef9f0;border:1px solid #F5A623;border-radius:4px;padding:2px 7px">⚠️ BAJO STOCK</span>
-      </div>
-      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap">
-        <input type="checkbox" id="chk-14" onchange="actualizarProgreso()" style="width:20px;height:20px;cursor:pointer;accent-color:#1D9E75">
-        <span id="lbl-14" style="font-size:11px;color:#bbb">Pendiente</span>
-      </label>
-    </div>
-    <div style="font-size:12px;color:#444;margin-bottom:8px;font-style:italic">Dot Empotrable 3949/4 Negro, LED 3W 2700K 245lm, CRI90 CL.II IP44/IP20</div>
-    <div class="task-instruction" style="border-left:3px solid #F5A623">
-      Stock bajo. Contar unidades reales y reportar si hay diferencia con existencias registradas (<b>24</b>).
-    </div>
-    <div class="task-details">
-      <div class="detail-box">
-        <div class="detail-label">Datos sistema</div>
-        <div style="font-size:12px;line-height:1.8">
-          <div>Existencias: <b>24</b> uds</div>
-          <div>Sobrestock: <b>0</b></div>
-          <div>Ubicación: <b>A03070</b></div>
-        </div>
-      </div>
-      <div class="detail-box">
-        <div class="detail-label">Conteo real</div>
-        <div>
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Cantidad contada:</label>
-          <input type="text" id="qty-14" placeholder="(completar)" style="margin-bottom:8px">
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Ubicación confirmada:</label>
-          <input type="text" id="loc-14" placeholder="(completar o —)">
-        </div>
-      </div>
-    </div>
-    <div style="margin-top:10px">
-      <label style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;display:block">Observaciones</label>
-      <textarea id="obs-14" placeholder="Incidencias, discrepancias, notas..." style="font-size:12px"></textarea>
-    </div>
-  </div>
-  <div id="card-15" class="task-card" style="border-left:5px solid #F5A623;background:#fef9f0">
-    <div class="task-header">
-      <div class="task-number" style="background:#F5A623">16</div>
-      <div class="task-title">
-        <code>E3984110NSP</code>
-        <span style="font-size:12px;color:#555">→ A06381</span>
-        <span style="font-size:11px;font-weight:700;color:#F5A623;background:#fef9f0;border:1px solid #F5A623;border-radius:4px;padding:2px 7px">⚠️ BAJO STOCK</span>
-      </div>
-      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap">
-        <input type="checkbox" id="chk-15" onchange="actualizarProgreso()" style="width:20px;height:20px;cursor:pointer;accent-color:#1D9E75">
-        <span id="lbl-15" style="font-size:11px;color:#bbb">Pendiente</span>
-      </label>
-    </div>
-    <div style="font-size:12px;color:#444;margin-bottom:8px;font-style:italic">Move Empotrable 3984/8 Módulo Negro Texturado, LED COB 12W 4000K 1260lm, CRI90 CL.II IP44/IP20, LED integrado, Sin bisel</div>
-    <div class="task-instruction" style="border-left:3px solid #F5A623">
-      Stock bajo. Contar unidades reales y reportar si hay diferencia con existencias registradas (<b>3</b>).
-    </div>
-    <div class="task-details">
-      <div class="detail-box">
-        <div class="detail-label">Datos sistema</div>
-        <div style="font-size:12px;line-height:1.8">
-          <div>Existencias: <b>3</b> uds</div>
-          <div>Sobrestock: <b>0</b></div>
-          <div>Ubicación: <b>A06381</b></div>
-        </div>
-      </div>
-      <div class="detail-box">
-        <div class="detail-label">Conteo real</div>
-        <div>
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Cantidad contada:</label>
-          <input type="text" id="qty-15" placeholder="(completar)" style="margin-bottom:8px">
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Ubicación confirmada:</label>
-          <input type="text" id="loc-15" placeholder="(completar o —)">
-        </div>
-      </div>
-    </div>
-    <div style="margin-top:10px">
-      <label style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;display:block">Observaciones</label>
-      <textarea id="obs-15" placeholder="Incidencias, discrepancias, notas..." style="font-size:12px"></textarea>
-    </div>
-  </div>
-  <div id="card-16" class="task-card" style="border-left:5px solid #F5A623;background:#fef9f0">
-    <div class="task-header">
-      <div class="task-number" style="background:#F5A623">17</div>
-      <div class="task-title">
-        <code>H3946182NLSP</code>
-        <span style="font-size:12px;color:#555">→ A16061</span>
-        <span style="font-size:11px;font-weight:700;color:#F5A623;background:#fef9f0;border:1px solid #F5A623;border-radius:4px;padding:2px 7px">⚠️ BAJO STOCK</span>
-      </div>
-      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap">
-        <input type="checkbox" id="chk-16" onchange="actualizarProgreso()" style="width:20px;height:20px;cursor:pointer;accent-color:#1D9E75">
-        <span id="lbl-16" style="font-size:11px;color:#bbb">Pendiente</span>
-      </label>
-    </div>
-    <div style="font-size:12px;color:#444;margin-bottom:8px;font-style:italic">Parma Lámpara de pie Negro Mate Liso, LED E27 15W, CL.II, Sin tulipa</div>
-    <div class="task-instruction" style="border-left:3px solid #F5A623">
-      Stock bajo. Contar unidades reales y reportar si hay diferencia con existencias registradas (<b>7</b>).
-    </div>
-    <div class="task-details">
-      <div class="detail-box">
-        <div class="detail-label">Datos sistema</div>
-        <div style="font-size:12px;line-height:1.8">
-          <div>Existencias: <b>7</b> uds</div>
-          <div>Sobrestock: <b>0</b></div>
-          <div>Ubicación: <b>A16061</b></div>
-        </div>
-      </div>
-      <div class="detail-box">
-        <div class="detail-label">Conteo real</div>
-        <div>
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Cantidad contada:</label>
-          <input type="text" id="qty-16" placeholder="(completar)" style="margin-bottom:8px">
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Ubicación confirmada:</label>
-          <input type="text" id="loc-16" placeholder="(completar o —)">
-        </div>
-      </div>
-    </div>
-    <div style="margin-top:10px">
-      <label style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;display:block">Observaciones</label>
-      <textarea id="obs-16" placeholder="Incidencias, discrepancias, notas..." style="font-size:12px"></textarea>
-    </div>
-  </div>
-  <div id="card-17" class="task-card" style="border-left:5px solid #F5A623;background:#fef9f0">
-    <div class="task-header">
-      <div class="task-number" style="background:#F5A623">18</div>
-      <div class="task-title">
-        <code>K0018240M</code>
-        <span style="font-size:12px;color:#555">→ A02172</span>
-        <span style="font-size:11px;font-weight:700;color:#F5A623;background:#fef9f0;border:1px solid #F5A623;border-radius:4px;padding:2px 7px">⚠️ BAJO STOCK</span>
-      </div>
-      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap">
-        <input type="checkbox" id="chk-17" onchange="actualizarProgreso()" style="width:20px;height:20px;cursor:pointer;accent-color:#1D9E75">
-        <span id="lbl-17" style="font-size:11px;color:#bbb">Pendiente</span>
-      </label>
-    </div>
-    <div style="font-size:12px;color:#444;margin-bottom:8px;font-style:italic">Kowa Bisel 400 mm Corten</div>
-    <div class="task-instruction" style="border-left:3px solid #F5A623">
-      Stock bajo. Contar unidades reales y reportar si hay diferencia con existencias registradas (<b>29</b>).
-    </div>
-    <div class="task-details">
-      <div class="detail-box">
-        <div class="detail-label">Datos sistema</div>
-        <div style="font-size:12px;line-height:1.8">
-          <div>Existencias: <b>29</b> uds</div>
-          <div>Sobrestock: <b>0</b></div>
-          <div>Ubicación: <b>A02172</b></div>
-        </div>
-      </div>
-      <div class="detail-box">
-        <div class="detail-label">Conteo real</div>
-        <div>
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Cantidad contada:</label>
-          <input type="text" id="qty-17" placeholder="(completar)" style="margin-bottom:8px">
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Ubicación confirmada:</label>
-          <input type="text" id="loc-17" placeholder="(completar o —)">
-        </div>
-      </div>
-    </div>
-    <div style="margin-top:10px">
-      <label style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;display:block">Observaciones</label>
-      <textarea id="obs-17" placeholder="Incidencias, discrepancias, notas..." style="font-size:12px"></textarea>
-    </div>
-  </div>
-  <div id="card-18" class="task-card" style="border-left:5px solid #F5A623;background:#fef9f0">
-    <div class="task-header">
-      <div class="task-number" style="background:#F5A623">19</div>
-      <div class="task-title">
-        <code>K1001040N</code>
-        <span style="font-size:12px;color:#555">→ A08372</span>
-        <span style="font-size:11px;font-weight:700;color:#F5A623;background:#fef9f0;border:1px solid #F5A623;border-radius:4px;padding:2px 7px">⚠️ BAJO STOCK</span>
-      </div>
-      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap">
-        <input type="checkbox" id="chk-18" onchange="actualizarProgreso()" style="width:20px;height:20px;cursor:pointer;accent-color:#1D9E75">
-        <span id="lbl-18" style="font-size:11px;color:#bbb">Pendiente</span>
-      </label>
-    </div>
-    <div style="font-size:12px;color:#444;margin-bottom:8px;font-style:italic">Invisible Kit Colgante 3980 Union lineal Negro Texturado, CL.I, Sin iluminación</div>
-    <div class="task-instruction" style="border-left:3px solid #F5A623">
-      Stock bajo. Contar unidades reales y reportar si hay diferencia con existencias registradas (<b>30</b>).
-    </div>
-    <div class="task-details">
-      <div class="detail-box">
-        <div class="detail-label">Datos sistema</div>
-        <div style="font-size:12px;line-height:1.8">
-          <div>Existencias: <b>30</b> uds</div>
-          <div>Sobrestock: <b>0</b></div>
-          <div>Ubicación: <b>A08372</b></div>
-        </div>
-      </div>
-      <div class="detail-box">
-        <div class="detail-label">Conteo real</div>
-        <div>
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Cantidad contada:</label>
-          <input type="text" id="qty-18" placeholder="(completar)" style="margin-bottom:8px">
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Ubicación confirmada:</label>
-          <input type="text" id="loc-18" placeholder="(completar o —)">
-        </div>
-      </div>
-    </div>
-    <div style="margin-top:10px">
-      <label style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;display:block">Observaciones</label>
-      <textarea id="obs-18" placeholder="Incidencias, discrepancias, notas..." style="font-size:12px"></textarea>
-    </div>
-  </div>
-  <div id="card-19" class="task-card" style="border-left:5px solid #F5A623;background:#fef9f0">
-    <div class="task-header">
-      <div class="task-number" style="background:#F5A623">20</div>
-      <div class="task-title">
-        <code>K1002085N</code>
-        <span style="font-size:12px;color:#555">→ A02190</span>
-        <span style="font-size:11px;font-weight:700;color:#F5A623;background:#fef9f0;border:1px solid #F5A623;border-radius:4px;padding:2px 7px">⚠️ BAJO STOCK</span>
-      </div>
-      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap">
-        <input type="checkbox" id="chk-19" onchange="actualizarProgreso()" style="width:20px;height:20px;cursor:pointer;accent-color:#1D9E75">
-        <span id="lbl-19" style="font-size:11px;color:#bbb">Pendiente</span>
-      </label>
-    </div>
-    <div style="font-size:12px;color:#444;margin-bottom:8px;font-style:italic">Easy Link Kit Colgante Negro Texturado, LED E27 15W, CL.I, Sin iluminación</div>
-    <div class="task-instruction" style="border-left:3px solid #F5A623">
-      Stock bajo. Contar unidades reales y reportar si hay diferencia con existencias registradas (<b>26</b>).
-    </div>
-    <div class="task-details">
-      <div class="detail-box">
-        <div class="detail-label">Datos sistema</div>
-        <div style="font-size:12px;line-height:1.8">
-          <div>Existencias: <b>26</b> uds</div>
-          <div>Sobrestock: <b>0</b></div>
-          <div>Ubicación: <b>A02190</b></div>
-        </div>
-      </div>
-      <div class="detail-box">
-        <div class="detail-label">Conteo real</div>
-        <div>
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Cantidad contada:</label>
-          <input type="text" id="qty-19" placeholder="(completar)" style="margin-bottom:8px">
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Ubicación confirmada:</label>
-          <input type="text" id="loc-19" placeholder="(completar o —)">
-        </div>
-      </div>
-    </div>
-    <div style="margin-top:10px">
-      <label style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;display:block">Observaciones</label>
-      <textarea id="obs-19" placeholder="Incidencias, discrepancias, notas..." style="font-size:12px"></textarea>
-    </div>
-  </div>
-  <div id="card-20" class="task-card" style="border-left:5px solid #F5A623;background:#fef9f0">
-    <div class="task-header">
-      <div class="task-number" style="background:#F5A623">21</div>
-      <div class="task-title">
-        <code>K1005540N</code>
-        <span style="font-size:12px;color:#555">→ A06382</span>
-        <span style="font-size:11px;font-weight:700;color:#F5A623;background:#fef9f0;border:1px solid #F5A623;border-radius:4px;padding:2px 7px">⚠️ BAJO STOCK</span>
-      </div>
-      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap">
-        <input type="checkbox" id="chk-20" onchange="actualizarProgreso()" style="width:20px;height:20px;cursor:pointer;accent-color:#1D9E75">
-        <span id="lbl-20" style="font-size:11px;color:#bbb">Pendiente</span>
-      </label>
-    </div>
-    <div style="font-size:12px;color:#444;margin-bottom:8px;font-style:italic">Kidal 3771/10 Adaptador Negro Texturado Ø125 mm Sin iluminación, Sin instalación</div>
-    <div class="task-instruction" style="border-left:3px solid #F5A623">
-      Stock bajo. Contar unidades reales y reportar si hay diferencia con existencias registradas (<b>1</b>).
-    </div>
-    <div class="task-details">
-      <div class="detail-box">
-        <div class="detail-label">Datos sistema</div>
-        <div style="font-size:12px;line-height:1.8">
-          <div>Existencias: <b>1</b> uds</div>
-          <div>Sobrestock: <b>0</b></div>
-          <div>Ubicación: <b>A06382</b></div>
-        </div>
-      </div>
-      <div class="detail-box">
-        <div class="detail-label">Conteo real</div>
-        <div>
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Cantidad contada:</label>
-          <input type="text" id="qty-20" placeholder="(completar)" style="margin-bottom:8px">
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Ubicación confirmada:</label>
-          <input type="text" id="loc-20" placeholder="(completar o —)">
-        </div>
-      </div>
-    </div>
-    <div style="margin-top:10px">
-      <label style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;display:block">Observaciones</label>
-      <textarea id="obs-20" placeholder="Incidencias, discrepancias, notas..." style="font-size:12px"></textarea>
-    </div>
-  </div>
-  <div id="card-21" class="task-card" style="border-left:5px solid #F5A623;background:#fef9f0">
-    <div class="task-header">
-      <div class="task-number" style="background:#F5A623">22</div>
-      <div class="task-title">
-        <code>K4006040OP</code>
-        <span style="font-size:12px;color:#555">→ A06200</span>
-        <span style="font-size:11px;font-weight:700;color:#F5A623;background:#fef9f0;border:1px solid #F5A623;border-radius:4px;padding:2px 7px">⚠️ BAJO STOCK</span>
-      </div>
-      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap">
-        <input type="checkbox" id="chk-21" onchange="actualizarProgreso()" style="width:20px;height:20px;cursor:pointer;accent-color:#1D9E75">
-        <span id="lbl-21" style="font-size:11px;color:#bbb">Pendiente</span>
-      </label>
-    </div>
-    <div style="font-size:12px;color:#444;margin-bottom:8px;font-style:italic">Moon Tulipa Ø190 mm Opal</div>
-    <div class="task-instruction" style="border-left:3px solid #F5A623">
-      Stock bajo. Contar unidades reales y reportar si hay diferencia con existencias registradas (<b>1</b>).
-    </div>
-    <div class="task-details">
-      <div class="detail-box">
-        <div class="detail-label">Datos sistema</div>
-        <div style="font-size:12px;line-height:1.8">
-          <div>Existencias: <b>1</b> uds</div>
-          <div>Sobrestock: <b>0</b></div>
-          <div>Ubicación: <b>A06200</b></div>
-        </div>
-      </div>
-      <div class="detail-box">
-        <div class="detail-label">Conteo real</div>
-        <div>
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Cantidad contada:</label>
-          <input type="text" id="qty-21" placeholder="(completar)" style="margin-bottom:8px">
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Ubicación confirmada:</label>
-          <input type="text" id="loc-21" placeholder="(completar o —)">
-        </div>
-      </div>
-    </div>
-    <div style="margin-top:10px">
-      <label style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;display:block">Observaciones</label>
-      <textarea id="obs-21" placeholder="Incidencias, discrepancias, notas..." style="font-size:12px"></textarea>
-    </div>
-  </div>
-  <div id="card-22" class="task-card" style="border-left:5px solid #F5A623;background:#fef9f0">
-    <div class="task-header">
-      <div class="task-number" style="background:#F5A623">23</div>
-      <div class="task-title">
-        <code>P3742074NDP</code>
-        <span style="font-size:12px;color:#555">→ A14101</span>
-        <span style="font-size:11px;font-weight:700;color:#F5A623;background:#fef9f0;border:1px solid #F5A623;border-radius:4px;padding:2px 7px">⚠️ BAJO STOCK</span>
-      </div>
-      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap">
-        <input type="checkbox" id="chk-22" onchange="actualizarProgreso()" style="width:20px;height:20px;cursor:pointer;accent-color:#1D9E75">
-        <span id="lbl-22" style="font-size:11px;color:#bbb">Pendiente</span>
-      </label>
-    </div>
-    <div style="font-size:12px;color:#444;margin-bottom:8px;font-style:italic">Aliso Plafón 3742/47 Negro Texturado, LED 38W 3708lm, CRI90 CL.I, 2700K-3000K-4000K Slide Switch, Dim. DALI/Push, ON-DEMAND **</div>
-    <div class="task-instruction" style="border-left:3px solid #F5A623">
-      Stock bajo. Contar unidades reales y reportar si hay diferencia con existencias registradas (<b>20</b>).
-    </div>
-    <div class="task-details">
-      <div class="detail-box">
-        <div class="detail-label">Datos sistema</div>
-        <div style="font-size:12px;line-height:1.8">
-          <div>Existencias: <b>20</b> uds</div>
-          <div>Sobrestock: <b>0</b></div>
-          <div>Ubicación: <b>A14101</b></div>
-        </div>
-      </div>
-      <div class="detail-box">
-        <div class="detail-label">Conteo real</div>
-        <div>
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Cantidad contada:</label>
-          <input type="text" id="qty-22" placeholder="(completar)" style="margin-bottom:8px">
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Ubicación confirmada:</label>
-          <input type="text" id="loc-22" placeholder="(completar o —)">
-        </div>
-      </div>
-    </div>
-    <div style="margin-top:10px">
-      <label style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;display:block">Observaciones</label>
-      <textarea id="obs-22" placeholder="Incidencias, discrepancias, notas..." style="font-size:12px"></textarea>
-    </div>
-  </div>
-  <div id="card-23" class="task-card" style="border-left:5px solid #F5A623;background:#fef9f0">
-    <div class="task-header">
-      <div class="task-number" style="background:#F5A623">24</div>
-      <div class="task-title">
-        <code>P3758372B</code>
-        <span style="font-size:12px;color:#555">→ A15301</span>
-        <span style="font-size:11px;font-weight:700;color:#F5A623;background:#fef9f0;border:1px solid #F5A623;border-radius:4px;padding:2px 7px">⚠️ BAJO STOCK</span>
-      </div>
-      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap">
-        <input type="checkbox" id="chk-23" onchange="actualizarProgreso()" style="width:20px;height:20px;cursor:pointer;accent-color:#1D9E75">
-        <span id="lbl-23" style="font-size:11px;color:#bbb">Pendiente</span>
-      </label>
-    </div>
-    <div style="font-size:12px;color:#444;margin-bottom:8px;font-style:italic">Minsk Plafón 3758/80 Blanco Texturado, LED 70W 10280lm, CRI90 CL.I, 2700K-3000K-4000K Slide Switch</div>
-    <div class="task-instruction" style="border-left:3px solid #F5A623">
-      Stock bajo. Contar unidades reales y reportar si hay diferencia con existencias registradas (<b>23</b>).
-    </div>
-    <div class="task-details">
-      <div class="detail-box">
-        <div class="detail-label">Datos sistema</div>
-        <div style="font-size:12px;line-height:1.8">
-          <div>Existencias: <b>23</b> uds</div>
-          <div>Sobrestock: <b>15</b></div>
-          <div>Ubicación: <b>A15301</b></div>
-        </div>
-      </div>
-      <div class="detail-box">
-        <div class="detail-label">Conteo real</div>
-        <div>
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Cantidad contada:</label>
-          <input type="text" id="qty-23" placeholder="(completar)" style="margin-bottom:8px">
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Ubicación confirmada:</label>
-          <input type="text" id="loc-23" placeholder="(completar o —)">
-        </div>
-      </div>
-    </div>
-    <div style="margin-top:10px">
-      <label style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;display:block">Observaciones</label>
-      <textarea id="obs-23" placeholder="Incidencias, discrepancias, notas..." style="font-size:12px"></textarea>
-    </div>
-  </div>
-  <div id="card-24" class="task-card" style="border-left:5px solid #F5A623;background:#fef9f0">
-    <div class="task-header">
-      <div class="task-number" style="background:#F5A623">25</div>
-      <div class="task-title">
-        <code>P3759072B</code>
-        <span style="font-size:12px;color:#555">→ A12350</span>
-        <span style="font-size:11px;font-weight:700;color:#F5A623;background:#fef9f0;border:1px solid #F5A623;border-radius:4px;padding:2px 7px">⚠️ BAJO STOCK</span>
-      </div>
-      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap">
-        <input type="checkbox" id="chk-24" onchange="actualizarProgreso()" style="width:20px;height:20px;cursor:pointer;accent-color:#1D9E75">
-        <span id="lbl-24" style="font-size:11px;color:#bbb">Pendiente</span>
-      </label>
-    </div>
-    <div style="font-size:12px;color:#444;margin-bottom:8px;font-style:italic">Munich Plafón 3759/40 Blanco Texturado, LED 22W 3225lm, CRI90 CL.I, 2700K-3000K-4000K Slide Switch</div>
-    <div class="task-instruction" style="border-left:3px solid #F5A623">
-      Stock bajo. Contar unidades reales y reportar si hay diferencia con existencias registradas (<b>23</b>).
-    </div>
-    <div class="task-details">
-      <div class="detail-box">
-        <div class="detail-label">Datos sistema</div>
-        <div style="font-size:12px;line-height:1.8">
-          <div>Existencias: <b>23</b> uds</div>
-          <div>Sobrestock: <b>0</b></div>
-          <div>Ubicación: <b>A12350</b></div>
-        </div>
-      </div>
-      <div class="detail-box">
-        <div class="detail-label">Conteo real</div>
-        <div>
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Cantidad contada:</label>
-          <input type="text" id="qty-24" placeholder="(completar)" style="margin-bottom:8px">
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Ubicación confirmada:</label>
-          <input type="text" id="loc-24" placeholder="(completar o —)">
-        </div>
-      </div>
-    </div>
-    <div style="margin-top:10px">
-      <label style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;display:block">Observaciones</label>
-      <textarea id="obs-24" placeholder="Incidencias, discrepancias, notas..." style="font-size:12px"></textarea>
-    </div>
-  </div>
-  <div id="card-25" class="task-card" style="border-left:5px solid #F5A623;background:#fef9f0">
-    <div class="task-header">
-      <div class="task-number" style="background:#F5A623">26</div>
-      <div class="task-title">
-        <code>P3759472B</code>
-        <span style="font-size:12px;color:#555">→ A07341</span>
-        <span style="font-size:11px;font-weight:700;color:#F5A623;background:#fef9f0;border:1px solid #F5A623;border-radius:4px;padding:2px 7px">⚠️ BAJO STOCK</span>
-      </div>
-      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap">
-        <input type="checkbox" id="chk-25" onchange="actualizarProgreso()" style="width:20px;height:20px;cursor:pointer;accent-color:#1D9E75">
-        <span id="lbl-25" style="font-size:11px;color:#bbb">Pendiente</span>
-      </label>
-    </div>
-    <div style="font-size:12px;color:#444;margin-bottom:8px;font-style:italic">Munich Plafón 3759/30 Blanco Texturado, LED 18W 2520lm, CRI90 CL.I, 2700K-3000K-4000K Slide Switch</div>
-    <div class="task-instruction" style="border-left:3px solid #F5A623">
-      Stock bajo. Contar unidades reales y reportar si hay diferencia con existencias registradas (<b>28</b>).
-    </div>
-    <div class="task-details">
-      <div class="detail-box">
-        <div class="detail-label">Datos sistema</div>
-        <div style="font-size:12px;line-height:1.8">
-          <div>Existencias: <b>28</b> uds</div>
-          <div>Sobrestock: <b>0</b></div>
-          <div>Ubicación: <b>A07341</b></div>
-        </div>
-      </div>
-      <div class="detail-box">
-        <div class="detail-label">Conteo real</div>
-        <div>
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Cantidad contada:</label>
-          <input type="text" id="qty-25" placeholder="(completar)" style="margin-bottom:8px">
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Ubicación confirmada:</label>
-          <input type="text" id="loc-25" placeholder="(completar o —)">
-        </div>
-      </div>
-    </div>
-    <div style="margin-top:10px">
-      <label style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;display:block">Observaciones</label>
-      <textarea id="obs-25" placeholder="Incidencias, discrepancias, notas..." style="font-size:12px"></textarea>
-    </div>
-  </div>
-  <div id="card-26" class="task-card" style="border-left:5px solid #F5A623;background:#fef9f0">
-    <div class="task-header">
-      <div class="task-number" style="background:#F5A623">27</div>
-      <div class="task-title">
-        <code>P3760272BDT</code>
-        <span style="font-size:12px;color:#555">→ A12290</span>
-        <span style="font-size:11px;font-weight:700;color:#F5A623;background:#fef9f0;border:1px solid #F5A623;border-radius:4px;padding:2px 7px">⚠️ BAJO STOCK</span>
-      </div>
-      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap">
-        <input type="checkbox" id="chk-26" onchange="actualizarProgreso()" style="width:20px;height:20px;cursor:pointer;accent-color:#1D9E75">
-        <span id="lbl-26" style="font-size:11px;color:#bbb">Pendiente</span>
-      </label>
-    </div>
-    <div style="font-size:12px;color:#444;margin-bottom:8px;font-style:italic">London Plafón 3760/40 Blanco Texturado, LED 22W 3225lm, CRI90 CL.I, 2700K-3000K-4000K Slide Switch, Dim. Triac, ON-DEMAND **</div>
-    <div class="task-instruction" style="border-left:3px solid #F5A623">
-      Stock bajo. Contar unidades reales y reportar si hay diferencia con existencias registradas (<b>30</b>).
-    </div>
-    <div class="task-details">
-      <div class="detail-box">
-        <div class="detail-label">Datos sistema</div>
-        <div style="font-size:12px;line-height:1.8">
-          <div>Existencias: <b>30</b> uds</div>
-          <div>Sobrestock: <b>0</b></div>
-          <div>Ubicación: <b>A12290</b></div>
-        </div>
-      </div>
-      <div class="detail-box">
-        <div class="detail-label">Conteo real</div>
-        <div>
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Cantidad contada:</label>
-          <input type="text" id="qty-26" placeholder="(completar)" style="margin-bottom:8px">
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Ubicación confirmada:</label>
-          <input type="text" id="loc-26" placeholder="(completar o —)">
-        </div>
-      </div>
-    </div>
-    <div style="margin-top:10px">
-      <label style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;display:block">Observaciones</label>
-      <textarea id="obs-26" placeholder="Incidencias, discrepancias, notas..." style="font-size:12px"></textarea>
-    </div>
-  </div>
-  <div id="card-27" class="task-card" style="border-left:5px solid #F5A623;background:#fef9f0">
-    <div class="task-header">
-      <div class="task-number" style="background:#F5A623">28</div>
-      <div class="task-title">
-        <code>P3760372NDT</code>
-        <span style="font-size:12px;color:#555">→ A07310</span>
-        <span style="font-size:11px;font-weight:700;color:#F5A623;background:#fef9f0;border:1px solid #F5A623;border-radius:4px;padding:2px 7px">⚠️ BAJO STOCK</span>
-      </div>
-      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap">
-        <input type="checkbox" id="chk-27" onchange="actualizarProgreso()" style="width:20px;height:20px;cursor:pointer;accent-color:#1D9E75">
-        <span id="lbl-27" style="font-size:11px;color:#bbb">Pendiente</span>
-      </label>
-    </div>
-    <div style="font-size:12px;color:#444;margin-bottom:8px;font-style:italic">London Plafón 3760/60 Negro Texturado, LED 39W 6050lm, CRI90 CL.I, 2700K-3000K-4000K Slide Switch, Dim. Triac, ON-DEMAND **</div>
-    <div class="task-instruction" style="border-left:3px solid #F5A623">
-      Stock bajo. Contar unidades reales y reportar si hay diferencia con existencias registradas (<b>28</b>).
-    </div>
-    <div class="task-details">
-      <div class="detail-box">
-        <div class="detail-label">Datos sistema</div>
-        <div style="font-size:12px;line-height:1.8">
-          <div>Existencias: <b>28</b> uds</div>
-          <div>Sobrestock: <b>0</b></div>
-          <div>Ubicación: <b>A07310</b></div>
-        </div>
-      </div>
-      <div class="detail-box">
-        <div class="detail-label">Conteo real</div>
-        <div>
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Cantidad contada:</label>
-          <input type="text" id="qty-27" placeholder="(completar)" style="margin-bottom:8px">
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Ubicación confirmada:</label>
-          <input type="text" id="loc-27" placeholder="(completar o —)">
-        </div>
-      </div>
-    </div>
-    <div style="margin-top:10px">
-      <label style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;display:block">Observaciones</label>
-      <textarea id="obs-27" placeholder="Incidencias, discrepancias, notas..." style="font-size:12px"></textarea>
-    </div>
-  </div>
-  <div id="card-28" class="task-card" style="border-left:5px solid #F5A623;background:#fef9f0">
-    <div class="task-header">
-      <div class="task-number" style="background:#F5A623">29</div>
-      <div class="task-title">
-        <code>P3760472NDP</code>
-        <span style="font-size:12px;color:#555">→ A08311</span>
-        <span style="font-size:11px;font-weight:700;color:#F5A623;background:#fef9f0;border:1px solid #F5A623;border-radius:4px;padding:2px 7px">⚠️ BAJO STOCK</span>
-      </div>
-      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap">
-        <input type="checkbox" id="chk-28" onchange="actualizarProgreso()" style="width:20px;height:20px;cursor:pointer;accent-color:#1D9E75">
-        <span id="lbl-28" style="font-size:11px;color:#bbb">Pendiente</span>
-      </label>
-    </div>
-    <div style="font-size:12px;color:#444;margin-bottom:8px;font-style:italic">London Plafón 3760/80 Negro Texturado, LED 70W 10280lm, CRI90 CL.I, 2700K-3000K-4000K Slide Switch, Dim. DALI/Push, ON-DEMAND **</div>
-    <div class="task-instruction" style="border-left:3px solid #F5A623">
-      Stock bajo. Contar unidades reales y reportar si hay diferencia con existencias registradas (<b>3</b>).
-    </div>
-    <div class="task-details">
-      <div class="detail-box">
-        <div class="detail-label">Datos sistema</div>
-        <div style="font-size:12px;line-height:1.8">
-          <div>Existencias: <b>3</b> uds</div>
-          <div>Sobrestock: <b>0</b></div>
-          <div>Ubicación: <b>A08311</b></div>
-        </div>
-      </div>
-      <div class="detail-box">
-        <div class="detail-label">Conteo real</div>
-        <div>
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Cantidad contada:</label>
-          <input type="text" id="qty-28" placeholder="(completar)" style="margin-bottom:8px">
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Ubicación confirmada:</label>
-          <input type="text" id="loc-28" placeholder="(completar o —)">
-        </div>
-      </div>
-    </div>
-    <div style="margin-top:10px">
-      <label style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;display:block">Observaciones</label>
-      <textarea id="obs-28" placeholder="Incidencias, discrepancias, notas..." style="font-size:12px"></textarea>
-    </div>
-  </div>
-  <div id="card-29" class="task-card" style="border-left:5px solid #F5A623;background:#fef9f0">
-    <div class="task-header">
-      <div class="task-number" style="background:#F5A623">30</div>
-      <div class="task-title">
-        <code>P3761072N</code>
-        <span style="font-size:12px;color:#555">→ A13250</span>
-        <span style="font-size:11px;font-weight:700;color:#F5A623;background:#fef9f0;border:1px solid #F5A623;border-radius:4px;padding:2px 7px">⚠️ BAJO STOCK</span>
-      </div>
-      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap">
-        <input type="checkbox" id="chk-29" onchange="actualizarProgreso()" style="width:20px;height:20px;cursor:pointer;accent-color:#1D9E75">
-        <span id="lbl-29" style="font-size:11px;color:#bbb">Pendiente</span>
-      </label>
-    </div>
-    <div style="font-size:12px;color:#444;margin-bottom:8px;font-style:italic">Turin Plafón 3761/30 Negro Texturado, LED 18W 2520lm, CRI90 CL.I, 2700K-3000K-4000K Slide Switch</div>
-    <div class="task-instruction" style="border-left:3px solid #F5A623">
-      Stock bajo. Contar unidades reales y reportar si hay diferencia con existencias registradas (<b>15</b>).
-    </div>
-    <div class="task-details">
-      <div class="detail-box">
-        <div class="detail-label">Datos sistema</div>
-        <div style="font-size:12px;line-height:1.8">
-          <div>Existencias: <b>15</b> uds</div>
-          <div>Sobrestock: <b>0</b></div>
-          <div>Ubicación: <b>A13250</b></div>
-        </div>
-      </div>
-      <div class="detail-box">
-        <div class="detail-label">Conteo real</div>
-        <div>
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Cantidad contada:</label>
-          <input type="text" id="qty-29" placeholder="(completar)" style="margin-bottom:8px">
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Ubicación confirmada:</label>
-          <input type="text" id="loc-29" placeholder="(completar o —)">
-        </div>
-      </div>
-    </div>
-    <div style="margin-top:10px">
-      <label style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;display:block">Observaciones</label>
-      <textarea id="obs-29" placeholder="Incidencias, discrepancias, notas..." style="font-size:12px"></textarea>
-    </div>
-  </div>
-  <div id="card-30" class="task-card" style="border-left:5px solid #F5A623;background:#fef9f0">
-    <div class="task-header">
-      <div class="task-number" style="background:#F5A623">31</div>
-      <div class="task-title">
-        <code>P3851270NDP</code>
-        <span style="font-size:12px;color:#555">→ A15071</span>
-        <span style="font-size:11px;font-weight:700;color:#F5A623;background:#fef9f0;border:1px solid #F5A623;border-radius:4px;padding:2px 7px">⚠️ BAJO STOCK</span>
-      </div>
-      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap">
-        <input type="checkbox" id="chk-30" onchange="actualizarProgreso()" style="width:20px;height:20px;cursor:pointer;accent-color:#1D9E75">
-        <span id="lbl-30" style="font-size:11px;color:#bbb">Pendiente</span>
-      </label>
-    </div>
-    <div style="font-size:12px;color:#444;margin-bottom:8px;font-style:italic">Lisboa Plafón 3851/80 Negro Texturado, LED 76W 6890lm + 10,5W 1267lm, CRI90 CL.I, 3000K-4000K Slide Switch, Dim. DALI/Push, ON-DEMAND **</div>
-    <div class="task-instruction" style="border-left:3px solid #F5A623">
-      Stock bajo. Contar unidades reales y reportar si hay diferencia con existencias registradas (<b>30</b>).
-    </div>
-    <div class="task-details">
-      <div class="detail-box">
-        <div class="detail-label">Datos sistema</div>
-        <div style="font-size:12px;line-height:1.8">
-          <div>Existencias: <b>30</b> uds</div>
-          <div>Sobrestock: <b>20</b></div>
-          <div>Ubicación: <b>A15071</b></div>
-        </div>
-      </div>
-      <div class="detail-box">
-        <div class="detail-label">Conteo real</div>
-        <div>
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Cantidad contada:</label>
-          <input type="text" id="qty-30" placeholder="(completar)" style="margin-bottom:8px">
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Ubicación confirmada:</label>
-          <input type="text" id="loc-30" placeholder="(completar o —)">
-        </div>
-      </div>
-    </div>
-    <div style="margin-top:10px">
-      <label style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;display:block">Observaciones</label>
-      <textarea id="obs-30" placeholder="Incidencias, discrepancias, notas..." style="font-size:12px"></textarea>
-    </div>
-  </div>
-  <div id="card-31" class="task-card" style="border-left:5px solid #F5A623;background:#fef9f0">
-    <div class="task-header">
-      <div class="task-number" style="background:#F5A623">32</div>
-      <div class="task-title">
-        <code>P3999170B</code>
-        <span style="font-size:12px;color:#555">→ A08350</span>
-        <span style="font-size:11px;font-weight:700;color:#F5A623;background:#fef9f0;border:1px solid #F5A623;border-radius:4px;padding:2px 7px">⚠️ BAJO STOCK</span>
-      </div>
-      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap">
-        <input type="checkbox" id="chk-31" onchange="actualizarProgreso()" style="width:20px;height:20px;cursor:pointer;accent-color:#1D9E75">
-        <span id="lbl-31" style="font-size:11px;color:#bbb">Pendiente</span>
-      </label>
-    </div>
-    <div style="font-size:12px;color:#444;margin-bottom:8px;font-style:italic">Oslo Plafón Ø600mm Blanco Texturado, LED 38W 4840lm, CRI90 CL.I, 2700K-3000K-4000K Slide Switch</div>
-    <div class="task-instruction" style="border-left:3px solid #F5A623">
-      Stock bajo. Contar unidades reales y reportar si hay diferencia con existencias registradas (<b>20</b>).
-    </div>
-    <div class="task-details">
-      <div class="detail-box">
-        <div class="detail-label">Datos sistema</div>
-        <div style="font-size:12px;line-height:1.8">
-          <div>Existencias: <b>20</b> uds</div>
-          <div>Sobrestock: <b>0</b></div>
-          <div>Ubicación: <b>A08350</b></div>
-        </div>
-      </div>
-      <div class="detail-box">
-        <div class="detail-label">Conteo real</div>
-        <div>
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Cantidad contada:</label>
-          <input type="text" id="qty-31" placeholder="(completar)" style="margin-bottom:8px">
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Ubicación confirmada:</label>
-          <input type="text" id="loc-31" placeholder="(completar o —)">
-        </div>
-      </div>
-    </div>
-    <div style="margin-top:10px">
-      <label style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;display:block">Observaciones</label>
-      <textarea id="obs-31" placeholder="Incidencias, discrepancias, notas..." style="font-size:12px"></textarea>
-    </div>
-  </div>
-  <div id="card-32" class="task-card" style="border-left:5px solid #E5484D;background:#fdf2f2">
-    <div class="task-header">
-      <div class="task-number" style="background:#E5484D">33</div>
-      <div class="task-title">
-        <code>A3990072C</code>
-        <span style="font-size:12px;color:#555">→ A07340</span>
-        <span style="font-size:11px;font-weight:700;color:#E5484D;background:#fdf2f2;border:1px solid #E5484D;border-radius:4px;padding:2px 7px">🚨 ERROR</span>
-      </div>
-      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap">
-        <input type="checkbox" id="chk-32" onchange="actualizarProgreso()" style="width:20px;height:20px;cursor:pointer;accent-color:#1D9E75">
-        <span id="lbl-32" style="font-size:11px;color:#bbb">Pendiente</span>
-      </label>
-    </div>
-    <div style="font-size:12px;color:#444;margin-bottom:8px;font-style:italic">Diva Aplique 16/3990-30 Cromo, LED 12W 620lm, CRI90 CL.II IP44, 2700K-3000K Slide Switch</div>
-    <div class="task-instruction" style="border-left:3px solid #E5484D">
-      Verificar discrepancia: sobrestock (<b>240</b>) vs. existencias (<b>165</b>). Contar físicamente y corregir.
-    </div>
-    <div class="task-details">
-      <div class="detail-box">
-        <div class="detail-label">Datos sistema</div>
-        <div style="font-size:12px;line-height:1.8">
-          <div>Existencias: <b>165</b> uds</div>
-          <div>Sobrestock: <b>240</b></div>
-          <div>Ubicación: <b>A07340</b></div>
-        </div>
-      </div>
-      <div class="detail-box">
-        <div class="detail-label">Conteo real</div>
-        <div>
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Cantidad contada:</label>
-          <input type="text" id="qty-32" placeholder="(completar)" style="margin-bottom:8px">
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Ubicación confirmada:</label>
-          <input type="text" id="loc-32" placeholder="(completar o —)">
-        </div>
-      </div>
-    </div>
-    <div style="margin-top:10px">
-      <label style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;display:block">Observaciones</label>
-      <textarea id="obs-32" placeholder="Incidencias, discrepancias, notas..." style="font-size:12px"></textarea>
-    </div>
-  </div>
-  <div id="card-33" class="task-card" style="border-left:5px solid #E5484D;background:#fdf2f2">
-    <div class="task-header">
-      <div class="task-number" style="background:#E5484D">34</div>
-      <div class="task-title">
-        <code>E3453673B</code>
-        <span style="font-size:12px;color:#555">→ A16020</span>
-        <span style="font-size:11px;font-weight:700;color:#E5484D;background:#fdf2f2;border:1px solid #E5484D;border-radius:4px;padding:2px 7px">🚨 ERROR</span>
-      </div>
-      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap">
-        <input type="checkbox" id="chk-33" onchange="actualizarProgreso()" style="width:20px;height:20px;cursor:pointer;accent-color:#1D9E75">
-        <span id="lbl-33" style="font-size:11px;color:#bbb">Pendiente</span>
-      </label>
-    </div>
-    <div style="font-size:12px;color:#444;margin-bottom:8px;font-style:italic">Isia Empotrable 3453/60 Blanco Texturado, LED 52W 6335lm, CRI90 CL.I, 2700K-3000K-4000K Slide Switch</div>
-    <div class="task-instruction" style="border-left:3px solid #E5484D">
-      Verificar discrepancia: sobrestock (<b>103</b>) vs. existencias (<b>99</b>). Contar físicamente y corregir.
-    </div>
-    <div class="task-details">
-      <div class="detail-box">
-        <div class="detail-label">Datos sistema</div>
-        <div style="font-size:12px;line-height:1.8">
-          <div>Existencias: <b>99</b> uds</div>
-          <div>Sobrestock: <b>103</b></div>
-          <div>Ubicación: <b>A16020</b></div>
-        </div>
-      </div>
-      <div class="detail-box">
-        <div class="detail-label">Conteo real</div>
-        <div>
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Cantidad contada:</label>
-          <input type="text" id="qty-33" placeholder="(completar)" style="margin-bottom:8px">
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Ubicación confirmada:</label>
-          <input type="text" id="loc-33" placeholder="(completar o —)">
-        </div>
-      </div>
-    </div>
-    <div style="margin-top:10px">
-      <label style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;display:block">Observaciones</label>
-      <textarea id="obs-33" placeholder="Incidencias, discrepancias, notas..." style="font-size:12px"></textarea>
-    </div>
-  </div>
-  <div id="card-34" class="task-card" style="border-left:5px solid #E5484D;background:#fdf2f2">
-    <div class="task-header">
-      <div class="task-number" style="background:#E5484D">35</div>
-      <div class="task-title">
-        <code>K1002044N</code>
-        <span style="font-size:12px;color:#555">→ A06380</span>
-        <span style="font-size:11px;font-weight:700;color:#E5484D;background:#fdf2f2;border:1px solid #E5484D;border-radius:4px;padding:2px 7px">🚨 ERROR</span>
-      </div>
-      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap">
-        <input type="checkbox" id="chk-34" onchange="actualizarProgreso()" style="width:20px;height:20px;cursor:pointer;accent-color:#1D9E75">
-        <span id="lbl-34" style="font-size:11px;color:#bbb">Pendiente</span>
-      </label>
-    </div>
-    <div style="font-size:12px;color:#444;margin-bottom:8px;font-style:italic">Pipe Kit Colgante Ø100mm Negro Texturado, CL.I, Sin iluminación</div>
-    <div class="task-instruction" style="border-left:3px solid #E5484D">
-      Verificar discrepancia: sobrestock (<b>200</b>) vs. existencias (<b>199</b>). Contar físicamente y corregir.
-    </div>
-    <div class="task-details">
-      <div class="detail-box">
-        <div class="detail-label">Datos sistema</div>
-        <div style="font-size:12px;line-height:1.8">
-          <div>Existencias: <b>199</b> uds</div>
-          <div>Sobrestock: <b>200</b></div>
-          <div>Ubicación: <b>A06380</b></div>
-        </div>
-      </div>
-      <div class="detail-box">
-        <div class="detail-label">Conteo real</div>
-        <div>
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Cantidad contada:</label>
-          <input type="text" id="qty-34" placeholder="(completar)" style="margin-bottom:8px">
-          <label style="font-size:10px;font-weight:700;color:#666;display:block;margin-bottom:3px">Ubicación confirmada:</label>
-          <input type="text" id="loc-34" placeholder="(completar o —)">
-        </div>
-      </div>
-    </div>
-    <div style="margin-top:10px">
-      <label style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;display:block">Observaciones</label>
-      <textarea id="obs-34" placeholder="Incidencias, discrepancias, notas..." style="font-size:12px"></textarea>
-    </div>
-  </div>
-
-  <div style="margin-top:40px;padding:20px;border-top:2px solid #ddd;background:#fff;border-radius:8px">
-    <p style="margin:8px 0;font-size:12px"><b>Operario:</b> ___________________ &nbsp;&nbsp; <b>Firma:</b> ___________________</p>
-    <p style="margin:8px 0;font-size:12px"><b>Fecha:</b> ___________________</p>
-  </div>
+  <input class="inp" id="scan" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="📷 Escanea EAN, código o ubicación…">
+  <div class="chips" id="chips"></div>
+  <div id="lista" style="display:grid;gap:10px"></div>
+</div>
 
 </div>
 
-<div class="float-btns">
-  <button class="float-btn" onclick="window.print()" style="background:#E3E6EA;color:#1C2128">🖨 Imprimir</button>
-  <button class="float-btn" onclick="descargarOT()" style="background:#1C2128;color:#fff">⬇️ Descargar OT</button>
-  <button class="float-btn" onclick="devolverOT()" style="background:#1D9E75;color:#fff">📤 Devolver OT</button>
-</div>
+<div class="fab" id="fab" hidden><button class="btn pri" id="bExp">⬇ Exportar resultado (CSV)</button></div>
+
+<div class="ov menu" id="ovMenu" hidden><div class="wrap">
+  <h1>Menú</h1>
+  <div class="card fino" id="infoDatos"></div>
+  <button class="btn" data-m="pdf">📄 Cargar pedido (PDF de compras)</button>
+  <button class="btn" data-m="csv">🗂 Cargar ubicaciones (CSV Almacén A)</button>
+  <button class="btn" data-m="add">➕ Añadir artículo a mano</button>
+  <button class="btn pri" data-m="export">⬇ Exportar resultado (CSV)</button>
+  <button class="btn" data-m="operario">👤 Cambiar operario</button>
+  <button class="btn danger" data-m="reset" id="mReset">🗑 Borrar todo y empezar de nuevo</button>
+  <button class="btn" data-m="cerrar">Volver</button>
+  <input type="file" id="fPdf" accept=".pdf,application/pdf" hidden>
+  <input type="file" id="fCsv" accept=".csv,text/csv,.txt" hidden>
+</div></div>
+
+<div class="ov" id="ovAdd" hidden><div class="wrap">
+  <h1>Añadir artículo</h1>
+  <div class="card" style="display:grid;gap:10px">
+    <label class="note">Código<input class="inp" id="aCod" autocapitalize="characters" autocomplete="off"></label>
+    <button class="btn pri" id="aOk">Añadir</button><button class="btn" id="aNo">Cancelar</button>
+  </div>
+</div></div>
+
+<div class="toast" id="toast"></div>
 
 <script>
+/* ================= DATOS PRECARGADOS (pedido de ejemplo) ================= */
+var INIT = {"orden": {"num": "069784", "proveedor": "POSTVENTA", "fecha": "12/08/2026", "nombre": "069784.pdf"}, "items": [{"cod": "P3760272B3EM", "qty": 1, "desc": "London Plafón 3760/40 Blanco Texturado, LED 22W 3225lm, CRI90 CL.I, 2700K-3000K-4000K Slide Switch, Kit Emergencia Externo 3h, ON-DEMAND **"}, {"cod": "P3760372B3EM", "qty": 1, "desc": "London Plafón 3760/60 Blanco Texturado, LED 39W 6050lm, CRI90 CL.I, 2700K-3000K-4000K Slide Switch, Kit Emergencia Externo 3h, ON-DEMAND **"}, {"cod": "A3990172O", "qty": 2, "desc": "Diva Aplique 16/3990-60 Oro Viejo Mate, LED 18W 1250lm, CRI90 CL.II IP44, 2700K-3000K Slide Switch"}, {"cod": "E3771212NSD", "qty": 13, "desc": "Kidal Empotrable Ø60mm Negro Texturado, LED COB 5W 4000K 650lm, CRI90 CL.II IP44/IP20, Sin Driver"}, {"cod": "KDRV002", "qty": 13, "desc": "Kit Driver CC150mA/6W, CL.II"}, {"cod": "K1002085N", "qty": 6, "desc": "Easy Link Kit Colgante Negro Texturado, LED E27 15W, CL.I, Sin iluminación"}, {"cod": "K1002341N", "qty": 1, "desc": "Easy Link Embellecedor con salida Negro"}, {"cod": "K1002344N", "qty": 1, "desc": "Easy Link Pletina Instalación Pared Negro"}, {"cod": "P3986100BDP", "qty": 3, "desc": "Pipe Plafón 3986/100 Ø100x130mm Blanco Texturado, LED COB 18W 3000K 1985lm, CRI90 CL.I, LED integrado, Dim. DALI/Push, ON-DEMAND **"}, {"cod": "P2044081GR", "qty": 10, "desc": "Nori Plafón 2044/10 Antracita Texturado, LED E27 15W, CL.I IP65"}], "filas": [{"Codigo": "P3760272B3EM", "Descripcion": "London Plafón 3760/40 Blanco Texturado, LED 22W 3225lm, CRI90 CL.I, 2700K-3000K-4000K Slide Switch, Kit Emergencia Externo 3h, ON-DEMAND **", "UbicacionCorregida": "B05100", "UbicacionCodigo": "B05100", "UbicacionCodigoAlt1": "", "UbicacionCodigoAlt2": "", "Existencias": "0", "DisponibleCodigo": "0", "EAN": "8430390452738", "Padre": "P3760272B", "UbicacionPadre": "A06020", "DisponiblePadre": "1146", "Obsoleto": "FALSO", "Tipo": "PT"}, {"Codigo": "P3760372B3EM", "Descripcion": "London Plafón 3760/60 Blanco Texturado, LED 39W 6050lm, CRI90 CL.I, 2700K-3000K-4000K Slide Switch, Kit Emergencia Externo 3h, ON-DEMAND **", "UbicacionCorregida": "B05100", "UbicacionCodigo": "B05100", "UbicacionCodigoAlt1": "", "UbicacionCodigoAlt2": "", "Existencias": "0", "DisponibleCodigo": "0", "EAN": "8430390452721", "Padre": "P3760372B", "UbicacionPadre": "A06010", "DisponiblePadre": "905", "Obsoleto": "FALSO", "Tipo": "PT"}, {"Codigo": "A3990172O", "Descripcion": "Diva Aplique 16/3990-60 Oro Viejo Mate, LED 18W 1250lm, CRI90 CL.II IP44, 2700K-3000K Slide Switch", "UbicacionCorregida": "A07150", "UbicacionCodigo": "A07150", "UbicacionCodigoAlt1": "", "UbicacionCodigoAlt2": "A10 17 2 (35)                B10 22 2 (30)            B02 18 1 (30)\n", "Existencias": "126", "DisponibleCodigo": "87", "EAN": "8430390404805", "Padre": "A3990172O-01", "UbicacionPadre": "A08161", "DisponiblePadre": "50", "Obsoleto": "FALSO", "Tipo": "PT"}, {"Codigo": "E3771212NSD", "Descripcion": "Kidal Empotrable Ø60mm Negro Texturado, LED COB 5W 4000K 650lm, CRI90 CL.II IP44/IP20, Sin Driver", "UbicacionCorregida": "A08370", "UbicacionCodigo": "A08370", "UbicacionCodigoAlt1": "", "UbicacionCodigoAlt2": "A10 29 3 (200)\n", "Existencias": "214", "DisponibleCodigo": "214", "EAN": "8430390424681", "Padre": "", "UbicacionPadre": "", "DisponiblePadre": "", "Obsoleto": "FALSO", "Tipo": "PT"}, {"Codigo": "KDRV002", "Descripcion": "Kit Driver CC150mA/6W, CL.II", "UbicacionCorregida": "A02030", "UbicacionCodigo": "A02030", "UbicacionCodigoAlt1": "A02 09 3 (1400)", "UbicacionCodigoAlt2": "\n", "Existencias": "1704", "DisponibleCodigo": "1234", "EAN": "8430390427927", "Padre": "", "UbicacionPadre": "", "DisponiblePadre": "", "Obsoleto": "FALSO", "Tipo": "PT"}, {"Codigo": "K1002085N", "Descripcion": "Easy Link Kit Colgante Negro Texturado, LED E27 15W, CL.I, Sin iluminación", "UbicacionCorregida": "A02190", "UbicacionCodigo": "A02190", "UbicacionCodigoAlt1": "", "UbicacionCodigoAlt2": "", "Existencias": "26", "DisponibleCodigo": "20", "EAN": "8430390396575", "Padre": "", "UbicacionPadre": "", "DisponiblePadre": "", "Obsoleto": "FALSO", "Tipo": "PT"}, {"Codigo": "K1002341N", "Descripcion": "Easy Link Embellecedor con salida Negro", "UbicacionCorregida": "A08371", "UbicacionCodigo": "A08371", "UbicacionCodigoAlt1": "", "UbicacionCodigoAlt2": "", "Existencias": "78", "DisponibleCodigo": "78", "EAN": "8430390393727", "Padre": "", "UbicacionPadre": "", "DisponiblePadre": "", "Obsoleto": "FALSO", "Tipo": "PT"}, {"Codigo": "K1002344N", "Descripcion": "Easy Link Pletina Instalación Pared Negro", "UbicacionCorregida": "B06052", "UbicacionCodigo": "B06052", "UbicacionCodigoAlt1": "", "UbicacionCodigoAlt2": "", "Existencias": "53", "DisponibleCodigo": "53", "EAN": "8430390398074", "Padre": "", "UbicacionPadre": "", "DisponiblePadre": "", "Obsoleto": "FALSO", "Tipo": "PT"}, {"Codigo": "P3986100BDP", "Descripcion": "Pipe Plafón 3986/100 Ø100x130mm Blanco Texturado, LED COB 18W 3000K 1985lm, CRI90 CL.I, LED integrado, Dim. DALI/Push, ON-DEMAND **", "UbicacionCorregida": "B06501", "UbicacionCodigo": "B06501", "UbicacionCodigoAlt1": "", "UbicacionCodigoAlt2": "", "Existencias": "0", "DisponibleCodigo": "0", "EAN": "8430390394366", "Padre": "P3986100B", "UbicacionPadre": "B03131", "DisponiblePadre": "191", "Obsoleto": "FALSO", "Tipo": "PT"}, {"Codigo": "P2044081GR", "Descripcion": "Nori Plafón 2044/10 Antracita Texturado, LED E27 15W, CL.I IP65", "UbicacionCorregida": "A04230", "UbicacionCodigo": "A04230", "UbicacionCodigoAlt1": "", "UbicacionCodigoAlt2": "A04 20 2 (160)\n", "Existencias": "263", "DisponibleCodigo": "242", "EAN": "8430390415993", "Padre": "", "UbicacionPadre": "", "DisponiblePadre": "", "Obsoleto": "FALSO", "Tipo": "PT"}], "csvNombre": "Almacen_A.csv", "csvFecha": "2026-12-11", "csvFilas": 64207};
 
-  var _total = 35;
-  function actualizarProgreso() {
-    var done = 0;
-    for(var i=0;i<_total;i++){
-      var chk = document.getElementById('chk-'+i);
-      var lbl = document.getElementById('lbl-'+i);
-      if(chk && chk.checked){ done++; if(lbl) lbl.textContent='✓ Completado'; lbl.style.color='#4CAF7D'; }
-      else { if(lbl){ lbl.textContent='Pendiente'; lbl.style.color='#bbb'; } }
-    }
-    var pct = Math.round(done/_total*100);
-    document.getElementById('prog-bar').style.width = pct+'%';
-    document.getElementById('prog-text').textContent = done+' / '+_total+' completados ('+pct+'%)';
+/* ================= Utilidades ================= */
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function norm(s){ return String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+function p2(n){ return (n < 10 ? '0' : '') + n; }
+function ahora(){ var d = new Date(); return d.getFullYear() + '-' + p2(d.getMonth()+1) + '-' + p2(d.getDate()) + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes()); }
+function num(v){ if(v === null || v === undefined) return null; var s = String(v).trim(); if(!s) return null; if(s.indexOf(',') >= 0) s = s.replace(/\./g, '').replace(',', '.'); var n = parseFloat(s); return isNaN(n) ? null : n; }
+function fmt(n){ return n === null || n === undefined ? '—' : String(Math.round(n * 100) / 100).replace('.', ','); }
+function toast(m){ var t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(function(){ t.classList.remove('show'); }, 2200); }
+function ubiFmt(s){ var n = norm(s); return /^[A-Z][0-9]{5}$/.test(n) ? n.slice(0,3) + ' ' + n.slice(3,5) + ' ' + n.slice(5) : String(s || '').trim(); }
+function cmpUbi(a, b){ return String(a || '~').localeCompare(String(b || '~'), undefined, {numeric:true, sensitivity:'base'}); }
+function vibra(p){ try{ if(navigator.vibrate) navigator.vibrate(p); }catch(e){} }
+
+/* ================= Almacenamiento (localStorage propio; puente del portal solo si va en iframe) ================= */
+var PREF = 'comprobacion-stock-pedido:v1:';
+var _enIframe = (function(){ try { return window.parent && window.parent !== window; } catch(e){ return false; } })();
+var _pend = {};
+window.addEventListener('message', function(ev){
+  var d = ev.data; if(!d || d.acbStorage !== 'get-response') return;
+  var cbs = _pend[d.key]; if(cbs){ delete _pend[d.key]; cbs.forEach(function(f){ f(d.value); }); }
+});
+function pSet(k, v){
+  try{ localStorage.setItem(PREF + k, v); }catch(e){ if(!pSet._w){ pSet._w = 1; alert('⚠ El navegador no permite guardar datos aquí: el avance se perderá al cerrar. Exporta el CSV antes de salir.'); } }
+  if(_enIframe){ try{ parent.postMessage({acbStorage:'set', key:PREF + k, value:v}, '*'); }catch(e){} }
+}
+function pGet(k){
+  return new Promise(function(res){
+    var fk = PREF + k, loc = null; try{ loc = localStorage.getItem(fk); }catch(e){}
+    if(loc !== null && loc !== undefined) return res(loc);
+    if(!_enIframe) return res(null);
+    if(!_pend[fk]) _pend[fk] = [];
+    _pend[fk].push(res);
+    try{ parent.postMessage({acbStorage:'get', key:fk}, '*'); }catch(e){ delete _pend[fk]; return res(null); }
+    setTimeout(function(){ if(_pend[fk]){ delete _pend[fk]; res(null); } }, 1500);
+  });
+}
+
+/* ================= Estado ================= */
+var S = { operario:'', orden:{ num:'', proveedor:'', fecha:'', nombre:'' }, items:[], csv:null, filtro:'todos', ts:0 };
+var CAT = null;   // catálogo del CSV cargado en esta sesión: código -> datos
+var saveT = null;
+function guardar(){ S.ts = Date.now(); clearTimeout(saveT); saveT = setTimeout(guardarYa, 250); }
+function guardarYa(){ clearTimeout(saveT); pSet('estado', JSON.stringify(S)); }
+window.addEventListener('pagehide', guardarYa);
+document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'hidden') guardarYa(); });
+
+/* ================= CSV Almacén A ================= */
+function parseCSV(txt){
+  var rows = [], row = [], f = '', q = false, i = 0, n = txt.length, c;
+  if(txt.charCodeAt(0) === 0xFEFF) i = 1;
+  for(; i < n; i++){
+    c = txt.charAt(i);
+    if(q){ if(c === '"'){ if(txt.charAt(i+1) === '"'){ f += '"'; i++; } else q = false; } else f += c; }
+    else if(c === '"') q = true;
+    else if(c === ';'){ row.push(f); f = ''; }
+    else if(c === '\n'){ row.push(f); rows.push(row); row = []; f = ''; }
+    else if(c !== '\r') f += c;
   }
-  function devolverOT() {
-    var nombre = prompt('Introduce tu nombre (operario):');
-    if(!nombre) return;
-    // Serializar estado actual al DOM antes de capturar
-    var tareas = [];
-    for(var i=0;i<_total;i++){
-      var chk=document.getElementById('chk-'+i);
-      var qty=document.getElementById('qty-'+i);
-      var loc=document.getElementById('loc-'+i);
-      var obs=document.getElementById('obs-'+i);
-      tareas.push({ completado: chk&&chk.checked, qty: qty&&qty.value, loc: loc&&loc.value, obs: obs&&obs.value });
-    }
-    // Restaurar valores en DOM para que la captura incluya el estado
-    for(var i=0;i<_total;i++){
-      var chk=document.getElementById('chk-'+i);
-      var qty=document.getElementById('qty-'+i);
-      var loc=document.getElementById('loc-'+i);
-      var obs=document.getElementById('obs-'+i);
-      if(chk){ if(tareas[i].completado){ chk.setAttribute('checked','checked'); } else { chk.removeAttribute('checked'); } }
-      if(qty) qty.setAttribute('value', tareas[i].qty||'');
-      if(loc) loc.setAttribute('value', tareas[i].loc||'');
-      if(obs) obs.textContent = tareas[i].obs||'';
-    }
-    var snap = '<!DOCTYPE html>\n'+document.documentElement.outerHTML;
-    var ts = new Date().toLocaleDateString('es-ES').replace(/\//g,'-');
-    var blob = new Blob([snap], {type:'text/html;charset=utf-8'});
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement('a');
-    a.href = url;
-    a.download = 'OT_COMPLETADA_'+nombre.replace(/\s+/g,'_')+'_'+ts+'.html';
-    document.body.appendChild(a);
-    a.click();
-    setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 1000);
+  if(f !== '' || row.length){ row.push(f); rows.push(row); }
+  return rows;
+}
+function parseAlt(s){
+  var out = [];
+  String(s || '').split(/\n|\s{2,}/).forEach(function(t){
+    t = t.trim(); if(!t) return;
+    var m = t.match(/^(.+?)\s*\((\d+(?:[.,]\d+)?)\)$/);
+    if(m) out.push({ loc: m[1].trim(), qty: num(m[2]) }); else out.push({ loc: t, qty: null });
+  });
+  return out;
+}
+function datosDeFila(o){
+  var pick = (o.UbicacionCorregida || o.UbicacionCodigo || '').trim();
+  return {
+    cod: o.Codigo, desc: o.Descripcion || '', pick: pick,
+    alt: parseAlt(o.UbicacionCodigoAlt1).concat(parseAlt(o.UbicacionCodigoAlt2)),
+    exist: num(o.Existencias), disp: num(o.DisponibleCodigo), ean: (o.EAN || '').trim(),
+    padre: (o.Padre || '').trim(), ubiPadre: (o.UbicacionPadre || '').trim(), dispPadre: num(o.DisponiblePadre),
+    obsoleto: String(o.Obsoleto || '').toUpperCase() === 'VERDADERO', tipo: o.Tipo || ''
+  };
+}
+function cargarCSV(txt, nombre){
+  var rows = parseCSV(txt); if(rows.length < 2) throw new Error('El CSV está vacío.');
+  var h = rows[0].map(function(x){ return x.trim(); });
+  if(h.indexOf('Codigo') < 0 || h.indexOf('UbicacionCorregida') < 0) throw new Error('No parece el CSV de Almacén A (faltan las columnas Codigo / UbicacionCorregida).');
+  var cat = {};
+  for(var r = 1; r < rows.length; r++){
+    var f = rows[r]; if(!f[0]) continue;
+    var o = {}; for(var k = 0; k < h.length; k++) o[h[k]] = f[k];
+    cat[norm(o.Codigo)] = datosDeFila(o);
   }
-  function descargarOT() {
-    var snap = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-    var ts = new Date().toLocaleDateString('es-ES').replace(/\//g, '-');
-    var id = document.title.replace(/[^A-Z0-9-]/g, '') || 'OT';
-    var blob = new Blob([snap], { type: 'text/html;charset=utf-8' });
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement('a');
-    a.href = url;
-    a.download = id + '_' + ts + '.html';
-    document.body.appendChild(a);
-    a.click();
-    setTimeout(function() { URL.revokeObjectURL(url); a.remove(); }, 1000);
+  CAT = cat;
+  var enc = 0, falta = [];
+  S.items.forEach(function(it){ var d = cat[norm(it.cod)]; if(d){ it.d = d; enc++; } else falta.push(it.cod); });
+  S.csv = { nombre: nombre, fecha: ahora(), filas: rows.length - 1 };
+  guardar(); render();
+  toast('CSV cargado: ' + enc + ' de ' + S.items.length + ' artículos con ubicación' + (falta.length ? ' · sin datos: ' + falta.slice(0,3).join(', ') + (falta.length > 3 ? '…' : '') : ''));
+}
+
+/* ================= PDF de compras ================= */
+var WORKER_URL = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+function initPdf(){
+  if(typeof pdfjsLib === 'undefined') return Promise.reject(new Error('No se pudo cargar el lector de PDF (¿sin conexión?). Puedes añadir los artículos a mano.'));
+  if(pdfjsLib.__ok) return Promise.resolve();
+  return fetch(WORKER_URL).then(function(r){ return r.text(); }).then(function(t){
+    pdfjsLib.GlobalWorkerOptions.workerSrc = URL.createObjectURL(new Blob([t], {type:'application/javascript'}));
+  }).catch(function(){ pdfjsLib.GlobalWorkerOptions.workerSrc = WORKER_URL; }).then(function(){ pdfjsLib.__ok = true; });
+}
+function lineasDe(items){
+  items.sort(function(a,b){ return b.y - a.y || a.x - b.x; });
+  var ls = [], cur = null;
+  items.forEach(function(it){ if(!cur || Math.abs(cur.y - it.y) > 5){ cur = {y:it.y, items:[]}; ls.push(cur); } cur.items.push(it); });
+  ls.forEach(function(l){ l.items.sort(function(a,b){ return a.x - b.x; }); l.txt = l.items.map(function(i){ return i.str; }).join(' ').replace(/\s+/g,' ').trim(); });
+  return ls;
+}
+// Estructural (sin depender del idioma): una línea de artículo empieza por un código pegado a la izquierda
+// y termina con la cantidad pegada a la derecha. La descripción puede continuar en las líneas siguientes.
+function parsePedidoCompra(pages){
+  var res = { num:'', fecha:'', proveedor:'', items:[] }, cur = null;
+  pages.forEach(function(pg, pi){
+    var W = pg.w, ls = lineasDe(pg.items);
+    if(pi === 0){
+      ls.forEach(function(l){
+        var m;
+        if(!res.num && (m = l.txt.match(/(?:N[úu]mero|Number|N[°ºo])\s*:\s*([A-Z]{0,3}\s?\d{3,8})/i))) res.num = m[1].replace(/\s+/g,' ').trim();
+        if(!res.fecha && (m = l.txt.match(/\b(\d{1,2}\/\d{1,2}\/\d{4})\b/))) res.fecha = m[1];
+      });
+      var xc = null, li = -1;
+      ls.forEach(function(l, k){ if(li >= 0) return; l.items.forEach(function(it){ if(li < 0 && /:\s*$/.test(it.str.trim()) && it.x > W * 0.35){ li = k; xc = it.x; } }); });
+      if(li >= 0 && ls[li + 1]){ res.proveedor = ls[li + 1].items.filter(function(it){ return Math.abs(it.x - xc) < 10 || it.x > xc; }).map(function(it){ return it.str; }).join(' ').replace(/\s+/g,' ').trim(); }
+    }
+    cur = null;
+    ls.forEach(function(l){
+      var first = l.items[0], last = l.items[l.items.length - 1];
+      var esArt = l.items.length >= 2 && first.x < W * 0.2 && /^[A-Za-z0-9][A-Za-z0-9\-._\/]{2,}$/.test(first.str.trim()) && /[0-9]/.test(first.str) &&
+                  last.x > W * 0.6 && /^\d{1,6}(?:[.,]\d+)?$/.test(last.str.trim());
+      if(esArt){
+        var desc = l.items.slice(1, -1).filter(function(i){ return i.x < W * 0.8; }).map(function(i){ return i.str; }).join(' ');
+        cur = { cod: first.str.trim().toUpperCase(), desc: desc, qty: num(last.str), _x: l.items.length > 2 ? l.items[1].x : null };
+        res.items.push(cur);
+      } else if(cur && cur._x !== null && first.x >= cur._x - 6 && first.x < W * 0.8 && last.x < W * 0.85 && !/^(Subtotal|Total|Página|ACB)/i.test(l.txt)){
+        cur.desc += ' ' + l.txt;
+      } else if(cur && cur._x === null && first.x > W * 0.2 && first.x < W * 0.8){ cur.desc += ' ' + l.txt; }
+      else cur = null;
+    });
+  });
+  res.items.forEach(function(it){ it.desc = it.desc.replace(/\s+/g,' ').trim(); delete it._x; });
+  return res;
+}
+function leerPdf(file){
+  return initPdf().then(function(){ return file.arrayBuffer(); }).then(function(b){ return pdfjsLib.getDocument({data:new Uint8Array(b)}).promise; }).then(function(doc){
+    var ps = [];
+    for(var p = 1; p <= doc.numPages; p++) ps.push(doc.getPage(p).then(function(pg){
+      var w = pg.getViewport({scale:1}).width;
+      return pg.getTextContent().then(function(tc){
+        return { w:w, items: tc.items.filter(function(i){ return i.str && i.str.trim(); }).map(function(i){ return {str:i.str, x:i.transform[4], y:i.transform[5]}; }) };
+      });
+    }));
+    return Promise.all(ps);
+  }).then(parsePedidoCompra);
+}
+function nuevoItem(cod, qty, desc){ return { id: 'i' + Date.now().toString(36) + Math.random().toString(36).slice(2,6), cod: cod, desc: desc || '', qty: qty, d: null, est:'', real:'', motivo:'', nota:'', f:'', op:'' }; }
+function aplicarPedido(r, nombre){
+  if(!r.items.length) throw new Error('No he encontrado líneas de artículo en el PDF. Puedes añadirlas a mano.');
+  S.orden = { num: r.num, proveedor: r.proveedor, fecha: r.fecha, nombre: nombre || '' };
+  S.items = r.items.map(function(x){ var it = nuevoItem(x.cod, x.qty, x.desc); if(CAT && CAT[norm(x.cod)]) it.d = CAT[norm(x.cod)]; return it; });
+  S.filtro = 'todos'; guardar(); pantalla('main');
+  var sin = S.items.filter(function(i){ return !i.d; }).length;
+  toast('Pedido ' + (r.num || '') + ': ' + S.items.length + ' artículos' + (sin ? ' · ' + sin + ' sin ubicación (carga el CSV)' : ''));
+}
+
+/* ================= Render ================= */
+function listaOrdenada(){
+  return S.items.map(function(it, i){ return {it:it, i:i}; }).sort(function(a, b){
+    var ua = a.it.d && (a.it.d.pick || a.it.d.ubiPadre) || '', ub = b.it.d && (b.it.d.pick || b.it.d.ubiPadre) || '';
+    return cmpUbi(ua, ub) || a.i - b.i;
+  });
+}
+function cuentas(){ var c = {todos:S.items.length, pend:0, ok:0, ko:0}; S.items.forEach(function(i){ if(i.est === 'OK') c.ok++; else if(i.est === 'KO') c.ko++; else c.pend++; }); return c; }
+function tarjeta(it, editando){
+  var d = it.d, h = '';
+  var cls = 'card item' + (it.est === 'OK' ? ' ok' : it.est === 'KO' ? ' ko' : '');
+  h += '<div class="' + cls + '" id="it-' + it.id + '" data-id="' + it.id + '">';
+  if(d && d.pick) h += '<div class="ubi"><small>Ubicación de picking</small>' + esc(ubiFmt(d.pick)) + '</div>';
+  else if(d && d.ubiPadre) h += '<div class="ubi none">Sin ubicación propia · padre en ' + esc(ubiFmt(d.ubiPadre)) + '</div>';
+  else h += '<div class="ubi none">' + (d ? 'Sin ubicación en el CSV' : 'Sin datos: carga el CSV de ubicaciones') + '</div>';
+  h += '<div class="cod">' + esc(it.cod) + '</div><div class="desc">' + esc((d && d.desc) || it.desc) + '</div>';
+  h += '<div class="debe"><small>Según el sistema debe haber</small>' + (d && d.exist !== null ? '<span class="cant">' + fmt(d.exist) + '</span> uds' : (d ? '<span class="cant">0</span> uds <span class="note">(sin existencias en el sistema)</span>' : '<span class="note">Sin datos: carga el CSV de ubicaciones</span>')) + '</div>';
+  if(d){
+    h += '<div class="row">';
+    if(d.exist === null && d.padre) h += '<span class="pill w">Sin stock propio (ON-DEMAND)</span>';
+    if(d.obsoleto) h += '<span class="pill w">Obsoleto</span>';
+    h += '</div>';
   }
-  window.addEventListener('DOMContentLoaded', actualizarProgreso);
-  
+  if(d && d.padre) h += '<div class="row"><span class="pill">Padre: <b>' + esc(d.padre) + '</b>' + (d.ubiPadre ? ' · ' + esc(ubiFmt(d.ubiPadre)) : '') + (d.dispPadre !== null ? ' · disp. ' + fmt(d.dispPadre) : '') + '</span></div>';
+  if(d && d.alt.length){ h += '<div class="row"><span class="note">Sobrestock:</span>'; d.alt.forEach(function(a){ h += '<span class="pill sob">' + esc(a.loc) + (a.qty !== null ? ' · ' + fmt(a.qty) : '') + '</span>'; }); h += '</div>'; }
+  if(d && d.ean) h += '<div class="note" style="margin-top:6px">EAN ' + esc(d.ean) + '</div>';
+  if(editando){
+    h += '<div class="panel"><b>¿Cuántas unidades hay realmente?</b>' +
+      '<label>Cantidad real<input class="inp" id="e-real" type="number" min="0" inputmode="numeric" placeholder="Unidades que hay (0 si no hay nada)" value="' + esc(it.real) + '"></label>' +
+      '<label>Motivo<select class="inp" id="e-mot">' + ['Hay menos de lo que dice el sistema','Hay más de lo que dice el sistema','No hay nada en la ubicación','Está en otra ubicación','Producto dañado / bloqueado','Otro'].map(function(m){ return '<option' + (it.motivo === m ? ' selected' : '') + '>' + m + '</option>'; }).join('') + '</select></label>' +
+      '<label>Nota (opcional)<textarea class="inp" id="e-nota" rows="2" style="font-size:16px">' + esc(it.nota) + '</textarea></label>' +
+      '<div class="acts"><button class="btn" data-act="cancelar" data-id="' + it.id + '">Cancelar</button><button class="btn kob" data-act="guardarko" data-id="' + it.id + '">Guardar</button></div></div>';
+  } else if(it.est === 'OK'){
+    h += '<div class="estado ok">✔ Cantidad correcta · ' + esc(it.f) + (it.op ? ' · ' + esc(it.op) : '') + '</div><button class="btn sm" style="margin-top:8px" data-act="reabrir" data-id="' + it.id + '">↩ Cambiar</button>';
+  } else if(it.est === 'KO'){
+    h += '<div class="estado ko">✖ Cantidad no correcta' + (it.real !== '' ? ' · real: ' + esc(it.real) + (d && d.exist !== null && num(it.real) !== null ? ' (sistema ' + fmt(d.exist) + ')' : '') : '') + '<br><span style="font-weight:500">' + esc(it.motivo) + (it.nota ? ' — ' + esc(it.nota) : '') + '</span><br><span class="note">' + esc(it.f) + (it.op ? ' · ' + esc(it.op) : '') + '</span></div><button class="btn sm" style="margin-top:8px" data-act="reabrir" data-id="' + it.id + '">↩ Cambiar</button>';
+  } else {
+    h += '<div class="acts"><button class="btn okb" data-act="ok" data-id="' + it.id + '">✔ Cantidad correcta</button><button class="btn kob" data-act="ko" data-id="' + it.id + '">✖ No es correcta</button></div>';
+  }
+  return h + '</div>';
+}
+var editandoId = null;
+function render(){
+  if($('pMain').hidden) return;
+  var c = cuentas(), tot = c.todos || 1;
+  $('tPedido').textContent = (S.orden.num ? 'Pedido ' + S.orden.num : 'Pedido') + (S.orden.proveedor ? ' · ' + S.orden.proveedor : '');
+  $('tSub').textContent = (S.orden.fecha ? S.orden.fecha + ' · ' : '') + S.items.length + ' artículos' + (S.csv ? ' · ubicaciones: ' + S.csv.nombre : ' · sin CSV de ubicaciones');
+  $('stA').textContent = c.ok + ' correctas · ' + c.ko + ' no correctas';
+  $('stB').textContent = c.pend + ' pendientes';
+  $('mOk').style.width = (c.ok / tot * 100) + '%'; $('mKo').style.width = (c.ko / tot * 100) + '%';
+  var chips = [['todos','Todos'],['pend','Pendientes'],['ok','Correctas'],['ko','No correctas']];
+  $('chips').innerHTML = chips.map(function(x){ return '<button class="chip' + (S.filtro === x[0] ? ' on' : '') + '" data-f="' + x[0] + '">' + x[1] + ' (' + c[x[0]] + ')</button>'; }).join('');
+  var l = listaOrdenada().filter(function(x){ var e = x.it.est; return S.filtro === 'todos' || (S.filtro === 'pend' && !e) || (S.filtro === 'ok' && e === 'OK') || (S.filtro === 'ko' && e === 'KO'); });
+  $('lista').innerHTML = l.length ? l.map(function(x){ return tarjeta(x.it, editandoId === x.it.id); }).join('') : '<div class="vacio">' + (S.items.length ? 'Nada en este filtro.' : 'No hay artículos. Abre el menú ☰ para cargar un pedido.') + '</div>';
+  $('fab').hidden = !S.items.length;
+}
+function pantalla(p){
+  $('pInicio').hidden = p !== 'inicio'; $('pMain').hidden = p !== 'main'; $('fab').hidden = p !== 'main' || !S.items.length;
+  if(p === 'inicio'){
+    $('operario').value = S.operario || '';
+    $('iniRes').textContent = S.items.length ? 'Hay un pedido en curso: ' + (S.orden.num || '') + ' · ' + S.items.length + ' artículos.' : 'Todavía no hay ningún pedido cargado.';
+  } else render();
+  window.scrollTo(0, 0);
+}
+
+/* ================= Acciones ================= */
+function itemPorId(id){ for(var i = 0; i < S.items.length; i++) if(S.items[i].id === id) return S.items[i]; return null; }
+function accion(act, id){
+  var it = itemPorId(id); if(!it) return;
+  if(act === 'ok'){ it.est = 'OK'; it.real = ''; it.motivo = ''; it.nota = ''; it.f = ahora(); it.op = S.operario; vibra(40); guardar(); editandoId = null; render(); }
+  else if(act === 'ko' || act === 'reabrir'){ if(act === 'reabrir' && it.est === 'OK'){ it.est = ''; guardar(); render(); return; } editandoId = id; render(); var e = $('e-real'); if(e) e.focus(); }
+  else if(act === 'cancelar'){ editandoId = null; render(); }
+  else if(act === 'guardarko'){
+    if($('e-real').value.trim() === ''){ toast('Indica la cantidad real (0 si no hay nada)'); $('e-real').focus(); return; }
+    it.est = 'KO'; it.real = $('e-real').value.trim(); it.motivo = $('e-mot').value; it.nota = $('e-nota').value.trim();
+    it.f = ahora(); it.op = S.operario; vibra([100,50,100]); editandoId = null; guardar(); render();
+  }
+}
+function buscar(raw){
+  var c = norm(raw); if(!c) return;
+  var enc = null;
+  S.items.forEach(function(it){ if(enc) return; var d = it.d;
+    if(norm(it.cod) === c || (d && (norm(d.ean) === c || norm(d.pick) === c || norm(d.ubiPadre) === c))) enc = it; });
+  if(!enc){ S.items.forEach(function(it){ if(!enc && norm(it.cod).indexOf(c) === 0 && c.length >= 4) enc = it; }); }
+  if(!enc){ vibra([120,60,120]); toast('«' + raw + '» no está en este pedido'); return; }
+  if(S.filtro !== 'todos'){ S.filtro = 'todos'; render(); }
+  var el = $('it-' + enc.id); if(el){ el.scrollIntoView({block:'center', behavior:'smooth'}); el.classList.add('flash'); setTimeout(function(){ el.classList.remove('flash'); }, 1800); }
+  vibra(40);
+}
+function q(v){ v = String(v == null ? '' : v); return /[;"\n\r]/.test(v) ? '"' + v.replace(/"/g,'""') + '"' : v; }
+function exportar(){
+  if(!S.items.length) return toast('No hay artículos');
+  var cab = ['pedido','codigo','descripcion','ubicacion_picking','sobrestock','existencias_sistema','estado','cantidad_real','diferencia','motivo','nota','operario','fecha'];
+  var rows = [cab.join(';')];
+  listaOrdenada().forEach(function(x){
+    var it = x.it, d = it.d, real = num(it.real), dif = (it.est === 'KO' && real !== null && d && d.exist !== null) ? real - d.exist : '';
+    rows.push([S.orden.num, it.cod, (d && d.desc) || it.desc, d ? ubiFmt(d.pick || '') : '', d ? d.alt.map(function(a){ return a.loc + (a.qty !== null ? ' (' + fmt(a.qty) + ')' : ''); }).join(' | ') : '',
+      d && d.exist !== null ? fmt(d.exist) : '', it.est === 'OK' ? 'CORRECTA' : it.est === 'KO' ? 'NO CORRECTA' : 'PENDIENTE',
+      it.est === 'KO' ? it.real : '', dif === '' ? '' : fmt(dif), it.motivo, it.nota, it.op, it.f].map(q).join(';'));
+  });
+  var blob = new Blob(['﻿' + rows.join('\r\n')], {type:'text/csv;charset=utf-8'}), dt = new Date();
+  var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = 'comprobacion_stock_' + (S.orden.num || 'pedido') + '_' + dt.getFullYear() + p2(dt.getMonth()+1) + p2(dt.getDate()) + '_' + p2(dt.getHours()) + p2(dt.getMinutes()) + '.csv';
+  document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  toast('CSV exportado (' + S.items.length + ' artículos)');
+}
+function ov(id, on){ $(id).hidden = !on; if(on) $(id).scrollTop = 0; }
+function menu(m){
+  if(m === 'cerrar'){ ov('ovMenu', false); return; }
+  if(m === 'pdf'){ $('fPdf').click(); return; }
+  if(m === 'csv'){ $('fCsv').click(); return; }
+  if(m === 'export'){ exportar(); return; }
+  if(m === 'add'){ ov('ovMenu', false); $('aCod').value = ''; ov('ovAdd', true); setTimeout(function(){ $('aCod').focus(); }, 50); return; }
+  if(m === 'operario'){ ov('ovMenu', false); pantalla('inicio'); return; }
+  if(m === 'reset'){
+    var b = $('mReset');
+    if(!menu._t){ b.textContent = 'Pulsa otra vez para borrar TODO'; menu._t = setTimeout(function(){ b.textContent = '🗑 Borrar todo y empezar de nuevo'; menu._t = null; }, 3500); return; }
+    clearTimeout(menu._t); menu._t = null; b.textContent = '🗑 Borrar todo y empezar de nuevo';
+    S.items = []; S.orden = {num:'',proveedor:'',fecha:'',nombre:''}; S.filtro = 'todos'; guardarYa(); ov('ovMenu', false); pantalla('main'); toast('Borrado');
+  }
+}
+function infoDatos(){
+  $('infoDatos').innerHTML = '<div><b>Pedido:</b> ' + esc(S.orden.num || '—') + ' · ' + S.items.length + ' artículos</div>' +
+    '<div><b>Ubicaciones (CSV):</b> ' + (S.csv ? esc(S.csv.nombre) + ' · ' + S.csv.filas + ' filas · ' + esc(S.csv.fecha) : 'sin cargar') + '</div>' +
+    '<div class="note">Cargar un pedido nuevo sustituye al actual: exporta antes el resultado.</div>';
+}
+
+/* ================= Arranque ================= */
+function iniciarConInit(){
+  if(!INIT) return;
+  S.orden = INIT.orden; S.items = INIT.items.map(function(x){ var it = nuevoItem(x.cod, x.qty, x.desc); return it; });
+  var cat = {}; INIT.filas.forEach(function(o){ cat[norm(o.Codigo)] = datosDeFila(o); });
+  S.items.forEach(function(it){ if(cat[norm(it.cod)]) it.d = cat[norm(it.cod)]; });
+  S.csv = { nombre: INIT.csvNombre, fecha: INIT.csvFecha, filas: INIT.csvFilas };
+}
+function init(){
+  $('bEmpezar').onclick = function(){ S.operario = $('operario').value.trim(); guardar(); pantalla('main'); };
+  $('bMenu').onclick = function(){ infoDatos(); ov('ovMenu', true); };
+  document.querySelectorAll('[data-m]').forEach(function(b){ b.onclick = function(){ menu(b.dataset.m); }; });
+  $('bExp').onclick = exportar;
+  $('lista').addEventListener('click', function(ev){ var b = ev.target.closest('[data-act]'); if(b) accion(b.dataset.act, b.dataset.id); });
+  $('chips').addEventListener('click', function(ev){ var b = ev.target.closest('[data-f]'); if(b){ S.filtro = b.dataset.f; guardar(); render(); } });
+  $('scan').addEventListener('keydown', function(ev){ if(ev.key === 'Enter'){ ev.preventDefault(); var v = this.value; this.value = ''; buscar(v); } });
+  $('fPdf').onchange = function(){ var f = this.files[0]; this.value = ''; if(!f) return; ov('ovMenu', false); toast('Leyendo PDF…');
+    leerPdf(f).then(function(r){ aplicarPedido(r, f.name); }).catch(function(e){ alert('No se pudo leer el pedido:\n' + (e && e.message ? e.message : e)); }); };
+  $('fCsv').onchange = function(){ var f = this.files[0]; this.value = ''; if(!f) return; ov('ovMenu', false); toast('Leyendo CSV…');
+    var r = new FileReader(); r.onload = function(){ try{ cargarCSV(String(r.result), f.name); if($('pMain').hidden) pantalla('main'); }catch(e){ alert(e.message); } }; r.readAsText(f, 'utf-8'); };
+  $('aNo').onclick = function(){ ov('ovAdd', false); };
+  $('aOk').onclick = function(){
+    var cod = $('aCod').value.trim().toUpperCase(); if(!cod) return toast('Indica el código');
+    var it = nuevoItem(cod, 0, ''); if(CAT && CAT[norm(cod)]) it.d = CAT[norm(cod)];
+    S.items.push(it); guardar(); ov('ovAdd', false); render(); toast(cod + ' añadido' + (it.d ? '' : ' (sin datos de ubicación)'));
+  };
+  pGet('estado').then(function(v){
+    var ok = false;
+    if(v){ try{ var d = JSON.parse(v); if(d && d.items){ S = d; S.csv = S.csv || null; ok = true; } }catch(e){} }
+    if(!ok){ iniciarConInit(); guardar(); }
+    pantalla(S.operario ? 'main' : 'inicio');
+  });
+}
+init();
 </script>
-
-</body></html>
+</body>
+</html>
